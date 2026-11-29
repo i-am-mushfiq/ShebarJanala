@@ -34,7 +34,6 @@ export const SEED_EDUCATION: readonly SeedOpportunity[] = [
     applyUrl: 'https://eservice.pmeat.gov.bd',
     processingTime: ['60–90 days after the application window closes', 'আবেদনের সময়সীমা শেষ হওয়ার পর ৬০–৯০ দিন'],
     recurrence: 'annual',
-    deadlineInDays: 38,
     popularity: 91,
     steps: [
       ['Create an account on the Trust\'s online application portal.', 'ট্রাস্টের অনলাইন আবেদন পোর্টালে একটি হিসাব খুলুন।'],
@@ -106,7 +105,6 @@ export const SEED_EDUCATION: readonly SeedOpportunity[] = [
     sourceUrl: 'https://shed.gov.bd',
     processingTime: ['Enrolled at the start of the academic year', 'শিক্ষাবর্ষের শুরুতে তালিকাভুক্তি'],
     recurrence: 'annual',
-    deadlineInDays: 95,
     popularity: 73,
     steps: [
       ['Speak to your school head teacher about the stipend list for this academic year.', 'এই শিক্ষাবর্ষের উপবৃত্তি তালিকা নিয়ে স্কুলের প্রধান শিক্ষকের সঙ্গে কথা বলুন।'],
@@ -163,7 +161,6 @@ export const SEED_EDUCATION: readonly SeedOpportunity[] = [
     sourceUrl: 'https://most.gov.bd',
     processingTime: ['90–120 days', '৯০–১২০ দিন'],
     recurrence: 'annual',
-    deadlineInDays: 52,
     popularity: 57,
     steps: [
       ['Prepare a two-page research proposal with your thesis supervisor.', 'থিসিস সুপারভাইজারের সঙ্গে দুই পৃষ্ঠার গবেষণা প্রস্তাব তৈরি করুন।'],
@@ -212,7 +209,6 @@ export const SEED_EDUCATION: readonly SeedOpportunity[] = [
     sourceUrl: 'https://most.gov.bd',
     processingTime: ['4–6 months including interview', 'সাক্ষাৎকারসহ ৪–৬ মাস'],
     recurrence: 'annual',
-    deadlineInDays: 61,
     popularity: 86,
     steps: [
       ['Secure or apply for admission to a recognised foreign university in a science or technology discipline.', 'বিজ্ঞান বা প্রযুক্তি বিষয়ে স্বীকৃত বিদেশি বিশ্ববিদ্যালয়ে ভর্তি নিশ্চিত করুন বা আবেদন করুন।'],
@@ -276,7 +272,6 @@ export const SEED_EDUCATION: readonly SeedOpportunity[] = [
     sourceUrl: 'https://ugc.gov.bd',
     processingTime: ['3–5 months', '৩–৫ মাস'],
     recurrence: 'annual',
-    deadlineInDays: 83,
     popularity: 41,
     steps: [
       ['Prepare a project proposal with objectives, methodology, and an itemised budget.', 'উদ্দেশ্য, পদ্ধতি ও খাতভিত্তিক বাজেটসহ প্রকল্প প্রস্তাব তৈরি করুন।'],
@@ -329,7 +324,6 @@ export const SEED_EDUCATION: readonly SeedOpportunity[] = [
     sourceUrl: 'https://jms.gov.bd',
     processingTime: ['Batches start every 3–4 months', 'প্রতি ৩–৪ মাসে নতুন ব্যাচ শুরু'],
     recurrence: 'quarterly',
-    deadlineInDays: 26,
     popularity: 69,
     steps: [
       ['Visit your district Jatiyo Mohila Sangstha office and ask which courses have places in the next batch.', 'জেলা জাতীয় মহিলা সংস্থার অফিসে গিয়ে পরবর্তী ব্যাচে কোন কোর্সে আসন আছে জেনে নিন।'],

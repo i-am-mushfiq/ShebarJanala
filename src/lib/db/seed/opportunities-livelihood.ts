@@ -34,7 +34,6 @@ export const SEED_LIVELIHOOD: readonly SeedOpportunity[] = [
     sourceUrl: 'https://dae.gov.bd',
     processingTime: ['Distributed within the season, usually 2–4 weeks after the list is finalised', 'মৌসুমের মধ্যেই বিতরণ, সাধারণত তালিকা চূড়ান্ত হওয়ার ২–৪ সপ্তাহ পর'],
     recurrence: 'biannual',
-    deadlineInDays: 33,
     popularity: 85,
     steps: [
       ['Register for a Krishi Card at your Union Parishad or upazila agriculture office if you do not have one.', 'কৃষি কার্ড না থাকলে ইউনিয়ন পরিষদ বা উপজেলা কৃষি অফিসে নিবন্ধন করুন।'],
@@ -272,7 +271,6 @@ export const SEED_LIVELIHOOD: readonly SeedOpportunity[] = [
     sourceUrl: 'https://smef.gov.bd',
     processingTime: ['45–75 days', '৪৫–৭৫ দিন'],
     recurrence: 'continuous',
-    deadlineInDays: 58,
     popularity: 67,
     steps: [
       ['Check the SME Foundation website for the current list of partner banks.', 'এসএমই ফাউন্ডেশনের ওয়েবসাইটে অংশীদার ব্যাংকের চলতি তালিকা দেখুন।'],
@@ -320,7 +318,6 @@ export const SEED_LIVELIHOOD: readonly SeedOpportunity[] = [
     sourceUrl: 'https://dyd.gov.bd',
     processingTime: ['Training batches every 2–3 months; loan 30–45 days after completion', 'প্রতি ২–৩ মাসে প্রশিক্ষণ ব্যাচ; কোর্স শেষে ৩০–৪৫ দিনে ঋণ'],
     recurrence: 'quarterly',
-    deadlineInDays: 21,
     popularity: 77,
     steps: [
       ['Visit your upazila or district Youth Development office and ask for the course list.', 'উপজেলা বা জেলা যুব উন্নয়ন অফিসে গিয়ে কোর্সের তালিকা চান।'],
@@ -407,7 +404,6 @@ export const SEED_LIVELIHOOD: readonly SeedOpportunity[] = [
     sourceUrl: 'https://nsda.gov.bd',
     processingTime: ['New batches monthly at most centres', 'বেশিরভাগ কেন্দ্রে প্রতি মাসে নতুন ব্যাচ'],
     recurrence: 'continuous',
-    deadlineInDays: 17,
     popularity: 72,
     steps: [
       ['Search the NSDA portal or visit a Technical Training Centre to see available courses.', 'এনএসডিএ পোর্টালে খুঁজুন বা কারিগরি প্রশিক্ষণ কেন্দ্রে গিয়ে চালু কোর্স দেখুন।'],

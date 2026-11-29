@@ -107,11 +107,11 @@ function districtLocations(d: DistrictRecord): SeedLocation[] {
       district: d.code,
       lat: d.lat + OFFSETS[2]![0],
       lng: d.lng + OFFSETS[2]![1],
-      // The 16430 national helpline IS real and free, so it is safe to surface.
-      phone: '16430',
+      // 16699 is the helpline published by the Legal Aid Directorate (read 29 November 2026).
+      phone: '16699',
       officeHours: [
-        'Sunday–Thursday, 9:00 AM – 5:00 PM. Helpline 16430 is open 24 hours.',
-        'রবি–বৃহস্পতি, সকাল ৯টা – বিকাল ৫টা। হেল্পলাইন ১৬৪৩০ ২৪ ঘণ্টা খোলা।',
+        'Sunday–Thursday, 9:00 AM – 5:00 PM. Helpline: 16699.',
+        'রবি–বৃহস্পতি, সকাল ৯টা – বিকাল ৫টা। হেল্পলাইন: ১৬৬৯৯।',
       ],
       services: ['government-legal-aid'],
     },

@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-import { SEED_OPPORTUNITIES } from '@/lib/db/seed';
+import { BENCHMARK_OPPORTUNITIES as SEED_OPPORTUNITIES } from '@/lib/db/seed';
 import { understand } from '@/modules/ai/nlu';
 import { evaluateEligibility } from '@/modules/eligibility/engine';
 import { bm25Scores, rankedIds } from '@/modules/knowledge/ranking';

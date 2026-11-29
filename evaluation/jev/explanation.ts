@@ -1,4 +1,4 @@
-import { SEED_OPPORTUNITIES, SEED_ORGANIZATIONS } from '@/lib/db/seed';
+import { BENCHMARK_OPPORTUNITIES as SEED_OPPORTUNITIES, SEED_ORGANIZATIONS } from '@/lib/db/seed';
 import { evaluateEligibility, type ConditionTrace, type EligibilityProfile } from '@/modules/eligibility/engine';
 import { verifyExplanation } from '@/modules/ai/verifier';
 import { renderTurn, type RenderPath } from '@/modules/ai/render';

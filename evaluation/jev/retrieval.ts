@@ -1,4 +1,4 @@
-import { SEED_OPPORTUNITIES } from '@/lib/db/seed';
+import { BENCHMARK_OPPORTUNITIES as SEED_OPPORTUNITIES } from '@/lib/db/seed';
 import { understand } from '@/modules/ai/nlu';
 import { termFrequencies, tokenize } from '@/modules/knowledge/tokenizer';
 import { bm25Scores, rankedIds, type RankableCandidate } from '@/modules/knowledge/ranking';

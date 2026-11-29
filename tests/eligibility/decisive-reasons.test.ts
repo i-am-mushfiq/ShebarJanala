@@ -8,7 +8,7 @@ import { evaluateEligibility, type EligibilityProfile } from '@/modules/eligibil
  * tree, including branches that decided nothing.
  */
 
-const rules = (slug: string) => SEED_OPPORTUNITIES.find((o) => o.slug === slug)!.rules;
+const rules = (slug: string) => SEED_OPPORTUNITIES.find((o) => o.slug === slug)!.rules!;
 const reasons = (list: readonly { reason: { en: string } }[]) => list.map((c) => c.reason.en);
 const citizen: EligibilityProfile = { citizenship: 'bangladeshi' };
 
