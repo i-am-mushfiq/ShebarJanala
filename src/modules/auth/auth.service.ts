@@ -7,6 +7,8 @@ import { normalisePhone } from '@/lib/format/numerals';
 import { env } from '@/lib/config/env';
 import { dispatchSms, SmsDeliveryError } from '@/modules/notifications/sms.service';
 import { recordAudit } from '@/modules/admin/admin.service';
+import { googleIdentity, publicPhone } from './identity';
+import type { GoogleProfile } from './google-token';
 import type { UserRole } from '@/lib/domain/enums';
 
 /**
@@ -383,6 +385,70 @@ export async function loginWithOtp(input: {
   return issueTokens(user, input.userAgent, input.ip);
 }
 
+/**
+ * Sign in with a verified Google identity, creating the account on first use.
+ *
+ * An existing phone account is deliberately NOT matched by email: the email on a
+ * phone account is typed in and never verified, so linking on it would let one
+ * person take over another's account.
+ */
+export async function loginWithGoogle(input: {
+  profile: GoogleProfile;
+  language: 'bn' | 'en';
+  userAgent?: string;
+  ip?: string;
+}): Promise<AuthResult & { readonly created: boolean }> {
+  const identity = googleIdentity(input.profile.subject);
+
+  // Insert-or-ignore on the unique identity, so a double tap cannot fail or
+  // create two accounts.
+  const [inserted] = await db
+    .insert(users)
+    .values({
+      phone: identity,
+      name: input.profile.name,
+      email: input.profile.email,
+      role: 'citizen',
+      language: input.language,
+    })
+    .onConflictDoNothing({ target: users.phone })
+    .returning();
+
+  const user = inserted ?? (await db.select().from(users).where(eq(users.phone, identity)).limit(1))[0];
+  if (!user) throw new AuthError('INTERNAL', 'Sign-in failed. Please try again.');
+  if (user.status !== 'active') throw new AuthError('FORBIDDEN', 'This account is not active. Contact support.');
+
+  // Checked on every sign-in, so an account left half-made by a failed request
+  // is completed by the next one.
+  const [settings] = await db
+    .select({ userId: userSettings.userId })
+    .from(userSettings)
+    .where(eq(userSettings.userId, user.id))
+    .limit(1);
+  if (!settings) await db.insert(userSettings).values({ userId: user.id });
+  const [profile] = await db
+    .select({ id: userProfiles.id })
+    .from(userProfiles)
+    .where(eq(userProfiles.userId, user.id))
+    .limit(1);
+  if (!profile) {
+    await db.insert(userProfiles).values({ userId: user.id, citizenship: 'bangladeshi', shareHealthData: false });
+  }
+
+  await db.update(users).set({ lastLoginAt: new Date() }).where(eq(users.id, user.id));
+  await audit(
+    user.id,
+    user.role,
+    inserted ? 'auth.register_google' : 'auth.login_google',
+    'user',
+    user.id,
+    input.ip,
+    input.userAgent,
+  );
+
+  return { ...(await issueTokens(user, input.userAgent, input.ip)), created: Boolean(inserted) };
+}
+
 export async function setPin(userId: string, pin: string): Promise<void> {
   assertPinShape(pin);
   const pinHash = await hashSecret(pin);
@@ -443,7 +509,7 @@ async function issueTokens(
     user: {
       id: user.id,
       name: user.name,
-      phone: user.phone,
+      phone: publicPhone(user.phone),
       role: user.role,
       language: user.language,
       district: user.district,

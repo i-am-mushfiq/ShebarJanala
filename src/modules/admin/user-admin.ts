@@ -1,9 +1,12 @@
+import { isGoogleIdentity } from '../auth/identity';
+
 /**
  * Small, pure helpers for the user-management screens.
  */
 
 /** "01712345678" → "017•••••678". Lists show this; the full number is an audited reveal. */
 export function maskPhone(phone: string): string {
+  if (isGoogleIdentity(phone)) return 'Google';
   if (phone.length <= 6) return '•'.repeat(phone.length);
   return `${phone.slice(0, 3)}${'•'.repeat(phone.length - 6)}${phone.slice(-3)}`;
 }

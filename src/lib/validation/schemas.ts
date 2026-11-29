@@ -77,6 +77,11 @@ export const loginSchema = z.object({
   pin: pinSchema,
 });
 
+export const googleLoginSchema = z.object({
+  idToken: z.string().min(1).max(4096),
+  language: localeSchema.default('bn'),
+});
+
 export const loginOtpSchema = z.object({
   phone: phoneSchema,
   code: otpSchema,
