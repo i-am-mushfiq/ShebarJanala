@@ -20,8 +20,6 @@ import { ConfidenceMeter, Badge } from '@/components/primitives/Chip';
 import { Num } from '@/components/primitives/Money';
 import { OpportunityListClient } from '@/components/opportunity/OpportunityListClient';
 import { formatDate, formatRelativeDay, startOfDay } from '@/lib/format/dates';
-import { AiEngineNotice } from '@/components/chat/AiEngineNotice';
-import { describeAiMode } from '@/modules/ai/providers';
 
 /**
  * Dashboard — PRD §60.
@@ -98,7 +96,6 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const hour = new Date().getHours();
   const greeting = hour < 12 ? t('greetingMorning') : hour < 17 ? t('greetingAfternoon') : t('greetingEvening');
   const suggested = suggestNextFields(profile, 1)[0];
-  const ai = describeAiMode();
   const ti = await getTranslations('issues');
 
   const quickActions: readonly {
@@ -122,7 +119,6 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
         <h1 className="type-heading-lg mt-1 text-text-primary">{session.user.name}</h1>
       </header>
 
-      {!ai.isLive ? <AiEngineNotice mode={ai.mode} /> : null}
 
       {/* --------------------------------------------- profile completeness */}
       {completeness < 80 ? (

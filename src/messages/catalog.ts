@@ -319,11 +319,7 @@ export const catalog = {
       'Thank you. A reviewer will look at this — the AI will not change a rule on its own.',
     ],
     engineLive: ['সরাসরি এআই', 'Live AI'],
-    engineSimulated: ['সিমুলেটেড এআই', 'Simulated AI'],
-    engineSimulatedExplain: [
-      'কোনো এআই কী সেট করা নেই, তাই উত্তর তৈরি হচ্ছে নির্দিষ্ট নিয়ম ও টেমপ্লেট দিয়ে। যোগ্যতার সিদ্ধান্ত ও তথ্য একই — শুধু ভাষা কম সহজ।',
-      'No AI key is configured, so answers are produced from fixed rules and templates. The eligibility decisions and facts are identical — only the wording is less fluent.',
-    ],
+    matchesFound: ['আপনার জন্য এই মিলগুলো পেয়েছি', 'These are the matches I found for you'],
     engineDegraded: [
       'এআই সেবা পাওয়া যায়নি, তাই নির্দিষ্ট নিয়ম দিয়ে উত্তর দেওয়া হয়েছে।',
       'The AI service could not be reached, so this answer was produced from fixed rules.',

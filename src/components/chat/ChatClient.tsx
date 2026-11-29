@@ -293,7 +293,7 @@ export function ChatClient({
         </Button>
       </div>
 
-      <AiEngineNotice mode={aiMode} degraded={degraded} className="mt-4" />
+      <AiEngineNotice degraded={degraded} className="mt-4" />
 
       {/* ----------------------------------------------------- transcript */}
       <div className="mt-5 flex flex-1 flex-col gap-4" role="log" aria-live="polite" aria-label={t('title')}>
@@ -512,10 +512,10 @@ function MessageBubble({
             verification badge. */}
 
         <div className="flex flex-wrap items-center gap-2">
-          {message.aiEngine === 'simulated' ? (
-            <Badge tone="info">{t('engineSimulated')}</Badge>
-          ) : message.aiEngine ? (
+          {message.aiEngine && message.aiEngine !== 'simulated' ? (
             <Badge tone="success">{t('engineLive')}</Badge>
+          ) : plan && plan.opportunities.length > 0 ? (
+            <Badge tone="info">{t('matchesFound')}</Badge>
           ) : null}
 
           <button
