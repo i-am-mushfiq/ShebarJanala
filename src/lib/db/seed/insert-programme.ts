@@ -88,10 +88,19 @@ export async function insertProgramme(
     );
   }
 
-  /* ---- retrieval document + chunks ----
-     One synthetic document per programme, holding the full bilingual text.
-     This is what the RAG layer cites, so it must contain everything the LLM
-     is permitted to state: benefits, steps, and document requirements. */
+  const built = programmeDocument(o, id, organizationId, now);
+  await db.insert(s.documents).values(built.document);
+  if (built.chunks.length > 0) await db.insert(s.documentChunks).values(built.chunks);
+
+  return { id, chunks: built.chunks.length };
+}
+
+/**
+ * One synthetic document per programme, holding the full bilingual text. This is
+ * what the RAG layer cites, so it must contain everything the LLM is permitted
+ * to state: benefits, steps, and document requirements.
+ */
+export function programmeDocument(o: SeedOpportunity, id: string, organizationId: string, now: Date) {
   const documentId = crypto.randomUUID();
   const bodyEn = [
     `# ${o.title[0]}`,
@@ -110,7 +119,7 @@ export async function insertProgramme(
     `## প্রয়োজনীয় কাগজপত্র\n${o.docs.map((d) => `- ${d.name[1]}${d.required === false ? ' (ঐচ্ছিক)' : ''}`).join('\n')}`,
   ].join('\n\n');
 
-  await db.insert(s.documents).values({
+  const document: typeof s.documents.$inferInsert = {
     id: documentId,
     opportunityId: id,
     organizationId,
@@ -130,31 +139,22 @@ export async function insertProgramme(
     verificationStatus: o.sourceCheck?.status ?? 'unverified_sample',
     stale: false,
     deadLink: false,
-  });
+  };
 
   // Bangla and English chunks are stored separately so a Bangla query
   // retrieves Bangla text to cite, and vice versa.
-  const chunks = [...chunkText(bodyEn), ...chunkText(bodyBn)];
-  if (chunks.length > 0) {
-    await db.insert(s.documentChunks).values(
-      chunks.map((content, index) => ({
-        documentId,
-        opportunityId: id,
-        chunkIndex: index,
-        content,
-        tokenCount: estimateTokens(content),
-        embedding: null,
-        embeddingModel: null,
-        termFrequencies: termFrequencies(content),
-        metadata: {
-          slug: o.slug,
-          category: o.category,
-          title: o.title[0],
-          titleBn: o.title[1],
-        },
-      })),
-    );
-  }
-
-  return { id, chunks: chunks.length };
+  const chunks: (typeof s.documentChunks.$inferInsert)[] = [...chunkText(bodyEn), ...chunkText(bodyBn)].map(
+    (content, index) => ({
+      documentId,
+      opportunityId: id,
+      chunkIndex: index,
+      content,
+      tokenCount: estimateTokens(content),
+      embedding: null,
+      embeddingModel: null,
+      termFrequencies: termFrequencies(content),
+      metadata: { slug: o.slug, category: o.category, title: o.title[0], titleBn: o.title[1] },
+    }),
+  );
+  return { document, chunks };
 }
