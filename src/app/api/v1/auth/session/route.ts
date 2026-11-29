@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { cookies } from 'next/headers';
+import { publicPhone } from '@/modules/auth/identity';
 import { ok, handle, fail, ERROR_CODES } from '@/lib/http/response';
 import { rethrowUnlessAuth } from '@/lib/http/auth-errors';
 import { clearAuthCookies, COOKIE_NAMES } from '@/lib/http/cookies';
@@ -46,7 +47,7 @@ export async function GET() {
       user: {
         id: session.user.id,
         name: session.user.name,
-        phone: session.user.phone,
+        phone: publicPhone(session.user.phone),
         email: session.user.email,
         role: session.user.role,
         language: session.user.language,

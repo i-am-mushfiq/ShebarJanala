@@ -1,3 +1,4 @@
+import { publicPhone } from '../auth/identity';
 import { and, asc, desc, eq, gte, isNull, or, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/lib/db/client';
@@ -245,7 +246,7 @@ export async function performUserAction(actor: Actor, id: string, input: z.infer
     }
     case 'reveal_phone': {
       await audit('user.reveal_phone');
-      return { phone: target.phone };
+      return { phone: publicPhone(target.phone) || "Google account, no phone number" };
     }
     case 'suspend':
     case 'reactivate': {

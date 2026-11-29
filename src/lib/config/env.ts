@@ -129,6 +129,15 @@ const schema = z.object({
    */
   JEV_RERANK: bool(false),
 
+  /**
+   * OAuth "Web application" client ID from Google Cloud. The Android app asks
+   * for tokens addressed to it. Unset, Google sign-in is switched off.
+   */
+  GOOGLE_CLIENT_ID: optionalStr,
+
+  /** Published on the privacy and account deletion pages. */
+  SUPPORT_EMAIL: optionalStr,
+
   OTP_DEV_ECHO: bool(true),
   /**
    * `ssl_wireless | bulksmsbd | twilio` dispatch a real message and need

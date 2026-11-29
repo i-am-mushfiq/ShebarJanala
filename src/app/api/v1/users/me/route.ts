@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server';
 import { eq } from 'drizzle-orm';
 import { db } from '@/lib/db/client';
 import { users, userProfiles } from '@/lib/db/schema';
+import { publicPhone } from '@/modules/auth/identity';
 import { ok, readJson, handle, fail, ERROR_CODES } from '@/lib/http/response';
 import { requireFullSession } from '@/lib/http/session';
 import { updateUserSchema } from '@/lib/validation/schemas';
@@ -28,7 +29,7 @@ export async function GET() {
       user: {
         id: user.id,
         name: user.name,
-        phone: user.phone,
+        phone: publicPhone(user.phone),
         email: user.email,
         role: user.role,
         language: user.language,
