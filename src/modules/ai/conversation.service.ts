@@ -18,7 +18,7 @@ import { redactPii, REDACTION_VERSION } from './redact';
 import { STAGE_BUDGET_MS, TurnBudget } from './budget';
 import { encryptField } from '@/lib/security/field-encryption';
 import { env, resolveSemanticEngine } from '@/lib/config/env';
-import { judgeRelevance, RELEVANCE_VERSION } from './relevance';
+import { judgeRelevance, relatedFirst, RELEVANCE_VERSION } from './relevance';
 import type { Judgment } from './semantic-frame';
 import { PROMPTS } from '@/prompts';
 export type { RenderPath } from './render';
@@ -451,19 +451,23 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
       }
     }
 
-    // Optional: Jev re-orders what BM25 found. Fails open (BM25 order stands).
-    if (env.JEV_RERANK && decisionModel && effective.length > 0) {
+    // Jev judges whether each programme found fits the message. Fails open: on
+    // any error the ranking stands as it is.
+    let relevanceProbabilities = new Map<string, number>();
+    if ((env.JEV_RELEVANCE_ORDER || env.JEV_RERANK) && decisionModel && effective.length > 0) {
       const relevance = await judgeRelevance(redacted.text, effective, decisionModel, budget.stage(STAGE_BUDGET_MS.relevance));
       relevanceJudgments = relevance.judgments;
       relevanceError = relevance.error;
-      for (const [id, score] of relevance.scores) retrievalScores.set(id, score);
+      if (env.JEV_RELEVANCE_ORDER) relevanceProbabilities = relevance.probabilities;
+      // Optional: Jev also re-orders what BM25 found.
+      if (env.JEV_RERANK) for (const [id, score] of relevance.scores) retrievalScores.set(id, score);
     }
 
     const { items } = retrievedIds.length > 0
       ? await listOpportunities({
           profile,
           userId: input.userId,
-          filters: { ids: retrievedIds, limit: MAX_RECOMMENDATIONS * 2 },
+          filters: { ids: retrievedIds, limit: Math.max(MAX_RECOMMENDATIONS * 2, retrievedIds.length) },
           retrievalScores,
           detectedLifeEvents: topics,
           interests: profileRow?.interests ?? [],
@@ -473,7 +477,8 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
     if (items.length === 0) {
       plan = { ...emptyPlan('no_results', locale, nlu, situationEvents), ungrounded: effective.length === 0 };
     } else {
-      const shortlist = items.slice(0, MAX_RECOMMENDATIONS);
+      const shortlist = relatedFirst(items, (i) => i.opportunity.id, relevanceProbabilities)
+        .slice(0, MAX_RECOMMENDATIONS);
       const clarification = chooseClarification(shortlist, ledger);
       const planned = shortlist.map((i) => toPlannedOpportunity(i, ledger, injectionFlagged));
       const common = {
@@ -613,7 +618,7 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
       engineVersion: ENGINE_VERSION,
       decisions: plan.opportunities.map((o) => ({ id: o.id, outcome: o.outcome, status: o.decisionStatus, reviewReasons: o.reviewReasons, evidenceStrength: o.evidenceStrength })),
       renderPath,
-      relevance: env.JEV_RERANK ? { version: RELEVANCE_VERSION, judgments: relevanceJudgments, error: relevanceError } : null,
+      relevance: env.JEV_RERANK || env.JEV_RELEVANCE_ORDER ? { version: RELEVANCE_VERSION, judgments: relevanceJudgments, error: relevanceError } : null,
       verification: verification ? { version: VERIFIER_VERSION, verdict: verification.verdict, reasonCount: verification.reasons.length, model: verification.model, latencyMs: verification.latencyMs, errorKind: verification.errorKind ?? null } : null,
       uncertain: civicFrame.uncertainFacts,
     },

@@ -11,6 +11,11 @@ import type { Judgment } from './semantic-frame';
  * but that set scores programmes, while production ranks inside eligibility
  * outcome bands — so it ships OFF until its effect is measured end to end.
  *
+ * The same judgments also drive `relatedFirst` (`JEV_RELEVANCE_ORDER`, on by
+ * default), which works on the production ranking itself: eligibility bands put
+ * a programme the citizen is eligible for but did not ask about above the ones
+ * they did ask about, so clearly unrelated programmes are moved below the rest.
+ *
  * Risk class: routes (it steers what is looked at, never what is decided).
  * Failure policy: fail OPEN — on any error, BM25 order stands.
  */
@@ -20,6 +25,23 @@ const DEPTH = 10;
 
 /** Maps P(relevant) onto the ranker's retrieval component (it saturates at 0.05). */
 const TO_RANKER_SCALE = 0.05;
+
+/** Below this P(relevant) a programme is clearly about something else. */
+export const UNRELATED_BELOW = 0.25;
+
+/**
+ * Moves clearly unrelated programmes below the others, keeping the ranker's
+ * order inside each group. Nothing is removed, and a programme without a
+ * judgment (or a failed call) is never moved.
+ */
+export function relatedFirst<T>(
+  items: readonly T[],
+  idOf: (item: T) => string,
+  probabilities: ReadonlyMap<string, number>,
+): T[] {
+  const unrelated = (item: T) => (probabilities.get(idOf(item)) ?? 1) < UNRELATED_BELOW;
+  return [...items.filter((i) => !unrelated(i)), ...items.filter(unrelated)];
+}
 
 function question(i: number): NoulQuestion {
   return {
@@ -37,7 +59,12 @@ export async function judgeRelevance(
   chunks: readonly RetrievedChunk[],
   model: DecisionModel,
   signal?: AbortSignal,
-): Promise<{ scores: Map<string, number>; judgments: Judgment[]; error: string | null }> {
+): Promise<{
+  scores: Map<string, number>;
+  probabilities: Map<string, number>;
+  judgments: Judgment[];
+  error: string | null;
+}> {
   const seen = new Set<string>();
   const programmes: { id: string; title: string; excerpt: string }[] = [];
   for (const c of chunks) {
@@ -46,7 +73,7 @@ export async function judgeRelevance(
     programmes.push({ id: c.opportunityId, title: c.title, excerpt: c.content.slice(0, 300) });
     if (programmes.length >= DEPTH) break;
   }
-  if (programmes.length === 0) return { scores: new Map(), judgments: [], error: null };
+  if (programmes.length === 0) return { scores: new Map(), probabilities: new Map(), judgments: [], error: null };
 
   try {
     const result = await model.decide({
@@ -55,15 +82,17 @@ export async function judgeRelevance(
       ...(signal ? { signal } : {}),
     });
     const scores = new Map<string, number>();
+    const probabilities = new Map<string, number>();
     const judgments: Judgment[] = [];
     programmes.forEach((p, i) => {
       const a = result.answers[`relevant_${i}`];
       if (a?.type !== 'noul') return;
       scores.set(p.id, a.noul * TO_RANKER_SCALE);
+      probabilities.set(p.id, a.noul);
       judgments.push({ id: `relevant_${i}:${p.id}`, type: 'noul', answer: a.noul >= 0.5 ? 'yes' : 'no', probability: a.noul, confidence: null });
     });
-    return { scores, judgments, error: null };
+    return { scores, probabilities, judgments, error: null };
   } catch (error) {
-    return { scores: new Map(), judgments: [], error: error instanceof Error ? error.message : String(error) };
+    return { scores: new Map(), probabilities: new Map(), judgments: [], error: error instanceof Error ? error.message : String(error) };
   }
 }
