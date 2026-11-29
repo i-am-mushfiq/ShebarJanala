@@ -135,6 +135,9 @@ const schema = z.object({
    */
   GOOGLE_CLIENT_ID: optionalStr,
 
+  /** Published on the privacy and account deletion pages. */
+  SUPPORT_EMAIL: optionalStr,
+
   OTP_DEV_ECHO: bool(true),
   /**
    * `ssl_wireless | bulksmsbd | twilio` dispatch a real message and need
