@@ -13,7 +13,7 @@ import { QUESTION_SET_VERSION } from '@/modules/ai/decision/questions';
 import { POLICY_VERSION, ENGINE_THRESHOLD_SOURCE, FIELD_THRESHOLDS, ROUTING_THRESHOLDS, TARGET_PRECISION, VERIFIER_THRESHOLDS } from '@/modules/ai/decision/policy';
 import { VERIFIER_VERSION } from '@/modules/ai/verifier';
 import { PROMPTS } from '@/prompts';
-import { SEED_OPPORTUNITIES } from '@/lib/db/seed';
+import { BENCHMARK_OPPORTUNITIES as SEED_OPPORTUNITIES } from '@/lib/db/seed';
 import type { DecisionResult } from '@/modules/ai/decision/types';
 import type { GenerateResult, LlmProvider } from '@/modules/ai/providers/types';
 import { DESIGN_OVERLAP_IDS, SEMANTIC_CASES, SEMANTIC_DATASET_VERSION, type SemanticCase } from './cases';

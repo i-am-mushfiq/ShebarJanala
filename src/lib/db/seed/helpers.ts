@@ -299,6 +299,7 @@ export interface SeedOpportunity {
   readonly deadlineInDays?: number;
   readonly steps: readonly Bilingual[];
   readonly docs: readonly SeedRequiredDocument[];
-  readonly rules: RuleSet;
+  /** Omit when the criteria are not known: eligibility then shows as unknown. */
+  readonly rules?: RuleSet;
   readonly popularity?: number;
 }

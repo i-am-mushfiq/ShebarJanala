@@ -7,7 +7,7 @@ import { EVIDENCE_FIELDS, FIELD_THRESHOLDS, TARGET_PRECISION, type EvidenceField
 import type { DecisionModel } from '@/modules/ai/decision/types';
 import type { LlmProvider } from '@/modules/ai/providers/types';
 import { evaluateEligibility, type EligibilityProfile } from '@/modules/eligibility/engine';
-import { SEED_OPPORTUNITIES } from '@/lib/db/seed';
+import { BENCHMARK_OPPORTUNITIES as SEED_OPPORTUNITIES } from '@/lib/db/seed';
 import { INTENTS, LIFE_EVENTS } from '@/lib/domain/enums';
 import { RULE_FIELDS } from '@/lib/domain/rules';
 import { PROMPTS } from '@/prompts';

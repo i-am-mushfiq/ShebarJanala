@@ -1,7 +1,7 @@
 import type { EligibilityOutcome } from '@/lib/domain/enums';
 import type { RuleCondition, RuleNode } from '@/lib/domain/rules';
 import type { EligibilityProfile } from '@/modules/eligibility/engine';
-import { SEED_OPPORTUNITIES } from '@/lib/db/seed';
+import { BENCHMARK_OPPORTUNITIES as SEED_OPPORTUNITIES } from '@/lib/db/seed';
 
 export interface EligibilityCase {
   readonly id: string;

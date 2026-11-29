@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { SEED_OPPORTUNITIES } from '@/lib/db/seed';
+import { BENCHMARK_OPPORTUNITIES as SEED_OPPORTUNITIES } from '@/lib/db/seed';
 import { evaluateEligibility } from '@/modules/eligibility/engine';
 import { understand } from '@/modules/ai/nlu';
 import { inferCivicFrame } from '@/modules/ai/civic-frame';

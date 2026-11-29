@@ -1,5 +1,5 @@
 /* One example profile per programme whose verdict moved between engine v1 and v2, for the sign-off record. */
-import { SEED_OPPORTUNITIES } from '@/lib/db/seed';
+import { BENCHMARK_OPPORTUNITIES as SEED_OPPORTUNITIES } from '@/lib/db/seed';
 import { evaluateEligibility as evalNew, type EligibilityProfile } from '@/modules/eligibility/engine';
 import { evaluateEligibility as evalOld } from './engine-v1';
 const seen = new Set<string>();
