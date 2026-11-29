@@ -53,7 +53,7 @@ export const PRIVACY: Localised = {
         list: [
           'Hosting and database providers, whose servers may be outside Bangladesh.',
           'AI service providers, which receive your questions and the details needed to answer them.',
-          'Speech-to-text providers, which receive the voice recording. On some devices your phone or browser turns speech into text using its maker’s service, such as Google.',
+          'Speech providers, which receive your voice recording to turn it into text, or the text of an answer to read it aloud. On some devices your phone or browser turns speech into text using its maker’s service, such as Google.',
           'Google, if you sign in with your Google account.',
           'Map services, if you use the nearby places map on the website.',
         ],
@@ -123,7 +123,7 @@ export const PRIVACY: Localised = {
         list: [
           'হোস্টিং ও ডেটাবেস সেবাদাতা, যাদের সার্ভার বাংলাদেশের বাইরে থাকতে পারে।',
           'এআই সেবাদাতা, যারা আপনার প্রশ্ন ও উত্তর দিতে প্রয়োজনীয় তথ্য পায়।',
-          'কথা থেকে লেখা তৈরির সেবাদাতা, যারা কণ্ঠ রেকর্ডিং পায়। কিছু ডিভাইসে ফোন বা ব্রাউজার তার নির্মাতার সেবা (যেমন Google) ব্যবহার করে।',
+          'কণ্ঠ সেবাদাতা, যারা কথা থেকে লেখা তৈরি করতে কণ্ঠ রেকর্ডিং, অথবা জোরে পড়ে শোনাতে উত্তরের লেখা পায়। কিছু ডিভাইসে ফোন বা ব্রাউজার তার নির্মাতার সেবা (যেমন Google) ব্যবহার করে।',
           'Google, যদি আপনি Google অ্যাকাউন্ট দিয়ে সাইন ইন করেন।',
           'মানচিত্র সেবা, যদি ওয়েবসাইটে কাছাকাছি স্থানের মানচিত্র ব্যবহার করেন।',
         ],
