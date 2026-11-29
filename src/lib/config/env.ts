@@ -128,6 +128,11 @@ const schema = z.object({
    * production ranker has not been measured end to end.
    */
   JEV_RERANK: bool(false),
+  /**
+   * Move programmes Jev judges clearly unrelated to the message below the
+   * others in chat recommendations. See modules/ai/relevance.
+   */
+  JEV_RELEVANCE_ORDER: bool(true),
 
   /**
    * OAuth "Web application" client ID from Google Cloud. The Android app asks
@@ -245,6 +250,11 @@ const schema = z.object({
   ),
 
   /** Text-to-speech, OPTIONAL — used only when the browser has no Bangla voice. */
+  /**
+   * `openai-compatible` (default) or `elevenlabs`. With ElevenLabs for both
+   * directions, `STT_API_KEY` is reused when `TTS_API_KEY` is unset.
+   */
+  TTS_PROVIDER: z.enum(['openai-compatible', 'elevenlabs']).default('openai-compatible'),
   TTS_API_KEY: optionalStr,
   TTS_BASE_URL: nonEmpty.default('https://api.openai.com/v1'),
   TTS_MODEL: nonEmpty.default('tts-1'),

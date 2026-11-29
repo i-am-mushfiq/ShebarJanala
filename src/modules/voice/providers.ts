@@ -265,6 +265,7 @@ export interface VoiceCapabilities {
 
 export function describeVoiceCapabilities(): VoiceCapabilities {
   const stt = getSttProvider();
+  const tts = getTtsProvider();
   return {
     // A `server` preference with no key would leave the citizen with a mic that
     // can never work, so it is reported as `auto` unless the key is actually
@@ -273,8 +274,8 @@ export function describeVoiceCapabilities(): VoiceCapabilities {
     serverStt: stt !== null,
     sttModel: stt?.model ?? null,
     sttBaseUrl: stt ? sttBaseUrl() : null,
-    serverTts: Boolean(env.TTS_API_KEY),
-    ttsModel: env.TTS_API_KEY ? env.TTS_MODEL : null,
+    serverTts: tts !== null,
+    ttsModel: tts?.model ?? null,
     navigation: true,
   };
 }
@@ -335,11 +336,65 @@ class OpenAiCompatibleTts implements TtsProvider {
   }
 }
 
-let cachedTts: TtsProvider | null = null;
+/* ------------------------------------------------------ ElevenLabs TTS */
 
+/** The only ElevenLabs model tried here that speaks Bangla correctly. */
+const ELEVENLABS_TTS_MODEL = 'eleven_v3';
+/** "Sarah", one of the premade voices every account has. */
+const ELEVENLABS_TTS_VOICE = 'EXAVITQu4vr4xnSDxMaL';
+
+/**
+ * ElevenLabs speech:
+ *
+ *   POST {base}/text-to-speech/{voiceId}?output_format=mp3_44100_64
+ *   header  xi-api-key: <key>
+ *   body    { text, model_id }
+ *
+ * The OpenAI defaults of `TTS_BASE_URL`, `TTS_MODEL` and `TTS_VOICE` mean
+ * nothing here, so each is replaced unless it was set to something else.
+ */
+class ElevenLabsTts implements TtsProvider {
+  private readonly voice = env.TTS_VOICE === 'alloy' ? ELEVENLABS_TTS_VOICE : env.TTS_VOICE;
+  private readonly modelId = env.TTS_MODEL === 'tts-1' ? ELEVENLABS_TTS_MODEL : env.TTS_MODEL;
+  /** Names the voice too: it keys the audio cache. */
+  readonly model = `${this.modelId}/${this.voice}`;
+
+  constructor(private readonly apiKey: string) {}
+
+  async synthesise(input: {
+    text: string;
+    locale: 'bn' | 'en';
+    signal?: AbortSignal;
+  }): Promise<{ audio: ArrayBuffer; contentType: string }> {
+    const configured = env.TTS_BASE_URL.replace(/\/+$/, '');
+    const base = configured === OPENAI_DEFAULT_BASE_URL ? ELEVENLABS_BASE_URL : configured;
+    const timeout = AbortSignal.timeout(45_000);
+    const response = await fetch(
+      `${base}/text-to-speech/${encodeURIComponent(this.voice)}?output_format=mp3_44100_64`,
+      {
+        method: 'POST',
+        headers: { 'xi-api-key': this.apiKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: input.text, model_id: this.modelId }),
+        signal: input.signal ?? timeout,
+      },
+    );
+    if (!response.ok) {
+      const body = await response.text().catch(() => '');
+      throw new SttError(
+        `Speech provider responded ${response.status}: ${body.slice(0, 200)}`,
+        response.status,
+        response.status === 429 || response.status >= 500,
+      );
+    }
+    return { audio: await response.arrayBuffer(), contentType: 'audio/mpeg' };
+  }
+}
+
+/** Null when no provider is configured. */
 export function getTtsProvider(): TtsProvider | null {
-  if (cachedTts) return cachedTts;
-  if (!env.TTS_API_KEY) return null;
-  cachedTts = new OpenAiCompatibleTts();
-  return cachedTts;
+  if (env.TTS_PROVIDER === 'elevenlabs') {
+    const key = env.TTS_API_KEY ?? (env.STT_PROVIDER === 'elevenlabs' ? env.STT_API_KEY : undefined);
+    return key ? new ElevenLabsTts(key) : null;
+  }
+  return env.TTS_API_KEY ? new OpenAiCompatibleTts() : null;
 }
