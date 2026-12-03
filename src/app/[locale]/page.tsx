@@ -353,6 +353,30 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         <div className="mx-auto flex max-w-content flex-col gap-5">
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
             <Link
+              href="/about"
+              className="type-body-md inline-flex min-h-12 items-center text-text-link underline focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2"
+            >
+              {t('footerAbout')}
+            </Link>
+            <Link
+              href="/contact"
+              className="type-body-md inline-flex min-h-12 items-center text-text-link underline focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2"
+            >
+              {t('footerContact')}
+            </Link>
+            <Link
+              href="/support"
+              className="type-body-md inline-flex min-h-12 items-center text-text-link underline focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2"
+            >
+              {t('footerSupport')}
+            </Link>
+            <Link
+              href="/terms"
+              className="type-body-md inline-flex min-h-12 items-center text-text-link underline focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2"
+            >
+              {t('footerTerms')}
+            </Link>
+            <Link
               href="/privacy"
               className="type-body-md inline-flex min-h-12 items-center text-text-link underline focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2"
             >
