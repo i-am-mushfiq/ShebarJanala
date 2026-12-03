@@ -77,6 +77,31 @@ export const loginSchema = z.object({
   pin: pinSchema,
 });
 
+export const googleLoginSchema = z.object({
+  idToken: z.string().min(1).max(4096),
+  language: localeSchema.default('bn'),
+});
+
+const emailAddress = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .max(254)
+  .email('That email address does not look right.');
+
+const password = z.string().min(6, 'Your password needs at least 6 characters.').max(128);
+
+export const emailRegisterSchema = z.object({
+  email: emailAddress,
+  password,
+  name: z.string().trim().min(2, 'Enter your name.').max(120, 'That name is too long.'),
+  language: localeSchema.default('bn'),
+});
+
+export const emailLoginSchema = z.object({ email: emailAddress, password, language: localeSchema.default('bn') });
+
+export const emailResetSchema = z.object({ email: emailAddress, language: localeSchema.default('bn') });
+
 export const loginOtpSchema = z.object({
   phone: phoneSchema,
   code: otpSchema,

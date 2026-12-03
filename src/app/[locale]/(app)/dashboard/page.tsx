@@ -14,14 +14,11 @@ import { toEligibilityProfile, profileCompleteness, suggestNextFields } from '@/
 import { fieldLabel } from '@/modules/eligibility/engine';
 import { Link } from '@/i18n/navigation';
 import { Card, Section } from '@/components/primitives/Card';
-import { Banner } from '@/components/primitives/Banner';
 import { EmptyState } from '@/components/primitives/States';
 import { ConfidenceMeter, Badge } from '@/components/primitives/Chip';
 import { Num } from '@/components/primitives/Money';
 import { OpportunityListClient } from '@/components/opportunity/OpportunityListClient';
 import { formatDate, formatRelativeDay, startOfDay } from '@/lib/format/dates';
-import { AiEngineNotice } from '@/components/chat/AiEngineNotice';
-import { describeAiMode } from '@/modules/ai/providers';
 
 /**
  * Dashboard — PRD §60.
@@ -98,7 +95,6 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const hour = new Date().getHours();
   const greeting = hour < 12 ? t('greetingMorning') : hour < 17 ? t('greetingAfternoon') : t('greetingEvening');
   const suggested = suggestNextFields(profile, 1)[0];
-  const ai = describeAiMode();
   const ti = await getTranslations('issues');
 
   const quickActions: readonly {
@@ -117,12 +113,11 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="flex flex-col gap-8">
-      <header>
-        <p className="type-body-md text-text-secondary">{greeting}</p>
-        <h1 className="type-heading-lg mt-1 text-text-primary">{session.user.name}</h1>
+      <header className="bg-hero rounded-xl px-5 py-7 shadow-elev-3 md:px-7">
+        <p className="type-body-lg text-ramp-green-100">{greeting}</p>
+        <h1 className="type-display-sm mt-1 text-white">{session.user.name}</h1>
       </header>
 
-      {!ai.isLive ? <AiEngineNotice mode={ai.mode} /> : null}
 
       {/* --------------------------------------------- profile completeness */}
       {completeness < 80 ? (
@@ -158,15 +153,20 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
                   href={action.href}
                   className={
                     action.primary
-                      ? 'flex min-h-24 flex-col items-start justify-between gap-2 rounded-lg bg-ramp-green-600 p-4 type-label-lg text-text-on-brand hover:bg-ramp-green-700 focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2'
-                      : 'flex min-h-24 flex-col items-start justify-between gap-2 rounded-lg border border-stroke-subtle bg-surface p-4 type-label-lg text-text-primary shadow-elev-1 hover:border-stroke-brand hover:bg-surface-brand-subtle focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2'
+                      ? 'bg-hero flex min-h-28 flex-col items-start justify-between gap-2 rounded-lg p-4 type-label-lg text-white shadow-elev-3 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2'
+                      : 'flex min-h-28 flex-col items-start justify-between gap-2 rounded-lg border border-stroke-subtle bg-surface p-4 type-label-lg text-text-primary shadow-elev-1 hover:border-stroke-brand hover:bg-surface-brand-subtle focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2'
                   }
                 >
-                  <Icon
-                    size={28}
-                    className={action.primary ? 'icon' : 'icon text-ramp-green-600'}
+                  <span
                     aria-hidden="true"
-                  />
+                    className={
+                      action.primary
+                        ? 'flex h-12 w-12 items-center justify-center rounded-pill bg-accent-sun text-ramp-neutral-900'
+                        : 'flex h-12 w-12 items-center justify-center rounded-pill bg-accent-mist/60 text-ramp-green-700'
+                    }
+                  >
+                    <Icon size={26} className="icon" />
+                  </span>
                   <span>{action.label}</span>
                 </Link>
               </li>
@@ -359,12 +359,6 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
           </Card>
         </Section>
       ) : null}
-
-      <Banner tone="info" statusWord={bn ? 'মনে রাখবেন' : 'Please note'}>
-        {bn
-          ? 'এই প্রোটোটাইপের কর্মসূচির তথ্য নমুনা — আবেদনের আগে সংশ্লিষ্ট অফিসে নিশ্চিত করে নিন।'
-          : 'Programme information in this prototype is sample data — confirm at the relevant office before applying.'}
-      </Banner>
     </div>
   );
 }

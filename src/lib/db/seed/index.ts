@@ -4,14 +4,17 @@ import { SEED_EDUCATION } from './opportunities-education';
 import { SEED_HEALTH } from './opportunities-health';
 import { SEED_LIVELIHOOD } from './opportunities-livelihood';
 import { SEED_SUPPORT } from './opportunities-support';
+import { SEED_OFFICIAL } from './opportunities-official';
 import { SEED_LIFE_EVENTS } from './life-events';
 import { SEED_LOCATIONS } from './locations';
 import { SEED_UNIONS } from './unions';
 import { validateRuleSet } from '@/lib/domain/rules';
+import type { RuleSet } from '@/lib/domain/rules';
 import type { SeedOpportunity } from './helpers';
 
 export { SEED_ORGANIZATIONS, SEED_LIFE_EVENTS, SEED_LOCATIONS, SEED_UNIONS };
 export type { SeedOpportunity } from './helpers';
+export { SEED_OFFICIAL };
 
 export const SEED_OPPORTUNITIES: readonly SeedOpportunity[] = [
   ...SEED_WELFARE,
@@ -19,7 +22,17 @@ export const SEED_OPPORTUNITIES: readonly SeedOpportunity[] = [
   ...SEED_HEALTH,
   ...SEED_LIVELIHOOD,
   ...SEED_SUPPORT,
+  ...SEED_OFFICIAL,
 ];
+
+/**
+ * The authored programmes with eligibility rules: the fixed corpus the offline
+ * evaluations measure. Records without rules are left out, so adding them does
+ * not move a benchmark.
+ */
+export const BENCHMARK_OPPORTUNITIES = SEED_OPPORTUNITIES.filter(
+  (o): o is SeedOpportunity & { rules: RuleSet } => o.rules !== undefined,
+);
 
 /**
  * Integrity checks run before anything is written.
@@ -65,8 +78,8 @@ export function validateSeedCorpus(): { ok: boolean; errors: string[]; warnings:
       if (!tuple[1]?.trim()) errors.push(`${where}: ${field} is missing Bangla text.`);
     }
 
-    const ruleCheck = validateRuleSet(opportunity.rules);
-    if (!ruleCheck.ok) {
+    const ruleCheck = opportunity.rules ? validateRuleSet(opportunity.rules) : null;
+    if (ruleCheck && !ruleCheck.ok) {
       errors.push(`${where}: invalid rule set — ${ruleCheck.errors.join('; ')}`);
     }
 
@@ -85,7 +98,7 @@ export function validateSeedCorpus(): { ok: boolean; errors: string[]; warnings:
     if (!opportunity.sourceUrl) {
       warnings.push(`${where}: has no source URL, so it cannot be cited.`);
     }
-    if (opportunity.rules.requiredFields.length === 0 && opportunity.category !== 'healthcare') {
+    if (opportunity.rules?.requiredFields.length === 0 && opportunity.category !== 'healthcare') {
       warnings.push(`${where}: declares no required fields — it will match every profile.`);
     }
   }

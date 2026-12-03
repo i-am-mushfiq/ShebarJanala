@@ -1,4 +1,4 @@
-import { and, eq, gt, isNull, desc, sql } from 'drizzle-orm';
+import { and, eq, gt, isNull, isNotNull, desc, sql } from 'drizzle-orm';
 import { db } from '@/lib/db/client';
 import { users, sessions, otpChallenges, userSettings, userProfiles, auditLog } from '@/lib/db/schema';
 import { hashSecret, verifySecret, fastHash, randomToken, randomNumericCode } from '@/lib/security/hash';
@@ -7,6 +7,8 @@ import { normalisePhone } from '@/lib/format/numerals';
 import { env } from '@/lib/config/env';
 import { dispatchSms, SmsDeliveryError } from '@/modules/notifications/sms.service';
 import { recordAudit } from '@/modules/admin/admin.service';
+import { emailIdentity, googleIdentity, publicPhone, signInMethod, type SignInMethod } from './identity';
+import type { GoogleProfile } from './google-token';
 import type { UserRole } from '@/lib/domain/enums';
 
 /**
@@ -58,6 +60,7 @@ export interface AuthResult {
     readonly language: 'bn' | 'en';
     readonly district: string | null;
     readonly hasPin: boolean;
+    readonly signInMethod: SignInMethod;
   };
 }
 
@@ -94,6 +97,28 @@ export async function requestOtp(rawPhone: string, purpose: OtpPurpose): Promise
     throw new AuthError('PHONE_ALREADY_REGISTERED', 'This number already has an account. Sign in instead.');
   }
   // For login and reset we do NOT reveal whether the number exists.
+
+  // An administrator issued a reset code to read to this person (there is no
+  // SMS gateway). Reuse it: creating a new challenge would replace it, and
+  // sending one would fail. The answer has the ordinary shape, so it reveals
+  // nothing the normal path would not.
+  if (purpose === 'reset_pin') {
+    const [issued] = await db
+      .select({ expiresAt: otpChallenges.expiresAt })
+      .from(otpChallenges)
+      .where(
+        and(
+          eq(otpChallenges.phone, phone),
+          eq(otpChallenges.purpose, 'reset_pin'),
+          isNotNull(otpChallenges.issuedBy),
+          isNull(otpChallenges.consumedAt),
+          gt(otpChallenges.expiresAt, new Date()),
+        ),
+      )
+      .orderBy(desc(otpChallenges.createdAt))
+      .limit(1);
+    if (issued) return { sent: true, expiresAt: issued.expiresAt, resendAfterMs: OTP_RESEND_COOLDOWN_MS };
+  }
 
   // Cooldown: prevents an accidental double-tap from sending two codes and
   // invalidating the first one the citizen already received.
@@ -361,6 +386,100 @@ export async function loginWithOtp(input: {
   return issueTokens(user, input.userAgent, input.ip);
 }
 
+/**
+ * Sign in with a verified Google identity, creating the account on first use.
+ *
+ * An existing account is deliberately NOT matched by the `email` column: that is
+ * editable, so linking on it would let one person take over another's account.
+ */
+export async function loginWithGoogle(input: {
+  profile: GoogleProfile;
+  language: 'bn' | 'en';
+  userAgent?: string;
+  ip?: string;
+}): Promise<AuthResult & { readonly created: boolean }> {
+  return loginExternal({
+    ...input,
+    method: 'google',
+    identity: googleIdentity(input.profile.subject),
+    name: input.profile.name,
+    email: input.profile.email,
+  });
+}
+
+/** Sign in with an email address Firebase has verified, creating the account on first use. */
+export async function loginWithEmail(input: {
+  email: string;
+  name: string;
+  language: 'bn' | 'en';
+  userAgent?: string;
+  ip?: string;
+}): Promise<AuthResult & { readonly created: boolean }> {
+  const email = input.email.trim().toLowerCase();
+  return loginExternal({
+    ...input,
+    method: 'email',
+    identity: emailIdentity(email),
+    name: (input.name || email.split('@')[0] || 'Citizen').slice(0, 120),
+    email,
+  });
+}
+
+/** For an identity someone else has already proven: Google or Firebase. */
+async function loginExternal(input: {
+  method: 'google' | 'email';
+  identity: string;
+  name: string;
+  email: string | null;
+  language: 'bn' | 'en';
+  userAgent?: string;
+  ip?: string;
+}): Promise<AuthResult & { readonly created: boolean }> {
+  const { identity } = input;
+
+  // Insert-or-ignore on the unique identity, so a double tap cannot fail or
+  // create two accounts.
+  const [inserted] = await db
+    .insert(users)
+    .values({ phone: identity, name: input.name, email: input.email, role: 'citizen', language: input.language })
+    .onConflictDoNothing({ target: users.phone })
+    .returning();
+
+  const user = inserted ?? (await db.select().from(users).where(eq(users.phone, identity)).limit(1))[0];
+  if (!user) throw new AuthError('INTERNAL', 'Sign-in failed. Please try again.');
+  if (user.status !== 'active') throw new AuthError('FORBIDDEN', 'This account is not active. Contact support.');
+
+  // Checked on every sign-in, so an account left half-made by a failed request
+  // is completed by the next one.
+  const [settings] = await db
+    .select({ userId: userSettings.userId })
+    .from(userSettings)
+    .where(eq(userSettings.userId, user.id))
+    .limit(1);
+  if (!settings) await db.insert(userSettings).values({ userId: user.id });
+  const [profile] = await db
+    .select({ id: userProfiles.id })
+    .from(userProfiles)
+    .where(eq(userProfiles.userId, user.id))
+    .limit(1);
+  if (!profile) {
+    await db.insert(userProfiles).values({ userId: user.id, citizenship: 'bangladeshi', shareHealthData: false });
+  }
+
+  await db.update(users).set({ lastLoginAt: new Date() }).where(eq(users.id, user.id));
+  await audit(
+    user.id,
+    user.role,
+    inserted ? `auth.register_${input.method}` : `auth.login_${input.method}`,
+    'user',
+    user.id,
+    input.ip,
+    input.userAgent,
+  );
+
+  return { ...(await issueTokens(user, input.userAgent, input.ip)), created: Boolean(inserted) };
+}
+
 export async function setPin(userId: string, pin: string): Promise<void> {
   assertPinShape(pin);
   const pinHash = await hashSecret(pin);
@@ -421,11 +540,12 @@ async function issueTokens(
     user: {
       id: user.id,
       name: user.name,
-      phone: user.phone,
+      phone: publicPhone(user.phone),
       role: user.role,
       language: user.language,
       district: user.district,
       hasPin: Boolean(user.pinHash),
+      signInMethod: signInMethod(user.phone),
     },
   };
 }
@@ -589,4 +709,44 @@ export async function pruneOtpChallenges(): Promise<number> {
     .where(sql`${otpChallenges.expiresAt} < ${Date.now() - 86_400_000}`)
     .returning({ id: otpChallenges.id });
   return removed.length;
+}
+
+/* ------------------------------------------------- admin-issued reset */
+
+/** How long a reset code an administrator reads out stays valid. */
+export const ADMIN_RESET_TTL_MS = 15 * 60 * 1000;
+
+/**
+ * Issues a one-time PIN reset code for an administrator to read to the person
+ * (by phone call-back or in person, after checking who they are). There is no
+ * SMS gateway, so this replaces "we texted you a code".
+ *
+ * The person then uses the ordinary forgot-PIN screen: `requestOtp` sees this
+ * live code and reuses it, and `verifyOtp` checks it like any other. The code
+ * is stored hashed, used once, and expires in 15 minutes. Earlier unused
+ * reset codes for the number are invalidated so only one is ever live.
+ */
+export async function issueAdminResetCode(
+  rawPhone: string,
+  issuedBy: string,
+): Promise<{ code: string; expiresAt: Date }> {
+  const phone = normalisePhone(rawPhone);
+  if (!phone) throw new AuthError('VALIDATION_FAILED', 'This account has no valid phone number.');
+
+  await db
+    .update(otpChallenges)
+    .set({ consumedAt: new Date() })
+    .where(and(eq(otpChallenges.phone, phone), eq(otpChallenges.purpose, 'reset_pin'), isNull(otpChallenges.consumedAt)));
+
+  const code = randomNumericCode(6);
+  const expiresAt = new Date(Date.now() + ADMIN_RESET_TTL_MS);
+  await db.insert(otpChallenges).values({
+    phone,
+    codeHash: fastHash(`${phone}:reset_pin:${code}`),
+    purpose: 'reset_pin',
+    attempts: 0,
+    expiresAt,
+    issuedBy,
+  });
+  return { code, expiresAt };
 }

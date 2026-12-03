@@ -14,15 +14,16 @@ import { IconButton } from '@/components/primitives/IconButton';
 import { Card } from '@/components/primitives/Card';
 import { Banner } from '@/components/primitives/Banner';
 import { Spinner } from '@/components/primitives/Spinner';
-import { ConfidenceMeter, Badge } from '@/components/primitives/Chip';
+import { Badge } from '@/components/primitives/Chip';
 import { OpportunityCard, type OpportunityCardData } from '@/components/opportunity/OpportunityCard';
 import { AiEngineNotice } from './AiEngineNotice';
+import { EvidencePanel, DecisionTrace, type ConditionView, type PlanEvidenceView } from './EvidencePanel';
 import { useToast } from '@/components/providers/ToastProvider';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useVoice, useVoiceReadable, useVoiceActions } from '@/components/providers/VoiceProvider';
 import { SpeakButton } from '@/components/voice/SpeakButton';
 import { formatTimeAgo } from '@/lib/format/dates';
-import type { AiEngine } from '@/lib/domain/enums';
+import type { AiEngine, VerificationStatus } from '@/lib/domain/enums';
 
 /**
  * Chat — PRD §61, the primary interaction surface.
@@ -53,6 +54,10 @@ interface PlanOpportunity {
   readonly deadline: string | null;
   readonly confidence: number;
   readonly isUnverified: boolean;
+  /** Absent on messages stored before evidence provenance existed. */
+  readonly verificationStatus?: VerificationStatus;
+  readonly conditions?: ConditionView[];
+  readonly decisionStatus?: string;
   readonly metReasons: { bn: string; en: string }[];
   readonly failedReasons: { bn: string; en: string }[];
   readonly unknownReasons: { bn: string; en: string }[];
@@ -79,6 +84,8 @@ export interface ChatMessage {
       readonly opportunities: PlanOpportunity[];
       readonly citations: Citation[];
       readonly ungrounded: boolean;
+      readonly evidence?: PlanEvidenceView;
+      readonly renderPath?: string;
     };
   } | null;
 }
@@ -87,7 +94,14 @@ interface TurnResponse {
   readonly conversationId: string;
   readonly userMessage: ChatMessage;
   readonly assistantMessage: ChatMessage;
-  readonly plan: { kind: string; opportunities: PlanOpportunity[]; citations: Citation[]; ungrounded: boolean };
+  readonly plan: {
+    kind: string;
+    opportunities: PlanOpportunity[];
+    citations: Citation[];
+    ungrounded: boolean;
+    evidence?: PlanEvidenceView;
+  };
+  readonly renderPath?: string;
   readonly understanding: {
     readonly lifeEvents: { event: string; matchedKeyword: string; confidence: number }[];
     readonly extractedFields: string[];
@@ -171,7 +185,7 @@ export function ChatClient({
       setMessages((current) => [
         ...current.filter((m) => m.id !== context?.optimisticId),
         data.userMessage,
-        { ...data.assistantMessage, payload: { plan: data.plan } },
+        { ...data.assistantMessage, payload: { plan: { ...data.plan, ...(data.renderPath ? { renderPath: data.renderPath } : {}) } } },
       ]);
       if (data.profileUpdated.length > 0) {
         toast.show({ tone: 'success', message: t('savedToProfile') });
@@ -279,7 +293,7 @@ export function ChatClient({
         </Button>
       </div>
 
-      <AiEngineNotice mode={aiMode} degraded={degraded} className="mt-4" />
+      <AiEngineNotice degraded={degraded} className="mt-4" />
 
       {/* ----------------------------------------------------- transcript */}
       <div className="mt-5 flex flex-1 flex-col gap-4" role="log" aria-live="polite" aria-label={t('title')}>
@@ -299,11 +313,13 @@ export function ChatClient({
           </Card>
         ) : null}
 
-        {messages.map((message) => (
+        {/* `system` rows are the citizen's fact confirmations — records, not dialogue. */}
+        {messages.filter((message) => message.role !== 'system').map((message) => (
           <MessageBubble
             key={message.id}
             message={message}
             locale={locale}
+            conversationId={conversationId}
             onFeedback={(kind) => feedback.mutate({ messageId: message.id, kind })}
           />
         ))}
@@ -441,14 +457,15 @@ export function ChatClient({
 function MessageBubble({
   message,
   locale,
+  conversationId,
   onFeedback,
 }: {
   readonly message: ChatMessage;
   readonly locale: 'bn' | 'en';
+  readonly conversationId: string | null;
   readonly onFeedback: (kind: string) => void;
 }) {
   const t = useTranslations('chat');
-  const tt = useTranslations('trust');
   const tc = useTranslations('common');
   const [showSources, setShowSources] = useState(false);
   const toast = useToast();
@@ -489,21 +506,16 @@ function MessageBubble({
           ))}
         </div>
 
-        {typeof message.confidence === 'number' && message.confidence > 0 ? (
-          <ConfidenceMeter
-            value={message.confidence}
-            label={tt('confidence')}
-            bandLabel={
-              message.confidence >= 80 ? tt('high') : message.confidence >= 55 ? tt('medium') : tt('low')
-            }
-          />
-        ) : null}
+        {/* No message-level percentage (audit defect 8): the number measured
+            the programme records, not this answer. What the answer rests on is
+            shown instead — the evidence panel, and each card's "why" list and
+            verification badge. */}
 
         <div className="flex flex-wrap items-center gap-2">
-          {message.aiEngine === 'simulated' ? (
-            <Badge tone="info">{t('engineSimulated')}</Badge>
-          ) : message.aiEngine ? (
+          {message.aiEngine && message.aiEngine !== 'simulated' ? (
             <Badge tone="success">{t('engineLive')}</Badge>
+          ) : plan && plan.opportunities.length > 0 ? (
+            <Badge tone="info">{t('matchesFound')}</Badge>
           ) : null}
 
           <button
@@ -556,6 +568,14 @@ function MessageBubble({
               </li>
             ))}
           </ul>
+        ) : null}
+
+        {plan?.evidence ? <EvidencePanel evidence={plan.evidence} locale={locale} conversationId={conversationId} /> : null}
+
+        {plan?.renderPath === 'model_verified' ? (
+          <p className="type-caption text-text-secondary">{t('verifiedByChecker')}</p>
+        ) : plan?.renderPath === 'template_verifier_rejected' ? (
+          <p className="type-caption text-text-secondary">{t('templateAfterCheck')}</p>
         ) : null}
 
         {plan?.ungrounded ? (
@@ -612,7 +632,9 @@ function MessageBubble({
                   benefitAmount: o.benefitAmount,
                   benefitPeriod: o.benefitPeriod,
                   deadline: o.deadline,
-                  verificationStatus: o.isUnverified ? 'unverified_sample' : 'verified',
+                  // Prefer the real status: `isUnverified` alone cannot tell
+                  // `outdated` or `disputed` apart from verified.
+                  verificationStatus: o.verificationStatus ?? (o.isUnverified ? 'unverified_sample' : 'verified'),
                   organization: { name: o.organisation.en, nameBn: o.organisation.bn },
                   eligibility: {
                     outcome: o.outcome,
@@ -628,6 +650,9 @@ function MessageBubble({
                 }}
                 compact
               />
+              {o.conditions && o.conditions.length > 0 ? (
+                <DecisionTrace conditions={o.conditions} decisionStatus={o.decisionStatus} locale={locale} />
+              ) : null}
             </li>
           ))}
         </ul>

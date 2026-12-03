@@ -67,7 +67,7 @@ export function AuthFlow({ mode, nextPath }: { readonly mode: AuthMode; readonly
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [lockedOut, setLockedOut] = useState(false);
   /** True once the citizen chooses the code route instead of the PIN. */
-  const [useCodeInstead, setUseCodeInstead] = useState(mode !== 'login');
+  const [useCodeInstead, setUseCodeInstead] = useState(true);
 
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
 

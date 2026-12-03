@@ -24,25 +24,47 @@ import { VoiceProvider } from '@/components/providers/VoiceProvider';
  * sheet, because there are no commands to run on a login form. The one control
  * that uses it is the dictation button beside the number and code fields.
  */
-export async function AuthPageShell({ children }: { readonly children: ReactNode }) {
+export async function AuthPageShell({
+  children,
+  admin = false,
+}: {
+  readonly children: ReactNode;
+  /** Staff sign-in: shows "Administration" under the app name instead of the tagline. */
+  readonly admin?: boolean;
+}) {
   const tc = await getTranslations('common');
 
   return (
     <VoiceProvider authenticated={false}>
-      <div className="flex min-h-screen flex-col bg-canvas-plain">
-        <header className="flex h-appbar items-center justify-between gap-3 px-4 pt-safe">
+      <div className="relative flex min-h-screen flex-col bg-canvas">
+        {/* The app's curved gradient band behind the top of the sign-in card. */}
+        <div aria-hidden="true" className="bg-hero absolute inset-x-0 top-0 h-80 rounded-b-2xl" />
+        <header className="relative flex h-appbar items-center justify-between gap-3 px-4 pt-safe">
           <Link
             href="/"
-            className="inline-flex min-h-12 items-center gap-2 rounded-md px-2 type-label-lg text-text-primary hover:bg-surface-sunken focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2"
+            className="inline-flex min-h-12 items-center gap-2 rounded-md px-2 type-label-lg text-white hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             <ArrowLeft size={24} className="icon" aria-hidden="true" />
             {tc('back')}
           </Link>
-          <LocaleSwitcher compact />
+          <span className="rounded-pill bg-surface shadow-elev-2">
+            <LocaleSwitcher compact />
+          </span>
         </header>
 
-        <main id="main" className="flex flex-1 items-start justify-center px-4 pb-16 pt-4">
-          {children}
+        <main id="main" className="relative flex flex-1 flex-col items-center px-4 pb-16 pt-2">
+          {/* The app's mark, name and promise above the card. */}
+          <div className="mb-5 flex w-full max-w-form items-center gap-4 text-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icon.png" alt="" className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain p-1.5 shadow-elev-3" />
+            <div className="min-w-0">
+              <p className="type-heading-md">{admin ? `${tc('appName')} · ${tc('adminName')}` : tc('appName')}</p>
+              <p className="type-body-md text-ramp-green-100">{admin ? tc('umbrellaName') : tc('tagline')}</p>
+            </div>
+          </div>
+          <div className="flex w-full max-w-form justify-center rounded-xl border border-stroke-subtle bg-surface p-5 shadow-elev-4 md:p-7">
+            {children}
+          </div>
         </main>
       </div>
     </VoiceProvider>

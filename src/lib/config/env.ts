@@ -98,7 +98,63 @@ const schema = z.object({
    */
   DEEPSEEK_EXTRA_BODY: optionalStr,
 
+  /**
+   * Jev (TypeSafe System One) — the semantic decision model. Server-only: it
+   * is read here and nowhere else, and this module is never imported by a
+   * client component. Absent, the semantic layer falls back to the pattern
+   * extractor with every rights-relevant fact held for citizen confirmation.
+   */
+  JEV_API_KEY: optionalStr,
+  /**
+   * Pinned, not `jev-latest`: acceptance thresholds are calibrated against a
+   * specific model version, and an alias can move underneath them. Change this
+   * only together with a new calibration run (see evaluation/jev/README.md).
+   */
+  JEV_MODEL: nonEmpty.default('jev-1.13.0'),
+  JEV_BASE_URL: nonEmpty.default('https://api.typesafe.ai'),
+  /** Per attempt. Measured p95 is 587 ms (evaluation run 2026-09-30); the turn budget caps the total anyway. */
+  JEV_TIMEOUT_MS: int(2_000),
+  /**
+   * Which engine interprets citizen language. `auto` picks Jev when its key is
+   * present, else the generative LLM answering the same typed questions
+   * (`llm_typed`) when a provider is live, else the pattern extractor. `llm` is
+   * the older free-form civic frame, kept only for the ablation. An explicit value is honoured even when its key is
+   * missing, so a misconfiguration surfaces instead of silently switching.
+   */
+  SEMANTIC_ENGINE: z.enum(['auto', 'jev', 'llm_typed', 'llm', 'pattern']).default('auto'),
+  /**
+   * Jev re-ranking of retrieved programmes. OFF by default: it raised R@1 in
+   * the retrieval ablation, but its effect inside the eligibility-banded
+   * production ranker has not been measured end to end.
+   */
+  JEV_RERANK: bool(false),
+  /**
+   * Move programmes Jev judges clearly unrelated to the message below the
+   * others in chat recommendations. See modules/ai/relevance.
+   */
+  JEV_RELEVANCE_ORDER: bool(true),
+
+  /**
+   * OAuth "Web application" client ID from Google Cloud. The Android app asks
+   * for tokens addressed to it. Unset, Google sign-in is switched off.
+   */
+  GOOGLE_CLIENT_ID: optionalStr,
+
+  /** Published on the privacy and account deletion pages. */
+  SUPPORT_EMAIL: optionalStr,
+
+  /**
+   * Web API key of the Firebase project that holds email accounts. Unset, email
+   * sign-in is switched off.
+   */
+  FIREBASE_API_KEY: optionalStr,
+
   OTP_DEV_ECHO: bool(true),
+  /**
+   * Shows SMS-code sign-up and code sign-in on the website, like the app's
+   * `OTP_FLOWS` build flag. Off until an SMS provider can deliver the codes.
+   */
+  OTP_FLOWS: bool(false),
   /**
    * `ssl_wireless | bulksmsbd | twilio` dispatch a real message and need
    * SMS_API_KEY. `demo` needs no credential at all: it logs the message to
@@ -165,6 +221,14 @@ const schema = z.object({
    */
   VOICE_MODE: z.enum(['auto', 'server', 'browser']).default('auto'),
 
+  /**
+   * Which speech-to-text API `STT_API_KEY` belongs to.
+   *
+   *   openai-compatible  OpenAI, Groq, a self-hosted whisper.cpp (the default)
+   *   elevenlabs         ElevenLabs Scribe: a different API (key in `xi-api-key`,
+   *                      `/speech-to-text`, `model_id`), so it has its own adapter
+   */
+  STT_PROVIDER: z.enum(['openai-compatible', 'elevenlabs']).default('openai-compatible'),
   STT_API_KEY: optionalStr,
   STT_BASE_URL: nonEmpty.default('https://api.openai.com/v1'),
   STT_MODEL: nonEmpty.default('whisper-1'),
@@ -197,6 +261,11 @@ const schema = z.object({
   ),
 
   /** Text-to-speech, OPTIONAL — used only when the browser has no Bangla voice. */
+  /**
+   * `openai-compatible` (default) or `elevenlabs`. With ElevenLabs for both
+   * directions, `STT_API_KEY` is reused when `TTS_API_KEY` is unset.
+   */
+  TTS_PROVIDER: z.enum(['openai-compatible', 'elevenlabs']).default('openai-compatible'),
   TTS_API_KEY: optionalStr,
   TTS_BASE_URL: nonEmpty.default('https://api.openai.com/v1'),
   TTS_MODEL: nonEmpty.default('tts-1'),
@@ -328,6 +397,9 @@ export function aiConfigProblems(): string[] {
       'DEEPSEEK_REASONING_EFFORT is set but thinking is disabled, so it has no effect and is not sent.',
     );
   }
+  if (env.SEMANTIC_ENGINE === 'jev' && !env.JEV_API_KEY) {
+    problems.push('SEMANTIC_ENGINE is "jev" but JEV_API_KEY is not set; every Jev call will fail and fall back.');
+  }
   if (env.DEEPSEEK_EXTRA_BODY) {
     try {
       const parsed: unknown = JSON.parse(env.DEEPSEEK_EXTRA_BODY);
@@ -339,6 +411,20 @@ export function aiConfigProblems(): string[] {
     }
   }
   return problems;
+}
+
+/** Which engine interprets citizen language into structured evidence. */
+export type SemanticEngine = 'jev' | 'llm_typed' | 'llm' | 'pattern';
+
+/**
+ * The fallback chain is Jev → typed LLM → patterns held for confirmation; this
+ * picks where the chain STARTS. A Jev failure at request time falls through to
+ * the typed LLM when one is live (civic-frame.ts).
+ */
+export function resolveSemanticEngine(): SemanticEngine {
+  if (env.SEMANTIC_ENGINE !== 'auto') return env.SEMANTIC_ENGINE;
+  if (env.JEV_API_KEY) return 'jev';
+  return resolveAiMode() === 'simulated' ? 'pattern' : 'llm_typed';
 }
 
 /** True when real vector embeddings are available; otherwise BM25 is used. */

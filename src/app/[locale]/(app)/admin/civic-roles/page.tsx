@@ -1,3 +1,4 @@
+import { publicPhone } from '@/modules/auth/identity';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import { desc, ne } from 'drizzle-orm';
@@ -58,7 +59,7 @@ export default async function AdminCivicRolesPage({ params }: { params: Promise<
       <AdminNav />
 
       <CivicRoleAssignment
-        items={rows}
+        items={rows.map((r) => ({ ...r, phone: publicPhone(r.phone) }))}
         unions={unions.map((u) => ({ id: u.id, name: u.name, nameBn: u.nameBn }))}
         donorOrgs={donorOrgs.map((d) => ({ id: d.id, name: d.name }))}
         canManage={canManageUsers(session.user.role)}
