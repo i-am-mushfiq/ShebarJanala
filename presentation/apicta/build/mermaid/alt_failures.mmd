@@ -1,0 +1,15 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  F1["No AI keys"]:::core --> R1["Patterns, facts held for confirmation · template"]:::box
+  F2["Jev fails"]:::core --> R2["Typed LLM, then patterns · marked degraded"]:::box
+  F3["Writing model fails"]:::core --> R3["Template reply, labelled"]:::box
+  F4["Verifier down"]:::core --> R4["Template reply (fails closed)"]:::box
+  F5["Nothing found"]:::core --> R5["Model not called · says so"]:::box
+  F6["Map service down"]:::core --> R6["Sample locations, labelled"]:::box
+  F7["DC outage"]:::core --> R7["DR site with replicated MySQL"]:::app

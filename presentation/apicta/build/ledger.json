@@ -1,0 +1,1524 @@
+{
+ "S01": {
+  "id": "S01",
+  "claim": "Bangladesh population 169.8 million (Population and Housing Census 2022, final figures)",
+  "figures": [
+   "169.8"
+  ],
+  "source": "BBS Census 2022 final, as reported by Dhaka Tribune \"68% Bangladeshis live in villages\" (https://www.dhakatribune.com/bangladesh/332419/report-68%25-bangladeshis-live-in-villages), accessed 2026-12-01",
+  "status": "press",
+  "cite": "BBS Census 2022 (final), via Dhaka Tribune"
+ },
+ "S02": {
+  "id": "S02",
+  "claim": "68.34% of people live in rural areas, 31.66% urban (Census 2022 final)",
+  "figures": [
+   "68.34",
+   "31.66"
+  ],
+  "source": "Financial Express editorial on the Census 2022 report (https://thefinancialexpress.com.bd/editorial/a-grim-feature-of-population-and-household-census-report-2022); Dhaka Tribune (same split), accessed 2026-12-01",
+  "status": "press",
+  "cite": "BBS Census 2022 (final), via Financial Express"
+ },
+ "S03": {
+  "id": "S03",
+  "claim": "Literacy rate (age 7+) 74.80% in the final Census 2022 report; the preliminary report gave 74.66%",
+  "figures": [
+   "74.80",
+   "74.66",
+   "7"
+  ],
+  "source": "Financial Express editorial (final: 74.80%); The Daily Star 27 Jul 2022 (preliminary: 74.66%), https://www.thedailystar.net/node/3080701",
+  "status": "press",
+  "cite": "BBS Census 2022, via Financial Express / Daily Star"
+ },
+ "S04": {
+  "id": "S04",
+  "claim": "Poverty fell from 48.9% (2000) and 31.5% (2010) to 18.7% (2022); extreme poverty from 34.3% and 17.6% to 5.6%",
+  "figures": [
+   "48.9",
+   "31.5",
+   "18.7",
+   "34.3",
+   "17.6",
+   "5.6"
+  ],
+  "source": "Finance Division, Social Security Budget Report FY2025-26, pp. 28 and 64 (citing HIES), https://socialprotection.gov.bd/wp-content/uploads/2025/08/SP-Budget-Report-25-26.pdf",
+  "status": "official",
+  "cite": "Finance Division, Social Security Budget Report FY2025-26 (HIES)"
+ },
+ "S05": {
+  "id": "S05",
+  "claim": "Social security budget FY2025-26 is Tk 1,16,731 crore: 14.78% of the national budget and 1.87% of GDP; about 41% goes to social assistance",
+  "figures": [
+   "1,16,731",
+   "14.78",
+   "1.87",
+   "41"
+  ],
+  "source": "Finance Division, Social Security Budget Report FY2025-26, p. 15",
+  "status": "official",
+  "cite": "Finance Division, SS Budget Report FY2025-26, p.15"
+ },
+ "S06": {
+  "id": "S06",
+  "claim": "95 social security programmes in FY2025-26, consolidated from 140 in FY2024-25",
+  "figures": [
+   "95",
+   "140"
+  ],
+  "source": "Finance Division, Social Security Budget Report FY2025-26, pp. 33 and 45",
+  "status": "official",
+  "cite": "Finance Division, SS Budget Report FY2025-26, p.45"
+ },
+ "S07": {
+  "id": "S07",
+  "claim": "Old Age Allowance FY2025-26: 61 lakh beneficiaries, Tk 650 a month, Tk 4,791.31 crore; men 65+, women 62+, yearly income below Tk 10,000",
+  "figures": [
+   "61",
+   "650",
+   "4,791.31",
+   "65",
+   "62",
+   "10,000"
+  ],
+  "source": "Finance Division, Social Security Budget Report FY2025-26, p. 76 and Table 3.1 p. 73",
+  "status": "official",
+  "cite": "Finance Division, SS Budget Report FY2025-26, p.76"
+ },
+ "S08": {
+  "id": "S08",
+  "claim": "Allowance for Widow and Deserted Women FY2025-26: 29 lakh beneficiaries, Tk 650 a month, Tk 2,277.83 crore; yearly income below Tk 12,000",
+  "figures": [
+   "29",
+   "650",
+   "2,277.83",
+   "12,000"
+  ],
+  "source": "Finance Division, Social Security Budget Report FY2025-26, p. 77",
+  "status": "official",
+  "cite": "Finance Division, SS Budget Report FY2025-26, p.77"
+ },
+ "S09": {
+  "id": "S09",
+  "claim": "About 22% of social benefits go to the top 20% of households (inclusion errors)",
+  "figures": [
+   "22",
+   "20"
+  ],
+  "source": "Finance Division, Social Security Budget Report FY2025-26, p. 56, citing World Bank ASPIRE 2023",
+  "status": "official",
+  "cite": "Finance Division SS Budget Report FY2025-26 p.56, citing ASPIRE 2023"
+ },
+ "S10": {
+  "id": "S10",
+  "claim": "The G2P payment system pays over 35 million beneficiaries directly, each verified by NID and registered phone",
+  "figures": [
+   "35"
+  ],
+  "source": "Finance Division, Social Security Budget Report FY2025-26, p. 69",
+  "status": "official",
+  "cite": "Finance Division, SS Budget Report FY2025-26, p.69"
+ },
+ "S11": {
+  "id": "S11",
+  "claim": "HIES 2022 analysis: 53.9% of poor and vulnerable families are excluded from social protection, while 62% of non-poor households receive some benefit",
+  "figures": [
+   "53.9",
+   "62"
+  ],
+  "source": "The Daily Star report on a government taskforce analysis of HIES 2022 (https://www.thedailystar.net/node/3813871, found via search 2026-12-01; the page could not be fetched, primary analysis not read)",
+  "status": "press",
+  "cite": "HIES 2022 analysis reported by The Daily Star (primary not read)"
+ },
+ "S12": {
+  "id": "S12",
+  "claim": "BBS ICT Access and Use Survey, Apr-Jun 2026 (Q4 FY2025-26): 89.6% of people aged 5+ used a mobile phone; internet use 59.2% (55.0% a year earlier); 65.6% own a phone; 75.1% of households have smartphone access; sample 61,632 households in 2,568 areas across 64 districts",
+  "figures": [
+   "89.6",
+   "59.2",
+   "55.0",
+   "65.6",
+   "75.1",
+   "61,632",
+   "2,568",
+   "64",
+   "5"
+  ],
+  "source": "The Daily Star, \"Mobile phone use reaches 89.6% in Bangladesh: BBS\", 20 Sep 2026, https://thedailystar.net/news/technology/news/mobile-phone-use-reaches-896-bangladesh-bbs-4278021",
+  "status": "press",
+  "cite": "BBS ICT Access & Use Survey Q4 FY2025-26, via The Daily Star (20 Sep 2026)"
+ },
+ "S13": {
+  "id": "S13",
+  "claim": "Digital divide: 61.6% of urban vs 48.2% of rural households use the internet (BBS, end 2024); smartphone ownership 50.1% of males vs 40.6% of females (BBS FY2024-25 annual)",
+  "figures": [
+   "61.6",
+   "48.2",
+   "50.1",
+   "40.6"
+  ],
+  "source": "The Daily Star \"Rural areas lag behind as digital divide persists\" (https://tds-images.thedailystar.net/business/economy/news/rural-areas-lag-behind-digital-divide-persists-4153326); TBS; Dhaka Tribune, accessed 2026-12-01",
+  "status": "press",
+  "cite": "BBS ICT surveys 2024-25, via The Daily Star / TBS"
+ },
+ "S14": {
+  "id": "S14",
+  "claim": "191.39 million mobile subscriptions (Sep 2026); 122.26 million mobile internet subscriptions (Aug 2026); BTRC counts an internet subscriber as anyone online at least once in the previous 90 days",
+  "figures": [
+   "191.39",
+   "122.26",
+   "90"
+  ],
+  "source": "BTRC data reported by BSS: https://www.bssnews.net/special-stories/445124 and https://www.bssnews.net/others/427842, accessed 2026-12-01",
+  "status": "press",
+  "cite": "BTRC, via BSS (Sep / Aug 2026)"
+ },
+ "S15": {
+  "id": "S15",
+  "claim": "More than 9,500 Digital Centres operate nationwide (Union Digital Centres and others)",
+  "figures": [
+   "9,500"
+  ],
+  "source": "UNDP Bangladesh, \"Empowering Digital Centre Entrepreneurs for Better Citizen Services\" (https://www.undp.org/bangladesh/news/empowering-digital-centre-entrepreneurs-better-citizen-services), accessed 2026-12-01",
+  "status": "press",
+  "cite": "UNDP Bangladesh (2025)"
+ },
+ "S16": {
+  "id": "S16",
+  "claim": "About 4,554 Union Parishads (sources range 4,451 to 4,599 by year)",
+  "figures": [
+   "4,554",
+   "4,451",
+   "4,599"
+  ],
+  "source": "SNG-WOFI country profile Bangladesh (https://www.sng-wofi.org/country_profiles/bangladesh.html): 4,554; ADB PPP Monitor: 4,451; Wikipedia: 4,599. No LGD primary count found",
+  "status": "press",
+  "cite": "SNG-WOFI country profile (OECD/UCLG); range from ADB and Wikipedia"
+ },
+ "S17": {
+  "id": "S17",
+  "claim": "40.8% of people aged 5+ did not use the internet in Apr-Jun 2026 (100% minus 59.2%)",
+  "figures": [
+   "40.8",
+   "100",
+   "59.2"
+  ],
+  "source": "Derived from S12",
+  "status": "derived",
+  "cite": "Derived from BBS Q4 FY2025-26 (S12)"
+ },
+ "S18": {
+  "id": "S18",
+  "claim": "Haqdarshak (India) runs an app with trained field workers that screens citizens for welfare schemes, works offline, and lists plans to build a citizen app for Bangladesh",
+  "figures": [],
+  "source": "MIT Solve solution listing (https://solve.mit.edu/solutions/15330), accessed 2026-12-01; launch in Bangladesh not confirmed",
+  "status": "press",
+  "cite": "MIT Solve listing for Haqdarshak"
+ },
+ "S19": {
+  "id": "S19",
+  "claim": "Ministry of Social Welfare launched the Family Card in March 2026 to bring cash allowances and subsidised goods under one card",
+  "figures": [],
+  "source": "Wikipedia \"Family Card\" (https://en.wikipedia.org/wiki/Family_Card), accessed 2026-12-01; not checked against a ministry source",
+  "status": "unverified",
+  "cite": "Wikipedia \"Family Card\" (not checked against a ministry source)"
+ },
+ "S20": {
+  "id": "S20",
+  "claim": "CPD attributes part of social safety net inefficiency to unawareness of programmes and their eligibility",
+  "figures": [],
+  "source": "CPD, \"Estimating Gap of the Social Safety Net Programmes in Bangladesh\" (2023), https://cpd.org.bd/resources/2023/09/Estimating-Gap-of-The-Social-Safety-Net-Programmes-In-Bangladesh.pdf (summary via search; report not read in full)",
+  "status": "press",
+  "cite": "CPD 2023, Estimating Gap of the SSNPs"
+ },
+ "S21": {
+  "id": "S21",
+  "claim": "Existing channels: myGov, National Helpline 333, Union Digital Centres, ministry portals, general-purpose AI",
+  "figures": [
+   "333"
+  ],
+  "source": "[Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md §02",
+  "paths": [
+   "[Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md"
+  ],
+  "status": "docs-only",
+  "cite": "Final whitepaper §02"
+ },
+ "C01": {
+  "id": "C01",
+  "claim": "APICTA Public Sector & Government (HC-PSG) criteria: Uniqueness 25% (Technology & Innovation 60, Trend setting 40); Proof of Concept 30% (Accessibility & Reach 50, Transparency & Impact on Quality of Life 50); Functionalities & Features 25% (User Requirements 50, Compatibility & Interoperability 50); Quality 20% (Content & Standard 60, Product Stability & Reliability 40)",
+  "figures": [
+   "25",
+   "30",
+   "20",
+   "60",
+   "40",
+   "50"
+  ],
+  "source": "https://apicta.org/public-sector-and-government-hc-psg/ (fetched 2026-12-01)",
+  "status": "official",
+  "cite": "apicta.org, HC-PSG category page (fetched 1 Dec 2026)"
+ },
+ "C02": {
+  "id": "C02",
+  "claim": "APICTA Inclusion & Community Services (HC-IC) criteria: Uniqueness 25%; Market Potential 30% (Market Share & Potential 60, Business & Financial Model 40); Functionalities & Features 25%; Quality & Application of Technology 20%",
+  "figures": [
+   "25",
+   "30",
+   "20",
+   "60",
+   "40"
+  ],
+  "source": "https://apicta.org/inclusions-community-services-hc-ic/ (fetched 2026-12-01)",
+  "status": "official",
+  "cite": "apicta.org, HC-IC category page (fetched 1 Dec 2026)"
+ },
+ "C03": {
+  "id": "C03",
+  "claim": "Judging format: 10 minutes presentation and demo, 10 minutes Q&A, English, panels of 3-4 judges",
+  "figures": [
+   "10",
+   "3",
+   "4"
+  ],
+  "source": "https://apicta.org/judging/ (fetched 2026-12-01)",
+  "status": "official",
+  "cite": "apicta.org/judging"
+ },
+ "C04": {
+  "id": "C04",
+  "claim": "PSG eligibility: \"Only nominations from Government owned or controlled entities or Government led delivered can apply.\"",
+  "figures": [],
+  "source": "https://apicta.org/public-sector-and-government-hc-psg/",
+  "status": "official",
+  "cite": "apicta.org, HC-PSG category page"
+ },
+ "C05": {
+  "id": "C05",
+  "claim": "APICTA Awards 2026: Jakarta, Indonesia, 8-11 December 2026; nomination deadline 7 November 2026",
+  "figures": [
+   "8",
+   "11",
+   "7"
+  ],
+  "source": "https://apicta.org/apicta-2026/ and https://apicta.org/nomination/ (fetched 2026-12-01)",
+  "status": "official",
+  "cite": "apicta.org/apicta-2026, /nomination"
+ },
+ "C06": {
+  "id": "C06",
+  "claim": "An entry that won an APICTA award in one of the last three competitions is not eligible as a new entry (nominees are not barred)",
+  "figures": [],
+  "source": "https://apicta.org/categories/ section C",
+  "status": "official",
+  "cite": "apicta.org/categories §C"
+ },
+ "C10": {
+  "id": "C10",
+  "claim": "Bangladesh ICT & Innovation Awards 2025 (organised by BIIN): Champion, Public Sector and Government group, Shebar Janala, ImpactFuse Coalition",
+  "figures": [],
+  "source": "Award photo in docs/Final_Shebar_janala.pptx slide 6 (ppt/media/image2.jpg)",
+  "paths": [
+   "docs/Final_Shebar_janala.pptx"
+  ],
+  "status": "docs-only",
+  "cite": "Award photo, docs/Final_Shebar_janala.pptx slide 6"
+ },
+ "C11": {
+  "id": "C11",
+  "claim": "APICTA Awards 2025 (24th, Kaohsiung): Certificate of Participation to ImpactFuse Coalition, Shebar Janala, \"being a nominee\", 8 December 2025",
+  "figures": [
+   "24",
+   "8"
+  ],
+  "source": "Certificate image in docs/Final_Shebar_janala.pptx slide 6 (ppt/media/image3.jpg)",
+  "paths": [
+   "docs/Final_Shebar_janala.pptx"
+  ],
+  "status": "docs-only",
+  "cite": "APICTA 2025 certificate, docs/Final_Shebar_janala.pptx slide 6"
+ },
+ "C12": {
+  "id": "C12",
+  "claim": "Innovation World Cup: the photo reads \"Category: SDG\" and \"Bronze Medal\"; the same deck labels it \"Runner-Up\"; the product name is not visible",
+  "figures": [],
+  "source": "docs/Final_Shebar_janala.pptx slide 6 (ppt/media/image4.jpg) vs slide text",
+  "paths": [
+   "docs/Final_Shebar_janala.pptx"
+  ],
+  "status": "conflict",
+  "cite": "docs/Final_Shebar_janala.pptx slide 6 (photo vs caption)"
+ },
+ "C13": {
+  "id": "C13",
+  "claim": "The team deck claims 7 awards; 3 are backed by an image in the repository, so 4 are not",
+  "figures": [
+   "7",
+   "3",
+   "4"
+  ],
+  "source": "docs/Final_Shebar_janala.pptx slide 6",
+  "paths": [
+   "docs/Final_Shebar_janala.pptx"
+  ],
+  "status": "unverified",
+  "cite": "docs/Final_Shebar_janala.pptx slide 6"
+ },
+ "C14": {
+  "id": "C14",
+  "claim": "BCOLBD 2026 (AI category, as Shebar Janala): preliminary whitepaper selected for the final; final deadline 4 Sep 2026; outcome not recorded",
+  "figures": [
+   "4"
+  ],
+  "source": "[Misc]/docs/research-and-submissions/WHITEPAPER-CODEBASE-AUDIT.md; BCOLBD final-round guideline PDF; ONBOARDING-REPORT.md §7",
+  "paths": [
+   "[Misc]/docs/research-and-submissions/WHITEPAPER-CODEBASE-AUDIT.md",
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "docs-only",
+  "cite": "BCOLBD guideline PDF; ONBOARDING-REPORT §7"
+ },
+ "C15": {
+  "id": "C15",
+  "claim": "Earlier Shebar Janala complaint pilot: 2 districts, 33 citizens, 102 complaints. No records in either repository; the final whitepaper says no pilot or field outcome has been completed",
+  "figures": [
+   "2",
+   "33",
+   "102"
+  ],
+  "source": "[Misc]/docs/research-and-submissions/ShebarJanala_whitepaper.pdf §2.3 vs [Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md",
+  "paths": [
+   "[Misc]/docs/research-and-submissions/ShebarJanala_whitepaper.pdf",
+   "[Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md"
+  ],
+  "status": "conflict",
+  "cite": "Preliminary vs final whitepaper (conflict)"
+ },
+ "P01": {
+  "id": "P01",
+  "claim": "Repository snapshot: about 48,061 lines of TypeScript, 47 tables, 60 API route files with 86 handlers, 40 pages, 19 service modules, 40 test files",
+  "figures": [
+   "48,061",
+   "47",
+   "60",
+   "86",
+   "40",
+   "19"
+  ],
+  "source": "Counted 2026-12-01: src/lib/db/schema.ts (sqliteTable), src/app/api/**/route.ts, src/app/**/page.tsx, src/modules/, tests/",
+  "paths": [
+   "src/lib/db/schema.ts",
+   "src/app/api",
+   "src/modules",
+   "tests"
+  ],
+  "status": "verified-code",
+  "cite": "Repo count, 1 Dec 2026 (src/, tests/)"
+ },
+ "P02": {
+  "id": "P02",
+  "claim": "949 automated tests, 945 passing; the 4 failures are in one test file that lags the code",
+  "figures": [
+   "949",
+   "945",
+   "4"
+  ],
+  "source": "vitest run on 2026-11-01, ONBOARDING-REPORT.md §8.1; failing file tests/ai/conversation-context.test.ts",
+  "paths": [
+   "ONBOARDING-REPORT.md",
+   "tests/ai/conversation-context.test.ts"
+  ],
+  "status": "verified-run",
+  "cite": "vitest run 1 Nov 2026 (ONBOARDING-REPORT §8.1)"
+ },
+ "P03": {
+  "id": "P03",
+  "claim": "Seed catalogue: 42 programmes, 146 rule conditions, 11 categories, 24 organisations, 15 life events, 327 sample service locations, 5 sample unions; 0 verified (37 unverified, 4 pending review, 1 disputed)",
+  "figures": [
+   "42",
+   "146",
+   "11",
+   "24",
+   "15",
+   "327",
+   "5",
+   "0",
+   "37",
+   "4",
+   "1"
+  ],
+  "source": "src/lib/db/seed/ (counts from seeding a local copy, ONBOARDING-REPORT.md §4)",
+  "paths": [
+   "src/lib/db/seed/index.ts",
+   "src/lib/db/seed/VERIFICATION.md"
+  ],
+  "status": "verified-run",
+  "cite": "src/lib/db/seed/ (local seed count)"
+ },
+ "P04": {
+  "id": "P04",
+  "claim": "Deterministic engine eligibility-engine@2.0.0 with four outcomes (eligible, partially_eligible, not_eligible, unknown) and 13 condition operators; a missing fact yields unknown",
+  "figures": [
+   "2.0.0",
+   "13"
+  ],
+  "source": "src/modules/eligibility/engine.ts (ENGINE_VERSION line 383; evaluate and decideOutcome)",
+  "paths": [
+   "src/modules/eligibility/engine.ts"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/eligibility/engine.ts"
+ },
+ "P05": {
+  "id": "P05",
+  "claim": "Confidence ceilings by trust state: verified 100, pending review 75, unverified sample 65, outdated 45, disputed 25",
+  "figures": [
+   "100",
+   "75",
+   "65",
+   "45",
+   "25"
+  ],
+  "source": "src/modules/ai/confidence.ts lines 63-69",
+  "paths": [
+   "src/modules/ai/confidence.ts"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/ai/confidence.ts"
+ },
+ "P06": {
+  "id": "P06",
+  "claim": "Hand-written BM25 retrieval (k1 = 1.5, b = 0.75) with a metadata pre-filter; optional embeddings fused by reciprocal rank fusion (k = 60), never run in a reported benchmark",
+  "figures": [
+   "1.5",
+   "0.75",
+   "60"
+  ],
+  "source": "src/modules/knowledge/ranking.ts, src/modules/knowledge/retrieval.ts; evaluation/results/latest.md (\"not run\")",
+  "paths": [
+   "src/modules/knowledge/ranking.ts",
+   "src/modules/knowledge/retrieval.ts",
+   "evaluation/results/latest.md"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/knowledge/ranking.ts, retrieval.ts"
+ },
+ "P07": {
+  "id": "P07",
+  "claim": "Ranking weights: eligibility 40, preference 15, location 15, deadline 10, popularity 10, similar-user success 10 (fixed at a neutral 50)",
+  "figures": [
+   "40",
+   "15",
+   "10",
+   "50"
+  ],
+  "source": "src/modules/recommendation/ranker.ts RANKING_WEIGHTS (line 27)",
+  "paths": [
+   "src/modules/recommendation/ranker.ts"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/recommendation/ranker.ts"
+ },
+ "P08": {
+  "id": "P08",
+  "claim": "Evidence policy: accept a fact at p >= 0.90, ask the citizen to confirm at 0.50-0.90, otherwise not a fact. Thresholds labelled PROVISIONAL",
+  "figures": [
+   "0.90",
+   "0.50"
+  ],
+  "source": "src/modules/ai/decision/policy.ts line 72",
+  "paths": [
+   "src/modules/ai/decision/policy.ts"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/ai/decision/policy.ts"
+ },
+ "P09": {
+  "id": "P09",
+  "claim": "Conversation pipeline order: redact, load context, understand, evidence ledger, retrieve, decide, plan, render, persist; the plan is fixed before any model writes",
+  "figures": [],
+  "source": "src/modules/ai/conversation.service.ts runTurn (lines 411-733)",
+  "paths": [
+   "src/modules/ai/conversation.service.ts"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/ai/conversation.service.ts (runTurn)"
+ },
+ "P10": {
+  "id": "P10",
+  "claim": "Render gates: injection check, provider, numeric check (money must come from the plan), verifier; any failure shows a deterministic bilingual template (fails closed)",
+  "figures": [],
+  "source": "src/modules/ai/render.ts, grounding.ts, verifier.ts",
+  "paths": [
+   "src/modules/ai/render.ts",
+   "src/modules/ai/grounding.ts",
+   "src/modules/ai/verifier.ts"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/ai/render.ts, grounding.ts, verifier.ts"
+ },
+ "P11": {
+  "id": "P11",
+  "claim": "Personal-data redaction (phone numbers, ID numbers, email, cued names) before any vendor call; medical conditions and sealed AI-log values encrypted with AES-256-GCM",
+  "figures": [
+   "256"
+  ],
+  "source": "src/modules/ai/redact.ts; docs/architecture/01-existing-architecture.md §1.9",
+  "paths": [
+   "src/modules/ai/redact.ts",
+   "docs/architecture/01-existing-architecture.md"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/ai/redact.ts; docs/architecture/01 §1.9"
+ },
+ "P12": {
+  "id": "P12",
+  "claim": "Retention: conversations 730 days, AI logs 365 days; ledger and audit log never deleted",
+  "figures": [
+   "730",
+   "365"
+  ],
+  "source": "ONBOARDING-REPORT.md §5.4 (documented)",
+  "paths": [
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "docs-only",
+  "cite": "ONBOARDING-REPORT §5.4"
+ },
+ "P13": {
+  "id": "P13",
+  "claim": "Two SHA-256 hash chains (financial ledger, audit log) with an offline audit script; ledger:audit found 8 and 5 rows intact on a local database copy",
+  "figures": [
+   "256",
+   "8",
+   "5"
+  ],
+  "source": "src/modules/ledger/; scripts run 2026-11-01 (ONBOARDING-REPORT.md §8.1); [Misc]/docs/technical/LEDGER-INTEGRITY.md",
+  "paths": [
+   "src/modules/ledger",
+   "[Misc]/docs/technical/LEDGER-INTEGRITY.md"
+  ],
+  "status": "verified-run",
+  "cite": "src/modules/ledger; ledger:audit run 1 Nov 2026"
+ },
+ "P14": {
+  "id": "P14",
+  "claim": "Deterministic Bangla and Banglish voice navigation: 33 of 33 commands recognised in the offline check",
+  "figures": [
+   "33"
+  ],
+  "source": "npm run voice:bangla, 2026-11-01 (ONBOARDING-REPORT.md §8.1)",
+  "paths": [
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "verified-run",
+  "cite": "voice:bangla run 1 Nov 2026"
+ },
+ "P15": {
+  "id": "P15",
+  "claim": "Journey: save with an 8-status tracker, action plans from programme steps, timeline, 7 notification types, 35-field profile, 3 themes including sunlight mode",
+  "figures": [
+   "8",
+   "7",
+   "35",
+   "3"
+  ],
+  "source": "ONBOARDING-REPORT.md §4C (code present)",
+  "paths": [
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "docs-only",
+  "cite": "ONBOARDING-REPORT §4C"
+ },
+ "P16": {
+  "id": "P16",
+  "claim": "Bhorosha design system v1.0: 17 sp base text, 48-64 dp touch targets, labels always visible, Bangla type rules, contrast asserted in tests",
+  "figures": [
+   "1.0",
+   "17",
+   "48",
+   "64"
+  ],
+  "source": "ONBOARDING-REPORT.md §6; tailwind.config.ts",
+  "paths": [
+   "ONBOARDING-REPORT.md",
+   "tailwind.config.ts"
+  ],
+  "status": "docs-only",
+  "cite": "ONBOARDING-REPORT §6"
+ },
+ "P17": {
+  "id": "P17",
+  "claim": "Sign-in: phone one-time code then a 4-6 digit PIN hashed with scrypt; 5 wrong attempts lock for 10 minutes; access token 15 minutes, rotating refresh token 30 days; Google and Firebase email sign-in for the app",
+  "figures": [
+   "4",
+   "6",
+   "5",
+   "10",
+   "15",
+   "30"
+  ],
+  "source": "docs/architecture/01-existing-architecture.md §1.5 (reviewing BE 649548e); src/lib/security/hash.ts",
+  "paths": [
+   "docs/architecture/01-existing-architecture.md",
+   "src/lib/security/hash.ts"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/01 §1.5; src/lib/security/hash.ts"
+ },
+ "P18": {
+  "id": "P18",
+  "claim": "Budget escalation when at least 2 residents flag and they are at least 50% of verified residents; 5 deterministic anomaly checks",
+  "figures": [
+   "2",
+   "50",
+   "5"
+  ],
+  "source": "src/modules/budget/budget.service.ts; Aug 2026 pitch deck slide on anomaly rules",
+  "paths": [
+   "src/modules/budget",
+   "docs/Nagorik-Sathi-Pitch-Deck.pptx"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/budget; Aug 2026 deck"
+ },
+ "P19": {
+  "id": "P19",
+  "claim": "Verification desk check (30 Sep 2026): Old Age Allowance recorded at 700 a month from FY2026-27 news (was 600), status pending_review; disability allowance disputed; nothing marked verified",
+  "figures": [
+   "700",
+   "600"
+  ],
+  "source": "src/lib/db/seed/VERIFICATION.md",
+  "paths": [
+   "src/lib/db/seed/VERIFICATION.md"
+  ],
+  "status": "verified-code",
+  "cite": "src/lib/db/seed/VERIFICATION.md"
+ },
+ "P20": {
+  "id": "P20",
+  "claim": "Play Store listing draft: Bangla and English, 10 official .gov.bd sources listed, \"not a government app\" notice, privacy and account-deletion pages, 18+ audience, screenshots from a profile build of v1.0.3 with sample data",
+  "figures": [
+   "10",
+   "18",
+   "1.0.3"
+  ],
+  "source": "docs/play-store/listing.md; docs/play-store/release-notes.txt",
+  "paths": [
+   "docs/play-store/listing.md",
+   "docs/play-store/release-notes.txt"
+  ],
+  "status": "docs-only",
+  "cite": "docs/play-store/listing.md"
+ },
+ "P21": {
+  "id": "P21",
+  "claim": "Fallback behaviour: no keys -> patterns (facts held) + template; Jev failure -> typed LLM -> patterns; provider or verifier failure -> template; retrieval empty -> model not called",
+  "figures": [],
+  "source": "ONBOARDING-REPORT.md §5.5; docs/architecture/04-ai-architecture.md §4.8",
+  "paths": [
+   "ONBOARDING-REPORT.md",
+   "docs/architecture/04-ai-architecture.md"
+  ],
+  "status": "verified-code",
+  "cite": "ONBOARDING-REPORT §5.5; docs/architecture/04 §4.8"
+ },
+ "P22": {
+  "id": "P22",
+  "claim": "Web prototype screenshots captured 3 Sep 2026 on sample data",
+  "figures": [],
+  "source": "[Misc]/screenshots/",
+  "paths": [
+   "[Misc]/screenshots/03-chat-bn-response.jpg"
+  ],
+  "status": "docs-only",
+  "cite": "[Misc]/screenshots (3 Sep 2026, sample data)"
+ },
+ "P23": {
+  "id": "P23",
+  "claim": "Turn time budget 32 s; host limit 30 s; request limit 45 s (conflict noted as F-18)",
+  "figures": [
+   "32",
+   "30",
+   "45"
+  ],
+  "source": "src/modules/ai/budget.ts; docs/architecture/04-ai-architecture.md §4.8",
+  "paths": [
+   "src/modules/ai/budget.ts",
+   "docs/architecture/04-ai-architecture.md"
+  ],
+  "status": "verified-code",
+  "cite": "src/modules/ai/budget.ts; docs/architecture/04 §4.8"
+ },
+ "P24": {
+  "id": "P24",
+  "claim": "Example in the AI design doc: \"I am a university student, and I am currently facing financial difficulties\" -> isStudent accepted or confirmed, income stays unknown, the app asks for income",
+  "figures": [],
+  "source": "docs/architecture/04-ai-architecture.md §4.3",
+  "paths": [
+   "docs/architecture/04-ai-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/04 §4.3"
+ },
+ "P25": {
+  "id": "P25",
+  "claim": "Seeded personas: Rahima (widow, Rangpur), Karim (farmer, Kurigram), Tanvir (student, Rajshahi)",
+  "figures": [],
+  "source": "ONBOARDING-REPORT.md §3; scripts/seed",
+  "paths": [
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "docs-only",
+  "cite": "Seeded demo personas (ONBOARDING-REPORT §3)"
+ },
+ "A01": {
+  "id": "A01",
+  "claim": "Shipped stack: Flutter Android app (Riverpod, go_router, Dio; v1.0.2+3 in pubspec) and one Next.js 15 / React 19 modular monolith (citizen web, admin, API, AI, scraper) on one libSQL database; iOS is a scaffold",
+  "figures": [
+   "1.0.2",
+   "3",
+   "15",
+   "19"
+  ],
+  "source": "docs/architecture/01-existing-architecture.md §1.1, §1.4 (APP 71a7feb, BE 649548e; these repositories are not on this machine)",
+  "paths": [
+   "docs/architecture/01-existing-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/01 §1.1, §1.4 (review of APP 71a7feb / BE 649548e)"
+ },
+ "A02": {
+  "id": "A02",
+  "claim": "Backend BE 649548e: 20 modules, 71 API route files, 102 handlers, 50 tables (saved migration creates 47)",
+  "figures": [
+   "20",
+   "71",
+   "102",
+   "50",
+   "47"
+  ],
+  "source": "docs/architecture/01-existing-architecture.md §1.5, §1.9",
+  "paths": [
+   "docs/architecture/01-existing-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/01 §1.5, §1.9"
+ },
+ "A03": {
+  "id": "A03",
+  "claim": "Hosting: Vercel (Hobby plan in the guide) with Turso/libSQL; Cloudflare configuration remains but automatic deployment is paused; region pdx1 in vercel.json vs Singapore in the guide",
+  "figures": [],
+  "source": "docs/architecture/01-existing-architecture.md §1.10; docs/architecture/07-deployment-architecture.md §7.1",
+  "paths": [
+   "docs/architecture/07-deployment-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/01 §1.10, 07 §7.1"
+ },
+ "A04": {
+  "id": "A04",
+  "claim": "Internal status note (30 Nov 2026), not independently checked: 59 live services, 0 of 59 verified, 13 users, no background jobs run on the live site",
+  "figures": [
+   "59",
+   "0",
+   "13"
+  ],
+  "source": "BE:docs/web-status-and-alignment.md as cited in docs/architecture/02-proposed-architecture.md §2.1 and 08-architecture-gap-analysis.md §8.1, F-12",
+  "paths": [
+   "docs/architecture/02-proposed-architecture.md",
+   "docs/architecture/08-architecture-gap-analysis.md"
+  ],
+  "status": "reported",
+  "cite": "Internal status note 30 Nov 2026, cited in docs/architecture/02 & 08 (not checked)"
+ },
+ "A05": {
+  "id": "A05",
+  "claim": "Repository history shows three contributors",
+  "figures": [
+   "3"
+  ],
+  "source": "docs/architecture/02-proposed-architecture.md §2.1",
+  "paths": [
+   "docs/architecture/02-proposed-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/02 §2.1"
+ },
+ "A06": {
+  "id": "A06",
+  "claim": "Government-site discovery: dss.gov.bd is the only automated source; HTTPS only, approved hosts re-checked after redirects, 15 s timeout, 3 MB limit, at least 1 s between requests; staff start the job; candidates need staff approval",
+  "figures": [
+   "15",
+   "3",
+   "1"
+  ],
+  "source": "docs/architecture/01-existing-architecture.md §1.8, §1.6",
+  "paths": [
+   "docs/architecture/01-existing-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/01 §1.6, §1.8"
+ },
+ "A07": {
+  "id": "A07",
+  "claim": "Target network zoning: Z0 external; Z1 DMZ / public ingress; MZ = Z2 application, Z3 AI processing, Z4 scraper / ingestion, Z5 data; flows F1-F12; deny by default; HTTPS 443 at the edge, HTTPS 8443 and mTLS internally, TLS 5432 to PostgreSQL, TLS 1.2 or later. Private network zones were not identified in the current project",
+  "figures": [
+   "443",
+   "8443",
+   "5432",
+   "1.2"
+  ],
+  "source": "docs/architecture/03-network-security-architecture.md §3.2-3.3",
+  "paths": [
+   "docs/architecture/03-network-security-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/03 §3.2-3.3 (target)"
+ },
+ "A08": {
+  "id": "A08",
+  "claim": "Migration plan phases 0-6 with exit checks: reduce immediate risk (S), reliable publishing (M), operations and admin isolation (M), data and private networks (L), separate scraper (M), isolate AI (M), launch checks (M)",
+  "figures": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "docs/architecture/08-architecture-gap-analysis.md §8.4",
+  "paths": [
+   "docs/architecture/08-architecture-gap-analysis.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/08 §8.4"
+ },
+ "A09": {
+  "id": "A09",
+  "claim": "The internal architecture review (30 Nov 2026) lists 30 findings with priorities; it is marked internal and its details are not reproduced here",
+  "figures": [
+   "30"
+  ],
+  "source": "docs/architecture/08-architecture-gap-analysis.md §8.3 (findings F-01 to F-30)",
+  "paths": [
+   "docs/architecture/08-architecture-gap-analysis.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/08 §8.3 (internal)"
+ },
+ "A10": {
+  "id": "A10",
+  "claim": "Suggested recovery targets (need approval): full restore RPO 15 minutes / RTO 4 hours; one-zone failure RTO 30 minutes",
+  "figures": [
+   "15",
+   "4",
+   "30"
+  ],
+  "source": "docs/architecture/07-deployment-architecture.md §7.7",
+  "paths": [
+   "docs/architecture/07-deployment-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/07 §7.7"
+ },
+ "A11": {
+  "id": "A11",
+  "claim": "AI roles: understand and explain only; approved rules decide the preliminary result; the responsible office makes the final decision",
+  "figures": [],
+  "source": "docs/architecture/04-ai-architecture.md §4.1",
+  "paths": [
+   "docs/architecture/04-ai-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/04 §4.1"
+ },
+ "A12": {
+  "id": "A12",
+  "claim": "Publication stages: raw -> pending candidate -> published; only administrator approval publishes; candidates kept in separate tables",
+  "figures": [],
+  "source": "docs/architecture/05-government-data-pipeline.md §5.1; 01 §1.6",
+  "paths": [
+   "docs/architecture/05-government-data-pipeline.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/05 §5.1; 01 §1.6"
+ },
+ "A13": {
+  "id": "A13",
+  "claim": "Proposed architecture: keep the modular monolith, run it as citizen, admin and worker runtimes; separate scraper and AI Gateway with no database access; one PostgreSQL with schemas and roles",
+  "figures": [],
+  "source": "docs/architecture/02-proposed-architecture.md §2.1-2.4",
+  "paths": [
+   "docs/architecture/02-proposed-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/02 §2.1-2.4 (target)"
+ },
+ "E01": {
+  "id": "E01",
+  "claim": "Retrieval, 500 synthetic queries over 42 programmes: keyword R@3 74.0%, BM25 78.4%, full pipeline 86.6%; full pipeline R@1 68.8%, MRR 0.780; Bangla R@3 80.4%, English 92.8%; p95 retrieval latency 0.767 ms",
+  "figures": [
+   "500",
+   "42",
+   "74.0",
+   "78.4",
+   "86.6",
+   "68.8",
+   "0.780",
+   "80.4",
+   "92.8",
+   "0.767",
+   "56.0",
+   "62.6",
+   "1",
+   "3"
+  ],
+  "source": "evaluation/results/latest.md (2026-09-30, seed 20260903); reproduced exactly 2026-11-01",
+  "paths": [
+   "evaluation/results/latest.md"
+  ],
+  "status": "verified-run",
+  "cite": "evaluation/results/latest.md (synthetic)"
+ },
+ "E02": {
+  "id": "E02",
+  "claim": "Eligibility contract: 200 synthetic profiles over 10 programmes, 100% decision agreement, no false positives or negatives",
+  "figures": [
+   "200",
+   "10",
+   "100"
+  ],
+  "source": "evaluation/results/latest.md",
+  "paths": [
+   "evaluation/results/latest.md"
+  ],
+  "status": "verified-run",
+  "cite": "evaluation/results/latest.md (synthetic)"
+ },
+ "E03": {
+  "id": "E03",
+  "claim": "9 of 9 offline safety checks pass (hallucinated programme, wrong threshold, missing facts, contradiction, prompt injection, provider failure, citation, numeric claim, outdated version)",
+  "figures": [
+   "9"
+  ],
+  "source": "evaluation/results/latest.md",
+  "paths": [
+   "evaluation/results/latest.md"
+  ],
+  "status": "verified-run",
+  "cite": "evaluation/results/latest.md"
+ },
+ "E04": {
+  "id": "E04",
+  "claim": "Semantic extraction, 116 synthetic single-annotator cases: precision / recall - pattern accepted 69.3 / 59.8; LLM free frame (confident) 79.2 / 65.5; LLM on typed questions 99.3 / 82.6; Jev 99.4 / 91.4 (95% CI 97.9-100 for precision); Jev false-assertion rate 0.06% (1 fact)",
+  "figures": [
+   "116",
+   "69.3",
+   "59.8",
+   "79.2",
+   "65.5",
+   "99.3",
+   "82.6",
+   "99.4",
+   "91.4",
+   "97.9",
+   "100",
+   "0.06",
+   "1",
+   "17",
+   "99"
+  ],
+  "source": "evaluation/results/jev-latest.md §1 (2026-09-30, jev-1.13.0, question set 2.0.0)",
+  "paths": [
+   "evaluation/results/jev-latest.md",
+   "evaluation/jev/README.md"
+  ],
+  "status": "verified-run",
+  "cite": "evaluation/results/jev-latest.md §1 (synthetic, 1 annotator)"
+ },
+ "E05": {
+  "id": "E05",
+  "claim": "End-to-end on 10 programmes (1,160 verdicts): agreement 93.5% pattern, 94.8% LLM frame, 97.7% typed LLM, 99.2% Jev; false \"eligible\" 1.21% (14), 0.52% (6), 0, 0",
+  "figures": [
+   "1,160",
+   "93.5",
+   "94.8",
+   "97.7",
+   "99.2",
+   "1.21",
+   "14",
+   "0.52",
+   "6",
+   "0",
+   "10"
+  ],
+  "source": "evaluation/results/jev-latest.md §4",
+  "paths": [
+   "evaluation/results/jev-latest.md"
+  ],
+  "status": "verified-run",
+  "cite": "evaluation/results/jev-latest.md §4 (synthetic)"
+ },
+ "E06": {
+  "id": "E06",
+  "claim": "Calibration of Jev typed answers (1,010): accuracy 97.1%, ECE 0.012; by language accuracy en 98.0%, bn 98.6%, Banglish 87.7%; asserted-fact reliability: p 0.9-1.0 bin 99.4% accurate (n=163), 0.8-0.9 57.1%, 0.7-0.8 25.0%, 0.6-0.7 14.3%, 0.5-0.6 20.0%",
+  "figures": [
+   "1,010",
+   "97.1",
+   "0.012",
+   "98.0",
+   "98.6",
+   "87.7",
+   "99.4",
+   "163",
+   "57.1",
+   "25.0",
+   "14.3",
+   "20.0",
+   "0.5",
+   "0.6",
+   "0.7",
+   "0.8",
+   "0.9",
+   "1.0"
+  ],
+  "source": "evaluation/results/jev-latest.md §2",
+  "paths": [
+   "evaluation/results/jev-latest.md"
+  ],
+  "status": "verified-run",
+  "cite": "evaluation/results/jev-latest.md §2 (synthetic)"
+ },
+ "E07": {
+  "id": "E07",
+  "claim": "Explanation verifier, 49 labelled prose/verdict pairs (35 dev, 14 held-out): 100% of contradictions caught, 0% faithful prose wrongly rejected",
+  "figures": [
+   "49",
+   "35",
+   "14",
+   "100",
+   "0"
+  ],
+  "source": "evaluation/results/jev-latest.md §6; evaluation/jev/README.md",
+  "paths": [
+   "evaluation/results/jev-latest.md"
+  ],
+  "status": "verified-run",
+  "cite": "evaluation/results/jev-latest.md §6 (synthetic)"
+ },
+ "E08": {
+  "id": "E08",
+  "claim": "Measured latency p50 / p95 (ms): Jev understanding 346 / 587; typed-LLM fallback 3,348 / 4,177; LLM render 2,130 / 2,755; Jev verifier 309 / 375. Jev cost $0.000156 per turn at vendor list price (3,721 input tokens)",
+  "figures": [
+   "346",
+   "587",
+   "3,348",
+   "4,177",
+   "2,130",
+   "2,755",
+   "309",
+   "375",
+   "0.000156",
+   "3,721"
+  ],
+  "source": "evaluation/results/jev-latest.md §8 (vendor list price from docs.typesafe.ai, retrieved 2026-09-30)",
+  "paths": [
+   "evaluation/results/jev-latest.md"
+  ],
+  "status": "verified-run",
+  "cite": "evaluation/results/jev-latest.md §8"
+ },
+ "E09": {
+  "id": "E09",
+  "claim": "Synthetic eligibility corpus of 1,294 cases; engine replay 1,292 of 1,292 consistent (uncommitted work)",
+  "figures": [
+   "1,294",
+   "1,292"
+  ],
+  "source": "evaluation/synthetic_eligibility_cases.json; ONBOARDING-REPORT.md §8.1",
+  "paths": [
+   "evaluation/synthetic_eligibility_cases.json",
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "verified-run",
+  "cite": "evaluation/synthetic_eligibility_cases.json"
+ },
+ "E10": {
+  "id": "E10",
+  "claim": "Self-audit on 30 Sep 2026 found 8 defects; all fixed in commit 37cd059",
+  "figures": [
+   "8",
+   "30"
+  ],
+  "source": "evaluation/audit/2026-09-30-audit.md; git commit 37cd059",
+  "paths": [
+   "evaluation/audit/2026-09-30-audit.md"
+  ],
+  "status": "verified-code",
+  "cite": "evaluation/audit/2026-09-30-audit.md; commit 37cd059"
+ },
+ "E11": {
+  "id": "E11",
+  "claim": "Engine 2.0.0 sign-off pending: 1,043 of 67,410 test evaluations (1.55%) moved from partially eligible to eligible across 4 programmes",
+  "figures": [
+   "1,043",
+   "67,410",
+   "1.55",
+   "4"
+  ],
+  "source": "evaluation/audit/engine-v2-signoff.md",
+  "paths": [
+   "evaluation/audit/engine-v2-signoff.md"
+  ],
+  "status": "verified-code",
+  "cite": "evaluation/audit/engine-v2-signoff.md"
+ },
+ "E12": {
+  "id": "E12",
+  "claim": "Working tree uses question set turn-understanding@2.1.0, which has not been measured; thresholds were calibrated on 2.0.0",
+  "figures": [
+   "2.1.0",
+   "2.0.0"
+  ],
+  "source": "ONBOARDING-REPORT.md §8.3 D3",
+  "paths": [
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "verified-run",
+  "cite": "ONBOARDING-REPORT §8.3 (D3)"
+ },
+ "T01": {
+  "id": "T01",
+  "claim": "Play Store link, package name, install count, rating",
+  "figures": [],
+  "source": "Owner to supply ([INSERT PLAY STORE DETAILS])",
+  "status": "placeholder",
+  "cite": "Owner to supply"
+ },
+ "T02": {
+  "id": "T02",
+  "claim": "Revenue amount, period, source and collection method",
+  "figures": [],
+  "source": "Owner to supply ([INSERT REVENUE FIGURES])",
+  "status": "placeholder",
+  "cite": "Owner to supply"
+ },
+ "T03": {
+  "id": "T03",
+  "claim": "Business model documented in the Aug 2026 deck: citizens never pay; ministry/local-government licensing; donor-funded verification; light Union Parishad support fee. Final whitepaper: no customer interview or willingness-to-pay study exists",
+  "figures": [],
+  "source": "docs/Nagorik-Sathi-Pitch-Deck.pptx slide 40; [Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md line 768",
+  "paths": [
+   "docs/Nagorik-Sathi-Pitch-Deck.pptx",
+   "[Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md"
+  ],
+  "status": "docs-only",
+  "cite": "Aug 2026 deck slide 40; final whitepaper"
+ },
+ "M01": {
+  "id": "M01",
+  "claim": "Estimate: people below the upper poverty line = 169.8 million x 18.7% = about 31.8 million (2022 rate applied to 2022 population)",
+  "figures": [
+   "31.8"
+  ],
+  "source": "Derived from S01 and S04",
+  "status": "derived",
+  "cite": "Derived: S01 x S04"
+ },
+ "M02": {
+  "id": "M02",
+  "claim": "Estimate, upper bound: of those, internet users = 31.8 million x 59.2% = about 18.8 million (assumes the national internet-use rate; the poor are likely lower)",
+  "figures": [
+   "18.8"
+  ],
+  "source": "Derived from M01 and S12",
+  "status": "derived",
+  "cite": "Derived: M01 x S12"
+ },
+ "M03": {
+  "id": "M03",
+  "claim": "Estimate: about 90 lakh (9.0 million) people receive the two largest lifecycle allowances (61 lakh + 29 lakh)",
+  "figures": [
+   "90",
+   "9.0"
+  ],
+  "source": "Derived from S07 and S08",
+  "status": "derived",
+  "cite": "Derived: S07 + S08"
+ },
+ "M04": {
+  "id": "M04",
+  "claim": "Estimate: about 25,500 rural people per Union Parishad = 169.8 million x 68.34% / 4,554",
+  "figures": [
+   "25,500"
+  ],
+  "source": "Derived from S01, S02, S16",
+  "status": "derived",
+  "cite": "Derived: S01 x S02 / S16"
+ },
+ "N01": {
+  "id": "N01",
+  "claim": "Names in use: Nagorik Sathi (repo, logo file, competition sections), Nagorik Shathi (Play listing English name, nagorik-shathi-app.vercel.app), Shebar Janala (architecture review, BCOLBD, APICTA 2025), AccessAI (engineering name)",
+  "figures": [],
+  "source": "docs/play-store/listing.md; Logo_Nagorik_Sathi.png; docs/architecture/README.md; Nagorik-Sathi-Competition-Sections.docx",
+  "paths": [
+   "docs/play-store/listing.md",
+   "Logo_Nagorik_Sathi.png",
+   "docs/architecture/README.md",
+   "Nagorik-Sathi-Competition-Sections.docx"
+  ],
+  "status": "conflict",
+  "cite": "docs/play-store/listing.md; docs/architecture/README.md"
+ },
+ "P26": {
+  "id": "P26",
+  "claim": "The access chain Discover -> Understand -> Decide -> Act -> Trust and remedy; any link can fail",
+  "figures": [],
+  "source": "[Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md §01; AccessAI PRD v3.0 §2-3",
+  "paths": [
+   "[Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md",
+   "[Misc]/docs/product/AccessAI.pdf"
+  ],
+  "status": "docs-only",
+  "cite": "Final whitepaper §01; PRD v3.0 §2-3"
+ },
+ "P27": {
+  "id": "P27",
+  "claim": "Intended value for citizens, frontline staff and programme owners (fewer wasted trips, same explanation for the same situation, replayable decisions). Not measured",
+  "figures": [],
+  "source": "Nagorik-Sathi-Competition-Sections.docx (\"Value to Public and Government\")",
+  "paths": [
+   "Nagorik-Sathi-Competition-Sections.docx"
+  ],
+  "status": "docs-only",
+  "cite": "Nagorik-Sathi-Competition-Sections.docx (intended, not measured)"
+ },
+ "P28": {
+  "id": "P28",
+  "claim": "Theory of change: verified content + structured rules + accessible language input -> relevant retrieval + visible uncertainty + rule trace -> clearer next step -> measurable task completion in a future governed pilot. No pilot or field outcome exists",
+  "figures": [],
+  "source": "[Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md §22",
+  "paths": [
+   "[Misc]/docs/Shebar_Janala_BCOLBD_2026_Final_Whitepaper.md"
+  ],
+  "status": "docs-only",
+  "cite": "Final whitepaper §22"
+ },
+ "P29": {
+  "id": "P29",
+  "claim": "Proposed success measures (none measured yet): right programme in top 3 vs caseworker label; false certainty rate; task completion for low-literacy users; share of programmes verified; operator time per enquiry; contested \"no\" outcomes",
+  "figures": [
+   "3"
+  ],
+  "source": "ONBOARDING-REPORT.md §2.3",
+  "paths": [
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "docs-only",
+  "cite": "ONBOARDING-REPORT §2.3 (proposed)"
+ },
+ "A14": {
+  "id": "A14",
+  "claim": "External services in the shipped backend: Jev (understanding, verifier) implemented; DeepSeek / OpenAI / Anthropic writing implemented, live provider not confirmed; speech (ElevenLabs or OpenAI-compatible) implemented; Firebase and Google sign-in; OpenStreetMap / Overpass; SMS adapters with no provider configured; USSD callback with no live aggregator; NID check simulated (format only)",
+  "figures": [],
+  "source": "docs/architecture/01-existing-architecture.md §1.5 (External services)",
+  "paths": [
+   "docs/architecture/01-existing-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/01 §1.5"
+ },
+ "A15": {
+  "id": "A15",
+  "claim": "Data protection by type (target): accounts, profile facts, chat, eligibility history, speech, phone cache; clean logs before they leave the app",
+  "figures": [],
+  "source": "docs/architecture/03-network-security-architecture.md §3.5",
+  "paths": [
+   "docs/architecture/03-network-security-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/03 §3.5"
+ },
+ "A16": {
+  "id": "A16",
+  "claim": "If an LLM writes the answer, its prompt can include age, gender, district, occupation, income, marital status and education; speech providers receive the original audio; pattern redaction cannot remove these",
+  "figures": [],
+  "source": "docs/architecture/01-existing-architecture.md §1.7",
+  "paths": [
+   "docs/architecture/01-existing-architecture.md"
+  ],
+  "status": "docs-only",
+  "cite": "docs/architecture/01 §1.7"
+ },
+ "X01": {
+  "id": "X01",
+  "claim": "Nagorik Shathi is being deployed on PayNext infrastructure. PayNext is PCI DSS compliant and has applied for a CCA licence. The infrastructure includes a web application firewall",
+  "figures": [],
+  "source": "Product owner statement, 1 Dec 2026 (treated as source of truth); PCI DSS attestation and CCA application documents not in the repository",
+  "paths": [
+   "presentation/apicta/assets/paynext/network-dc-dr.png"
+  ],
+  "status": "owner",
+  "cite": "Product owner, 1 Dec 2026; PayNext infrastructure documents"
+ },
+ "X02": {
+  "id": "X02",
+  "claim": "PayNext network: DC and DR sites behind Cloudflare; Cisco C8200-1N-4T internet and data routers on 2 ISPs; Palo Alto PA-1410 perimeter firewalls (HA pair at DC); aggregation switches at 40G; Cisco FTD 3105 server-farm firewalls (HA at DC); Nexus server-farm switches at 25G; DMZ (WAF, frontend) and MZ (backend, database, utility zone with monitoring and jump server) VM zones; 10G DMZ link; remote VPN; tunnels to head office and partners; asynchronous DC-to-DR replication over a secure tunnel",
+  "figures": [
+   "2",
+   "40",
+   "25",
+   "10",
+   "1410",
+   "3105",
+   "8200"
+  ],
+  "source": "PayNext \"High level network diagram of TechnoNext (PayNext) DC & DR\", supplied by the owner",
+  "paths": [
+   "presentation/apicta/assets/paynext/network-dc-dr.png"
+  ],
+  "status": "owner",
+  "cite": "PayNext DC & DR network diagram (owner-supplied)"
+ },
+ "X03": {
+  "id": "X03",
+  "claim": "PayNext infrastructure assets: core networking 9 units (3 Catalyst 9300, 4 Nexus 93180YC-FX3/FX3H, 2 additional Nexus); routing 12 Cisco C8200-1N-4T; security 6 (3 Cisco Secure Firewall 3105 NGFW, 3 Palo Alto PA-1410); compute 8 (6 UCS C240 M7SN, 2 UCS C240 M7SX); 47+ high-speed links (25 10G SFP, 4 40G copper, multiple 25G); management 3 Cisco C1300-24T-4X; 48+ physical cables (8 backbone power, 40 Cat6); 2 sites (fully redundant DC and DR)",
+  "figures": [
+   "9",
+   "3",
+   "4",
+   "2",
+   "12",
+   "6",
+   "8",
+   "47",
+   "25",
+   "10",
+   "40",
+   "48",
+   "9300",
+   "93180",
+   "3105",
+   "1410",
+   "240",
+   "1300",
+   "8200"
+  ],
+  "source": "PayNext \"Infrastructure Asset Summary\", supplied by the owner",
+  "paths": [
+   "presentation/apicta/assets/paynext/asset-summary.png"
+  ],
+  "status": "owner",
+  "cite": "PayNext infrastructure asset summary (owner-supplied)"
+ },
+ "X04": {
+  "id": "X04",
+  "claim": "PayNext deployment platform: GitLab with GitLab Runner CI and SonarQube; artifact registry; Argo CD; Kubernetes with 3 masters and 4 workers; API gateway; MySQL cluster (write, read, replica); Vault 3 nodes; Redis; MongoDB 3 nodes; Kafka 3 nodes; Kafka Connect 3 nodes; Ceph; Elasticsearch, Kibana, Elastic APM; Grafana, Prometheus, Loki, Alloy",
+  "figures": [
+   "3",
+   "4"
+  ],
+  "source": "PayNext \"Deployment Architecture\", supplied by the owner",
+  "paths": [
+   "presentation/apicta/assets/paynext/deployment-architecture.png"
+  ],
+  "status": "owner",
+  "cite": "PayNext deployment architecture (owner-supplied)"
+ },
+ "X05": {
+  "id": "X05",
+  "claim": "PayNext MySQL InnoDB Cluster: DC cluster (primary and 2 replicas) and DR cluster (replica/primary and 2 replicas) with group replication across sites, a MySQL Router per site and a backup server per site",
+  "figures": [
+   "2"
+  ],
+  "source": "PayNext \"MySQL InnoDB Cluster Architecture\", supplied by the owner",
+  "paths": [
+   "presentation/apicta/assets/paynext/mysql-innodb-cluster.png"
+  ],
+  "status": "owner",
+  "cite": "PayNext MySQL InnoDB cluster diagram (owner-supplied)"
+ },
+ "X06": {
+  "id": "X06",
+  "claim": "PCI SSC style guide: \"PCI DSS Compliance: This is NOT an approved logo and may not be used at any time. PCI SSC does not issue logos to demonstrate that an organization is compliant\" and \"PCI SSC does not allow the PCI SSC logo, for any reason, to be used by external organizations without permission from PCI SSC\"",
+  "figures": [],
+  "source": "PCI SSC Public Brand Style Guide (https://www.pcisecuritystandards.org/wp-content/uploads/2024/06/PCI_SSC_Public_Brand_Style_Guide.pdf), pp. 5 and 7, fetched 2026-12-01",
+  "status": "official",
+  "cite": "PCI SSC Public Brand Style Guide (2024)"
+ },
+ "X07": {
+  "id": "X07",
+  "claim": "Planned placement of Nagorik Shathi on PayNext: WAF and API gateway in the DMZ; citizen, admin and worker runtimes, AI gateway and scraper jobs as Kubernetes workloads in the MZ; MySQL InnoDB, Redis, Vault, Kafka and Ceph as data services; staff access through VPN and jump server; egress only to approved hosts. Database move from libSQL to MySQL is part of the migration",
+  "figures": [],
+  "source": "Design for this deck, combining docs/architecture/02-03 (runtimes, zones, flows) with the PayNext platform (X02-X05)",
+  "paths": [
+   "docs/architecture/02-proposed-architecture.md",
+   "docs/architecture/03-network-security-architecture.md"
+  ],
+  "status": "planned",
+  "cite": "Deployment plan: docs/architecture/02-03 mapped onto PayNext"
+ },
+ "P30": {
+  "id": "P30",
+  "claim": "Proposed next evidence step: collect 10-20 consented real citizen narratives through a Union Digital Centre for an independent test split and a usability check",
+  "figures": [
+   "10",
+   "20"
+  ],
+  "source": "ONBOARDING-REPORT.md §14 question 7",
+  "paths": [
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "docs-only",
+  "cite": "ONBOARDING-REPORT §14 (proposal)"
+ },
+ "M05": {
+  "id": "M05",
+  "claim": "Unit conversion: 12 months per year (monthly price to annual value)",
+  "figures": [
+   "12"
+  ],
+  "source": "Arithmetic constant",
+  "status": "derived",
+  "cite": "Unit conversion"
+ },
+ "F00": {
+  "id": "F00",
+  "claim": "Feature inventory of 28 items: 10 live, 12 partial (including built but not launched), 6 planned",
+  "figures": [
+   "28",
+   "10",
+   "12",
+   "6"
+  ],
+  "source": "Compiled for this deck from docs/play-store/listing.md, docs/architecture/01-existing-architecture.md, ONBOARDING-REPORT.md §4 and src/ (inventory table on the following slides)",
+  "paths": [
+   "docs/play-store/listing.md",
+   "docs/architecture/01-existing-architecture.md",
+   "ONBOARDING-REPORT.md"
+  ],
+  "status": "derived",
+  "cite": "Feature inventory compiled for this deck (next two slides)"
+ },
+ "Q00": {
+  "id": "Q00",
+  "claim": "Placeholder counts by type at build time (excluding this slide)",
+  "figures": [
+   "1",
+   "16",
+   "5",
+   "1",
+   "1",
+   "10",
+   "3",
+   "37"
+  ],
+  "source": "Computed by build.js from the placeholder registry",
+  "status": "derived",
+  "cite": "Computed at build time"
+ }
+}

@@ -1,0 +1,21 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  M@{ icon: "lucide:message-square", form: "square", label: "“I am a university<br/>student facing<br/>financial difficulty”", pos: "b", h: 38 }
+  Q["Typed questions<br/>about the WRITER<br/>yes · no · not stated"]:::core
+  P{"Probability"}:::brass
+  A["≥ 0.90<br/>accepted"]:::app
+  F["0.50–0.90<br/>one-tap confirm"]:::box
+  N["< 0.50<br/>not a fact"]:::ext
+  L["Evidence ledger<br/>student = yes<br/>income = unknown"]:::data
+  E["Rule engine checks<br/>scholarships, then<br/>asks for income"]:::app
+  M -->|code reads numbers;<br/>none found| Q --> P
+  P --> A --> L
+  P --> F -->|tap| L
+  P --> N
+  L --> E

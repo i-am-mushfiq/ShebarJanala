@@ -1,0 +1,44 @@
+flowchart LR
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+
+  subgraph FRONT["Clients"]
+    direction LR
+    A1@{ icon: "logos:android-icon", form: "square", label: "Android", pos: "b", h: 32 }
+    A2@{ icon: "lucide:globe", form: "square", label: "Web", pos: "b", h: 32 }
+    A3@{ icon: "lucide:user-cog", form: "square", label: "Admin", pos: "b", h: 32 }
+  end
+  GW@{ icon: "logos:kong-icon", form: "square", label: "API gateway", pos: "b", h: 40 }
+  subgraph K8S["KUBERNETES"]
+    direction LR
+    K@{ icon: "logos:kubernetes", form: "square", label: "Control plane", pos: "b", h: 40 }
+    N1["citizen runtime"]:::app
+    N2["admin runtime"]:::app
+    N3["worker · jobs"]:::app
+    N4["AI gateway"]:::app
+    N5["scraper jobs"]:::app
+    K --> N1 & N2 & N3 & N4 & N5
+  end
+  subgraph STORE["Data stores"]
+    direction TB
+    MY@{ icon: "logos:mysql-icon", form: "square", label: "MySQL cluster", pos: "b", h: 34 }
+    RE@{ icon: "logos:redis", form: "square", label: "Redis", pos: "b", h: 34 }
+    MO@{ icon: "logos:mongodb-icon", form: "square", label: "MongoDB", pos: "b", h: 34 }
+  end
+  subgraph PLAT["Platform"]
+    direction TB
+    VA@{ icon: "logos:vault-icon", form: "square", label: "Vault", pos: "b", h: 34 }
+    KA@{ icon: "logos:kafka-icon", form: "square", label: "Kafka", pos: "b", h: 34 }
+    CE@{ icon: "lucide:hard-drive", form: "square", label: "Ceph", pos: "b", h: 34 }
+  end
+  subgraph OBS["Observability"]
+    direction TB
+    GR@{ icon: "logos:grafana", form: "square", label: "Grafana", pos: "b", h: 34 }
+    PR@{ icon: "logos:prometheus", form: "square", label: "Prometheus", pos: "b", h: 34 }
+    EL@{ icon: "logos:elasticsearch", form: "square", label: "Elastic APM", pos: "b", h: 34 }
+  end
+  FRONT --> GW --> K8S
+  K8S --> STORE
+  K8S --> PLAT
+  K8S -.-> OBS

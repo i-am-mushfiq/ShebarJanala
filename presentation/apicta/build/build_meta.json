@@ -1,0 +1,2060 @@
+{
+ "built": "2026-12-01T11:35:26.780Z",
+ "out": "presentation/apicta/Nagorik-Shathi-APICTA-2026.pptx",
+ "slideCount": 114,
+ "titles": {
+  "1": "Cover",
+  "2": "Entry details",
+  "3": "Entry details",
+  "4": "Summary",
+  "5": "APICTA criteria map",
+  "6": "APICTA criteria map",
+  "7": "Problem statement",
+  "8": "Where access breaks",
+  "9": "Who we are building for",
+  "10": "Poverty trend",
+  "11": "The state already spends at scale",
+  "12": "Two allowances, real rules",
+  "13": "Two allowances, real rules",
+  "14": "Targeting errors",
+  "15": "Connectivity",
+  "16": "Digital divide",
+  "17": "How people find help today",
+  "18": "How people find help today",
+  "19": "Comparable efforts",
+  "20": "Comparable efforts",
+  "21": "What we built",
+  "22": "The journey in the Android app",
+  "23": "One message, traced",
+  "24": "What changes for whom",
+  "25": "What changes for whom",
+  "26": "Theory of change",
+  "27": "What we do not claim",
+  "28": "How success will be measured",
+  "29": "How success will be measured",
+  "30": "Feature inventory summary",
+  "31": "Feature inventory 1 of 2",
+  "32": "Feature inventory 1 of 2",
+  "33": "Feature inventory 2 of 2",
+  "34": "Feature inventory 2 of 2",
+  "35": "Ask in your own words",
+  "36": "Confirm what was understood",
+  "37": "Eligibility with reasons",
+  "38": "Programme catalogue",
+  "39": "Documents, plans and tracking",
+  "40": "Nearby services",
+  "41": "Voice",
+  "42": "Accessibility",
+  "43": "Sign-in and data rights",
+  "44": "Verification and trust states",
+  "45": "Government data discovery",
+  "46": "Civic accountability layer",
+  "47": "Civic layer screens",
+  "48": "System architecture",
+  "49": "Technology stack",
+  "50": "Two codebases by the numbers",
+  "51": "Two codebases by the numbers",
+  "52": "One chat turn, step by step",
+  "53": "Who decides what",
+  "54": "Who decides what",
+  "55": "Typed evidence contract",
+  "56": "Acceptance policy",
+  "57": "The rule engine",
+  "58": "Retrieval and ranking",
+  "59": "Render gates",
+  "60": "When parts fail",
+  "61": "When parts fail",
+  "62": "Data model",
+  "63": "Where personal data goes",
+  "64": "Tamper-evident records",
+  "65": "Hosted by PayNext",
+  "66": "PayNext infrastructure assets",
+  "67": "PayNext infrastructure assets",
+  "68": "PayNext DC and DR network",
+  "69": "Security zoning: DMZ and MZ",
+  "70": "One request through the zones",
+  "71": "Kubernetes platform",
+  "72": "Release pipeline",
+  "73": "Database across DC and DR",
+  "74": "What sits in each zone",
+  "75": "What sits in each zone",
+  "76": "Allowed connections",
+  "77": "Allowed connections",
+  "78": "From earlier hosting to PayNext",
+  "79": "From earlier hosting to PayNext",
+  "80": "Security controls",
+  "81": "Security controls",
+  "82": "Migration plan",
+  "83": "Protecting citizen data by type",
+  "84": "Protecting citizen data by type",
+  "85": "What was measured",
+  "86": "What was measured",
+  "87": "Retrieval results",
+  "88": "Understanding results",
+  "89": "End-to-end verdicts",
+  "90": "Calibration, speed and cost",
+  "91": "Engineering quality",
+  "92": "Limits of the evidence",
+  "93": "Limits of the evidence",
+  "94": "Android app on Google Play",
+  "95": "Traction today",
+  "96": "Revenue so far",
+  "97": "Previous participations",
+  "98": "Product versions",
+  "99": "Business model",
+  "100": "Revenue model",
+  "101": "Revenue model",
+  "102": "TAM, SAM and SOM: people",
+  "103": "TAM, SAM and SOM: institutions",
+  "104": "TAM, SAM and SOM: institutions",
+  "105": "A near-term segment",
+  "106": "Roadmap",
+  "107": "Roadmap",
+  "108": "Risks and mitigations",
+  "109": "Risks and mitigations",
+  "110": "What we ask for",
+  "111": "References: data sources",
+  "112": "References: repository evidence",
+  "113": "Where sources disagree",
+  "114": "Credits and placeholders"
+ },
+ "slideRefs": {
+  "1": [
+   "N01",
+   "C05"
+  ],
+  "2": [
+   "C04",
+   "C05",
+   "C11",
+   "N01",
+   "A01",
+   "A05",
+   "X01"
+  ],
+  "3": [
+   "C04",
+   "C05",
+   "C11",
+   "N01",
+   "A01",
+   "A05",
+   "X01"
+  ],
+  "4": [
+   "S05",
+   "S06",
+   "S11",
+   "E04",
+   "E05",
+   "A04",
+   "P03"
+  ],
+  "5": [
+   "C01",
+   "C02",
+   "C03"
+  ],
+  "6": [
+   "C01",
+   "C02",
+   "C03"
+  ],
+  "7": [
+   "P26",
+   "S06",
+   "S20"
+  ],
+  "8": [
+   "P26"
+  ],
+  "9": [
+   "S01",
+   "S02",
+   "S03"
+  ],
+  "10": [
+   "S04"
+  ],
+  "11": [
+   "S05",
+   "S06",
+   "S10"
+  ],
+  "12": [
+   "S07",
+   "S08",
+   "M03"
+  ],
+  "13": [
+   "S07",
+   "S08",
+   "M03"
+  ],
+  "14": [
+   "S09",
+   "S11",
+   "S20"
+  ],
+  "15": [
+   "S12",
+   "S17"
+  ],
+  "16": [
+   "S13"
+  ],
+  "17": [
+   "S21",
+   "S15"
+  ],
+  "18": [
+   "S21",
+   "S15"
+  ],
+  "19": [
+   "S18",
+   "S19"
+  ],
+  "20": [
+   "S18",
+   "S19"
+  ],
+  "21": [
+   "P09",
+   "A11",
+   "P10"
+  ],
+  "22": [
+   "P20",
+   "P25"
+  ],
+  "23": [
+   "P25",
+   "P09",
+   "P08",
+   "P04"
+  ],
+  "24": [
+   "P27",
+   "S21",
+   "P29"
+  ],
+  "25": [
+   "P27",
+   "S21",
+   "P29"
+  ],
+  "26": [
+   "P28"
+  ],
+  "27": [
+   "P20",
+   "A11",
+   "C15",
+   "E04",
+   "A04"
+  ],
+  "28": [
+   "P29",
+   "A04"
+  ],
+  "29": [
+   "P29",
+   "A04"
+  ],
+  "30": [
+   "F00",
+   "A01",
+   "A04"
+  ],
+  "31": [
+   "F00",
+   "A01",
+   "A04",
+   "P03",
+   "A14",
+   "P14",
+   "P15"
+  ],
+  "32": [
+   "F00",
+   "A01",
+   "A04",
+   "P03",
+   "A14",
+   "P14",
+   "P15"
+  ],
+  "33": [
+   "F00",
+   "A01",
+   "A04",
+   "P03",
+   "A14",
+   "P14",
+   "P15"
+  ],
+  "34": [
+   "F00",
+   "A01",
+   "A04",
+   "P03",
+   "A14",
+   "P14",
+   "P15"
+  ],
+  "35": [
+   "P09",
+   "A01",
+   "P20"
+  ],
+  "36": [
+   "P08",
+   "P09",
+   "P22"
+  ],
+  "37": [
+   "P04",
+   "P05",
+   "A11",
+   "P20"
+  ],
+  "38": [
+   "A04",
+   "P03",
+   "P20",
+   "S06"
+  ],
+  "39": [
+   "P15"
+  ],
+  "40": [
+   "P03",
+   "P22"
+  ],
+  "41": [
+   "P14",
+   "A14",
+   "A16"
+  ],
+  "42": [
+   "P16",
+   "P15"
+  ],
+  "43": [
+   "P17",
+   "P20",
+   "P11"
+  ],
+  "44": [
+   "P05",
+   "P19",
+   "A12",
+   "A04"
+  ],
+  "45": [
+   "A06",
+   "A12"
+  ],
+  "46": [
+   "P18",
+   "P13",
+   "A08",
+   "P22"
+  ],
+  "47": [
+   "P22",
+   "P13"
+  ],
+  "48": [
+   "A01",
+   "A02",
+   "A14",
+   "P09"
+  ],
+  "49": [
+   "A01",
+   "A03",
+   "X04"
+  ],
+  "50": [
+   "P01",
+   "P02",
+   "A02",
+   "E10"
+  ],
+  "51": [
+   "P01",
+   "P02",
+   "A02",
+   "E10"
+  ],
+  "52": [
+   "P09",
+   "P10",
+   "P11"
+  ],
+  "53": [
+   "A11",
+   "P04",
+   "P07",
+   "P10"
+  ],
+  "54": [
+   "A11",
+   "P04",
+   "P07",
+   "P10"
+  ],
+  "55": [
+   "P24",
+   "P08",
+   "E04",
+   "P09"
+  ],
+  "56": [
+   "P08",
+   "E06"
+  ],
+  "57": [
+   "P04",
+   "A11",
+   "E02"
+  ],
+  "58": [
+   "P06",
+   "P07",
+   "E01"
+  ],
+  "59": [
+   "P10",
+   "E07",
+   "P21"
+  ],
+  "60": [
+   "P21",
+   "P23"
+  ],
+  "61": [
+   "P21",
+   "P23",
+   "X05"
+  ],
+  "62": [
+   "P01",
+   "A02",
+   "P11"
+  ],
+  "63": [
+   "P11",
+   "P12",
+   "A16",
+   "X07"
+  ],
+  "64": [
+   "P13"
+  ],
+  "65": [
+   "X01",
+   "X02",
+   "X03",
+   "X06"
+  ],
+  "66": [
+   "X03"
+  ],
+  "67": [
+   "X03"
+  ],
+  "68": [
+   "X02",
+   "X01"
+  ],
+  "69": [
+   "X02",
+   "X07",
+   "A07"
+  ],
+  "70": [
+   "X07",
+   "P09",
+   "P10"
+  ],
+  "71": [
+   "X04",
+   "X07"
+  ],
+  "72": [
+   "X04",
+   "P02",
+   "E03"
+  ],
+  "73": [
+   "X05"
+  ],
+  "74": [
+   "X02",
+   "X07"
+  ],
+  "75": [
+   "X02",
+   "X07"
+  ],
+  "76": [
+   "A07",
+   "X07"
+  ],
+  "77": [
+   "A07",
+   "X07"
+  ],
+  "78": [
+   "A03",
+   "X02",
+   "X04",
+   "X05",
+   "A08"
+  ],
+  "79": [
+   "A03",
+   "X02",
+   "X04",
+   "X05",
+   "A08"
+  ],
+  "80": [
+   "X01",
+   "X02",
+   "X04",
+   "P17",
+   "P11",
+   "P13",
+   "A09"
+  ],
+  "81": [
+   "X01",
+   "X02",
+   "X04",
+   "P17",
+   "P11",
+   "P13",
+   "A09"
+  ],
+  "82": [
+   "A08",
+   "X07"
+  ],
+  "83": [
+   "A15",
+   "P12"
+  ],
+  "84": [
+   "A15",
+   "P12"
+  ],
+  "85": [
+   "E01",
+   "E02",
+   "E04",
+   "E07",
+   "E09"
+  ],
+  "86": [
+   "E01",
+   "E02",
+   "E04",
+   "E07",
+   "E09"
+  ],
+  "87": [
+   "E01"
+  ],
+  "88": [
+   "E04"
+  ],
+  "89": [
+   "E05"
+  ],
+  "90": [
+   "E06",
+   "E08"
+  ],
+  "91": [
+   "P02",
+   "E03",
+   "E10"
+  ],
+  "92": [
+   "E04",
+   "E11",
+   "E12",
+   "A04",
+   "P30"
+  ],
+  "93": [
+   "E04",
+   "E11",
+   "E12",
+   "A04",
+   "P30"
+  ],
+  "94": [
+   "P20",
+   "T01",
+   "A01"
+  ],
+  "95": [
+   "A04",
+   "T02",
+   "T01"
+  ],
+  "96": [
+   "T02",
+   "T03"
+  ],
+  "97": [
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C06"
+  ],
+  "98": [
+   "C10",
+   "C11",
+   "C14",
+   "C15",
+   "E10",
+   "A01",
+   "N01"
+  ],
+  "99": [
+   "T03"
+  ],
+  "100": [
+   "T03",
+   "S16",
+   "S15",
+   "S06"
+  ],
+  "101": [
+   "T03",
+   "S16",
+   "S15",
+   "S06"
+  ],
+  "102": [
+   "S01",
+   "S04",
+   "S12",
+   "M01",
+   "M02",
+   "M04"
+  ],
+  "103": [
+   "S16",
+   "S15",
+   "S06",
+   "M03",
+   "M05",
+   "T03"
+  ],
+  "104": [
+   "S16",
+   "S15",
+   "S06",
+   "M03",
+   "M05",
+   "T03"
+  ],
+  "105": [
+   "M03",
+   "S10",
+   "S07",
+   "S08",
+   "A04"
+  ],
+  "106": [
+   "A08",
+   "E12",
+   "P29",
+   "A04",
+   "P30",
+   "X07"
+  ],
+  "107": [
+   "A08",
+   "E12",
+   "P29",
+   "A04",
+   "P30",
+   "X07"
+  ],
+  "108": [
+   "A16",
+   "A04",
+   "P20",
+   "A11",
+   "E06",
+   "X01"
+  ],
+  "109": [
+   "A16",
+   "A04",
+   "P20",
+   "A11",
+   "E06",
+   "X01"
+  ],
+  "110": [
+   "A04",
+   "P29"
+  ],
+  "111": [
+   "S04",
+   "S12",
+   "S14",
+   "C01"
+  ],
+  "112": [
+   "P01",
+   "A01"
+  ],
+  "113": [
+   "N01",
+   "C12",
+   "C15",
+   "A02",
+   "A03",
+   "S03",
+   "P01",
+   "C13",
+   "X01",
+   "X05"
+  ],
+  "114": [
+   "Q00"
+  ]
+ },
+ "topics": {
+  "problem": [
+   4,
+   7,
+   8,
+   14,
+   17,
+   19
+  ],
+  "solution": [
+   4,
+   21,
+   22,
+   23,
+   24,
+   26,
+   27,
+   28
+  ],
+  "traction": [
+   4,
+   94,
+   95,
+   96,
+   97,
+   98
+  ],
+  "social": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "statistics": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   28,
+   50,
+   56,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   95,
+   102,
+   105,
+   111
+  ],
+  "business": [
+   19,
+   96,
+   99,
+   100,
+   101,
+   103,
+   104,
+   106,
+   108
+  ],
+  "features": [
+   22,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "playstore": [
+   22,
+   94
+  ],
+  "architecture": [
+   23,
+   44,
+   45,
+   48,
+   49,
+   50,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   82
+  ],
+  "zoning": [
+   63,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84
+  ],
+  "tamsamsom": [
+   102,
+   103,
+   104,
+   105
+  ]
+ },
+ "criteria": {
+  "Uniqueness": [
+   4,
+   17,
+   18,
+   19,
+   20,
+   21,
+   23,
+   44,
+   46,
+   52,
+   53,
+   54,
+   55,
+   57,
+   59,
+   64,
+   88
+  ],
+  "Proof/Market": [
+   4,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   15,
+   16,
+   22,
+   24,
+   25,
+   26,
+   28,
+   29,
+   42,
+   65,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   110
+  ],
+  "Features": [
+   4,
+   22,
+   23,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   45,
+   46,
+   47,
+   48,
+   94
+  ],
+  "Quality": [
+   4,
+   27,
+   44,
+   45,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   106,
+   107,
+   108,
+   109,
+   113
+  ]
+ },
+ "placeholders": [
+  {
+   "slide": 1,
+   "type": "DATA",
+   "desc": "APICTA 2026 category as nominated (HC-PSG or HC-IC)",
+   "label": "[DATA PLACEHOLDER: APICTA 2026 category as nominated (HC-PSG or HC-IC)]"
+  },
+  {
+   "slide": 2,
+   "type": "DATA",
+   "desc": "HC-PSG or HC-IC as nominated",
+   "label": "[DATA PLACEHOLDER: HC-PSG or HC-IC as nominated]"
+  },
+  {
+   "slide": 2,
+   "type": "DATA",
+   "desc": "national nominating body and economy coordinator",
+   "label": "[DATA PLACEHOLDER: national nominating body and economy coordinator]"
+  },
+  {
+   "slide": 2,
+   "type": "DATA",
+   "desc": "legal entity and registration",
+   "label": "[DATA PLACEHOLDER: legal entity and registration]"
+  },
+  {
+   "slide": 2,
+   "type": "DATA",
+   "desc": "names, roles, one-line bio each",
+   "label": "[DATA PLACEHOLDER: names, roles, one-line bio each]"
+  },
+  {
+   "slide": 3,
+   "type": "DATA",
+   "desc": "HC-PSG or HC-IC as nominated",
+   "label": "[DATA PLACEHOLDER: HC-PSG or HC-IC as nominated]"
+  },
+  {
+   "slide": 3,
+   "type": "DATA",
+   "desc": "nominating body and economy coordinator",
+   "label": "[DATA PLACEHOLDER: nominating body and economy coordinator]"
+  },
+  {
+   "slide": 3,
+   "type": "DATA",
+   "desc": "members and roles",
+   "label": "[DATA PLACEHOLDER: members and roles]"
+  },
+  {
+   "slide": 65,
+   "type": "LOGO",
+   "desc": "PCI DSS badge or certificate issued by PayNext's QSA (the PCI SSC logo itself may not be used)",
+   "label": "[LOGO PLACEHOLDER: PCI DSS badge or certificate issued by PayNext's QSA (the PCI SSC logo itself may not be used)]"
+  },
+  {
+   "slide": 94,
+   "type": "DATA",
+   "desc": "Play Store link, package name, live version and release date",
+   "label": "[DATA PLACEHOLDER: Play Store link, package name, live version and release date]"
+  },
+  {
+   "slide": 94,
+   "type": "DATA",
+   "desc": "install count, rating and number of reviews, with the date read",
+   "label": "[DATA PLACEHOLDER: install count, rating and number of reviews, with the date read]"
+  },
+  {
+   "slide": 95,
+   "type": "DATA",
+   "desc": "revenue amount, period, source and how it is collected",
+   "label": "[DATA PLACEHOLDER: revenue amount, period, source and how it is collected]"
+  },
+  {
+   "slide": 96,
+   "type": "CHART",
+   "desc": "monthly revenue by source (bars), BDT, with the period stated on the axis",
+   "label": "[CHART PLACEHOLDER: monthly revenue by source (bars), BDT, with the period stated on the axis]"
+  },
+  {
+   "slide": 96,
+   "type": "DATA",
+   "desc": "BDT amount",
+   "label": "[DATA PLACEHOLDER: BDT amount]"
+  },
+  {
+   "slide": 96,
+   "type": "DATA",
+   "desc": "from and to dates",
+   "label": "[DATA PLACEHOLDER: from and to dates]"
+  },
+  {
+   "slide": 96,
+   "type": "DATA",
+   "desc": "payer type and service",
+   "label": "[DATA PLACEHOLDER: payer type and service]"
+  },
+  {
+   "slide": 96,
+   "type": "DATA",
+   "desc": "method, e.g. invoice or mobile payment",
+   "label": "[DATA PLACEHOLDER: method, e.g. invoice or mobile payment]"
+  },
+  {
+   "slide": 96,
+   "type": "DATA",
+   "desc": "nature of the revenue",
+   "label": "[DATA PLACEHOLDER: nature of the revenue]"
+  },
+  {
+   "slide": 97,
+   "type": "EVIDENCE",
+   "desc": "certificates or links for the other 4 awards",
+   "label": "[EVIDENCE PLACEHOLDER: certificates or links for the other 4 awards]"
+  },
+  {
+   "slide": 100,
+   "type": "PRICE",
+   "desc": "BDT per programme per year",
+   "label": "[PRICE PLACEHOLDER: BDT per programme per year]"
+  },
+  {
+   "slide": 100,
+   "type": "PRICE",
+   "desc": "BDT per programme",
+   "label": "[PRICE PLACEHOLDER: BDT per programme]"
+  },
+  {
+   "slide": 100,
+   "type": "PRICE",
+   "desc": "BDT per union per month",
+   "label": "[PRICE PLACEHOLDER: BDT per union per month]"
+  },
+  {
+   "slide": 100,
+   "type": "PRICE",
+   "desc": "BDT per seat",
+   "label": "[PRICE PLACEHOLDER: BDT per seat]"
+  },
+  {
+   "slide": 102,
+   "type": "TARGET",
+   "desc": "year-1 unions, adoption rate",
+   "label": "[TARGET PLACEHOLDER: year-1 unions, adoption rate]"
+  },
+  {
+   "slide": 103,
+   "type": "PRICE",
+   "desc": "per union per month",
+   "label": "[PRICE PLACEHOLDER: per union per month]"
+  },
+  {
+   "slide": 103,
+   "type": "DERIVED",
+   "desc": "computed once price is set",
+   "label": "[DERIVED PLACEHOLDER: computed once price is set]"
+  },
+  {
+   "slide": 103,
+   "type": "PRICE",
+   "desc": "per seat per month",
+   "label": "[PRICE PLACEHOLDER: per seat per month]"
+  },
+  {
+   "slide": 103,
+   "type": "DERIVED",
+   "desc": "computed once price is set",
+   "label": "[DERIVED PLACEHOLDER: computed once price is set]"
+  },
+  {
+   "slide": 103,
+   "type": "PRICE",
+   "desc": "per programme per year",
+   "label": "[PRICE PLACEHOLDER: per programme per year]"
+  },
+  {
+   "slide": 103,
+   "type": "DERIVED",
+   "desc": "computed once price is set",
+   "label": "[DERIVED PLACEHOLDER: computed once price is set]"
+  },
+  {
+   "slide": 103,
+   "type": "TARGET",
+   "desc": "divisions and unit counts",
+   "label": "[TARGET PLACEHOLDER: divisions and unit counts]"
+  },
+  {
+   "slide": 103,
+   "type": "DERIVED",
+   "desc": "computed",
+   "label": "[DERIVED PLACEHOLDER: computed]"
+  },
+  {
+   "slide": 103,
+   "type": "TARGET",
+   "desc": "number of contracts",
+   "label": "[TARGET PLACEHOLDER: number of contracts]"
+  },
+  {
+   "slide": 103,
+   "type": "DERIVED",
+   "desc": "computed",
+   "label": "[DERIVED PLACEHOLDER: computed]"
+  },
+  {
+   "slide": 104,
+   "type": "PRICE",
+   "desc": "per union per month",
+   "label": "[PRICE PLACEHOLDER: per union per month]"
+  },
+  {
+   "slide": 104,
+   "type": "PRICE",
+   "desc": "per seat per month",
+   "label": "[PRICE PLACEHOLDER: per seat per month]"
+  },
+  {
+   "slide": 104,
+   "type": "PRICE",
+   "desc": "per programme per year",
+   "label": "[PRICE PLACEHOLDER: per programme per year]"
+  }
+ ],
+ "images": [
+  {
+   "slide": 1,
+   "file": "docs/play-store/icon-512.png",
+   "source": "docs/play-store/icon-512.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 7,
+   "file": "presentation/apicta/assets/photos/Rural_people_standing_on_a_road_in_Saria.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Rural_people_standing_on_a_road_in_Sariakandi,_Bogra,_2012.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Afifa Afrin"
+  },
+  {
+   "slide": 13,
+   "file": "presentation/apicta/assets/photos/Elderly_Man_in_Street_Sylhet_Bangladesh_.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Elderly_Man_in_Street_-_Sylhet_-_Bangladesh_(12988764574).jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Adam Jones from Kelowna, BC, Canada"
+  },
+  {
+   "slide": 13,
+   "file": "presentation/apicta/assets/photos/The_koch_lady.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:The_koch_lady.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Ayman Nakib Badhan"
+  },
+  {
+   "slide": 16,
+   "file": "presentation/apicta/assets/photos/Market_in_village_of_Bogra_01.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Market_in_village_of_Bogra_01.JPG",
+   "license": "CC BY-SA 4.0",
+   "credit": "Ibrahim Husain Meraj"
+  },
+  {
+   "slide": 22,
+   "file": "docs/play-store/screenshots/4-assistant.png",
+   "source": "docs/play-store/screenshots/4-assistant.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team, v1.0.3 profile build, sample data"
+  },
+  {
+   "slide": 22,
+   "file": "docs/play-store/screenshots/2-programmes.png",
+   "source": "docs/play-store/screenshots/2-programmes.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team, v1.0.3 profile build, sample data"
+  },
+  {
+   "slide": 22,
+   "file": "docs/play-store/screenshots/3-programme-page.png",
+   "source": "docs/play-store/screenshots/3-programme-page.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team, v1.0.3 profile build, sample data"
+  },
+  {
+   "slide": 22,
+   "file": "docs/play-store/screenshots/1-home.png",
+   "source": "docs/play-store/screenshots/1-home.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team, v1.0.3 profile build, sample data"
+  },
+  {
+   "slide": 23,
+   "file": "presentation/apicta/assets/photos/A_pond_and_village_path_in_Badarganj_Ran.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:A_pond_and_village_path_in_Badarganj_Rangpur.jpg",
+   "license": "CC0",
+   "credit": "Nature of Mostakim"
+  },
+  {
+   "slide": 25,
+   "file": "presentation/apicta/assets/mermaid/alt_before_after.png",
+   "source": "build/mermaid/alt_before_after.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 29,
+   "file": "presentation/apicta/assets/mermaid/alt_success_mindmap.png",
+   "source": "build/mermaid/alt_success_mindmap.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 34,
+   "file": "presentation/apicta/assets/mermaid/alt_inventory_mindmap.png",
+   "source": "build/mermaid/alt_inventory_mindmap.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 35,
+   "file": "docs/play-store/screenshots/4-assistant.png",
+   "source": "docs/play-store/screenshots/4-assistant.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team, Android v1.0.3 profile build, sample data"
+  },
+  {
+   "slide": 35,
+   "file": "[Misc]/screenshots/03-chat-bn-response.jpg",
+   "source": "[Misc]/screenshots/03-chat-bn-response.jpg",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Sathi web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 36,
+   "file": "[Misc]/screenshots/04-opportunity-eligibility-trace.jpg",
+   "source": "[Misc]/screenshots/04-opportunity-eligibility-trace.jpg",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Sathi web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 37,
+   "file": "docs/play-store/screenshots/3-programme-page.png",
+   "source": "docs/play-store/screenshots/3-programme-page.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team, Android v1.0.3 profile build, sample data"
+  },
+  {
+   "slide": 38,
+   "file": "docs/play-store/screenshots/2-programmes.png",
+   "source": "docs/play-store/screenshots/2-programmes.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team, Android v1.0.3 profile build, sample data"
+  },
+  {
+   "slide": 39,
+   "file": "[Misc]/screenshots/05-opportunity-documents.jpg",
+   "source": "[Misc]/screenshots/05-opportunity-documents.jpg",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Sathi web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 39,
+   "file": "[Misc]/screenshots/06-saved-programmes.jpg",
+   "source": "[Misc]/screenshots/06-saved-programmes.jpg",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Sathi web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 40,
+   "file": "[Misc]/screenshots/07-nearby-services-map.jpg",
+   "source": "[Misc]/screenshots/07-nearby-services-map.jpg",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Sathi web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 41,
+   "file": "docs/play-store/screenshots/1-home.png",
+   "source": "docs/play-store/screenshots/1-home.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team, Android v1.0.3 profile build, sample data"
+  },
+  {
+   "slide": 43,
+   "file": "docs/play-store/screenshots/5-sign-in.png",
+   "source": "docs/play-store/screenshots/5-sign-in.png",
+   "license": "Own asset (team)",
+   "credit": "Nagorik Shathi team, Android v1.0.3 profile build, sample data"
+  },
+  {
+   "slide": 44,
+   "file": "[Misc]/screenshots/18-admin-programme-verification.jpg",
+   "source": "[Misc]/screenshots/18-admin-programme-verification.jpg",
+   "license": "Own asset (team)",
+   "credit": "Web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 45,
+   "file": "presentation/apicta/assets/mermaid/discovery.png",
+   "source": "build/mermaid/discovery.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 47,
+   "file": "[Misc]/screenshots/12-leader-portal-anomalies.jpg",
+   "source": "[Misc]/screenshots/12-leader-portal-anomalies.jpg",
+   "license": "Own asset (team)",
+   "credit": "Web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 47,
+   "file": "[Misc]/screenshots/14-officer-escalation-queue.jpg",
+   "source": "[Misc]/screenshots/14-officer-escalation-queue.jpg",
+   "license": "Own asset (team)",
+   "credit": "Web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 47,
+   "file": "[Misc]/screenshots/17-admin-ledger-integrity.jpg",
+   "source": "[Misc]/screenshots/17-admin-ledger-integrity.jpg",
+   "license": "Own asset (team)",
+   "credit": "Web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 47,
+   "file": "[Misc]/screenshots/19-public-transparency-page.jpg",
+   "source": "[Misc]/screenshots/19-public-transparency-page.jpg",
+   "license": "Own asset (team)",
+   "credit": "Web prototype, 3 Sep 2026, sample data"
+  },
+  {
+   "slide": 48,
+   "file": "presentation/apicta/assets/mermaid/app_arch.png",
+   "source": "build/mermaid/app_arch.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siFlutter",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Flutter"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siDart",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Dart"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siGoogleplay",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Google Play"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siNextdotjs",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Next.js"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siReact",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "React"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siTypescript",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "TypeScript"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siTailwindcss",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Tailwind CSS"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siZod",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Zod"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siDrizzle",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Drizzle"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siTurso",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Turso"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siFirebase",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Firebase"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siOpenstreetmap",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "OpenStreetMap"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siVitest",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Vitest"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siVercel",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Vercel"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siCloudflare",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Cloudflare"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siKubernetes",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Kubernetes"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siDocker",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Docker"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siGitlab",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "GitLab"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siSonarqube",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "SonarQube"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siArgo",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Argo"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siMysql",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "MySQL"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siRedis",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Redis"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siApachekafka",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Apache Kafka"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siVault",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Vault"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siCeph",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Ceph"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siGrafana",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Grafana"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siPrometheus",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Prometheus"
+  },
+  {
+   "slide": 49,
+   "file": "simple-icons:siElasticsearch",
+   "source": "https://simpleicons.org (simple-icons npm 13.21.0)",
+   "license": "CC0-1.0 (icon collection); trademark of its owner",
+   "credit": "Elasticsearch"
+  },
+  {
+   "slide": 52,
+   "file": "presentation/apicta/assets/mermaid/runturn.png",
+   "source": "build/mermaid/runturn.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 54,
+   "file": "presentation/apicta/assets/mermaid/alt_who_decides.png",
+   "source": "build/mermaid/alt_who_decides.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 55,
+   "file": "presentation/apicta/assets/mermaid/evidence_contract.png",
+   "source": "build/mermaid/evidence_contract.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 57,
+   "file": "presentation/apicta/assets/mermaid/rule_engine.png",
+   "source": "build/mermaid/rule_engine.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 58,
+   "file": "presentation/apicta/assets/mermaid/retrieval.png",
+   "source": "build/mermaid/retrieval.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 59,
+   "file": "presentation/apicta/assets/mermaid/render_gates.png",
+   "source": "build/mermaid/render_gates.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 61,
+   "file": "presentation/apicta/assets/mermaid/alt_failures.png",
+   "source": "build/mermaid/alt_failures.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 62,
+   "file": "presentation/apicta/assets/mermaid/data_model.png",
+   "source": "build/mermaid/data_model.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 63,
+   "file": "presentation/apicta/assets/mermaid/data_flows.png",
+   "source": "build/mermaid/data_flows.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 64,
+   "file": "presentation/apicta/assets/mermaid/hash_chain.png",
+   "source": "build/mermaid/hash_chain.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 65,
+   "file": "presentation/apicta/assets/paynext/paynext-logo-ivory.png",
+   "source": "PayNext Brand Book (Sept 2026), logo variations page",
+   "license": "PayNext brand asset, used with the owner's instruction",
+   "credit": "PayNext"
+  },
+  {
+   "slide": 68,
+   "file": "presentation/apicta/assets/mermaid/pn_network.png",
+   "source": "build/mermaid/pn_network.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 69,
+   "file": "presentation/apicta/assets/mermaid/pn_zones.png",
+   "source": "build/mermaid/pn_zones.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 70,
+   "file": "presentation/apicta/assets/mermaid/pn_sequence.png",
+   "source": "build/mermaid/pn_sequence.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 71,
+   "file": "presentation/apicta/assets/mermaid/pn_k8s.png",
+   "source": "build/mermaid/pn_k8s.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 72,
+   "file": "presentation/apicta/assets/mermaid/pn_cicd.png",
+   "source": "build/mermaid/pn_cicd.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 73,
+   "file": "presentation/apicta/assets/mermaid/pn_mysql.png",
+   "source": "build/mermaid/pn_mysql.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 77,
+   "file": "presentation/apicta/assets/mermaid/alt_flows.png",
+   "source": "build/mermaid/alt_flows.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 79,
+   "file": "presentation/apicta/assets/mermaid/alt_vercel_to_paynext.png",
+   "source": "build/mermaid/alt_vercel_to_paynext.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 82,
+   "file": "presentation/apicta/assets/mermaid/pn_migration.png",
+   "source": "build/mermaid/pn_migration.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 97,
+   "file": "presentation/apicta/assets/awards/image2.jpg",
+   "source": "docs/Final_Shebar_janala.pptx slide 6 (image2.jpg)",
+   "license": "Own asset (team)",
+   "credit": "ImpactFuse Coalition"
+  },
+  {
+   "slide": 97,
+   "file": "presentation/apicta/assets/awards/image3.jpg",
+   "source": "docs/Final_Shebar_janala.pptx slide 6 (image3.jpg)",
+   "license": "Own asset (team)",
+   "credit": "ImpactFuse Coalition"
+  },
+  {
+   "slide": 97,
+   "file": "presentation/apicta/assets/awards/image4.jpg",
+   "source": "docs/Final_Shebar_janala.pptx slide 6 (image4.jpg)",
+   "license": "Own asset (team)",
+   "credit": "ImpactFuse Coalition"
+  },
+  {
+   "slide": 99,
+   "file": "presentation/apicta/assets/photos/Harvesting_smiles_The_strength_of_rural_.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Harvesting_smiles-The_strength_of_rural_women.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Apurbo 1984"
+  },
+  {
+   "slide": 101,
+   "file": "presentation/apicta/assets/mermaid/alt_money_flow.png",
+   "source": "build/mermaid/alt_money_flow.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  },
+  {
+   "slide": 107,
+   "file": "presentation/apicta/assets/mermaid/alt_roadmap_timeline.png",
+   "source": "build/mermaid/alt_roadmap_timeline.mmd",
+   "license": "Own diagram (Mermaid source in repo)",
+   "credit": "Nagorik Shathi team"
+  }
+ ],
+ "xrefSlides": [
+  5,
+  6
+ ],
+ "placeholderCounts": {
+  "byType": {
+   "DATA": 16,
+   "LOGO": 1,
+   "CHART": 1,
+   "EVIDENCE": 1,
+   "PRICE": 10,
+   "TARGET": 3,
+   "DERIVED": 5
+  },
+  "total": 37
+ },
+ "options": {
+  "2": {
+   "option": "A",
+   "pair": "Entry details"
+  },
+  "3": {
+   "option": "B",
+   "pair": "Entry details"
+  },
+  "5": {
+   "option": "A",
+   "pair": "APICTA criteria map"
+  },
+  "6": {
+   "option": "B",
+   "pair": "APICTA criteria map"
+  },
+  "12": {
+   "option": "A",
+   "pair": "Two allowances, real rules"
+  },
+  "13": {
+   "option": "B",
+   "pair": "Two allowances, real rules"
+  },
+  "17": {
+   "option": "A",
+   "pair": "How people find help today"
+  },
+  "18": {
+   "option": "B",
+   "pair": "How people find help today"
+  },
+  "19": {
+   "option": "A",
+   "pair": "Comparable efforts"
+  },
+  "20": {
+   "option": "B",
+   "pair": "Comparable efforts"
+  },
+  "24": {
+   "option": "A",
+   "pair": "What changes for whom"
+  },
+  "25": {
+   "option": "B",
+   "pair": "What changes for whom"
+  },
+  "28": {
+   "option": "A",
+   "pair": "How success will be measured"
+  },
+  "29": {
+   "option": "B",
+   "pair": "How success will be measured"
+  },
+  "31": {
+   "option": "A",
+   "pair": "Feature inventory 1 of 2"
+  },
+  "32": {
+   "option": "B",
+   "pair": "Feature inventory 1 of 2"
+  },
+  "33": {
+   "option": "A",
+   "pair": "Feature inventory 2 of 2"
+  },
+  "34": {
+   "option": "B",
+   "pair": "Feature inventory 2 of 2"
+  },
+  "50": {
+   "option": "A",
+   "pair": "Two codebases by the numbers"
+  },
+  "51": {
+   "option": "B",
+   "pair": "Two codebases by the numbers"
+  },
+  "53": {
+   "option": "A",
+   "pair": "Who decides what"
+  },
+  "54": {
+   "option": "B",
+   "pair": "Who decides what"
+  },
+  "60": {
+   "option": "A",
+   "pair": "When parts fail"
+  },
+  "61": {
+   "option": "B",
+   "pair": "When parts fail"
+  },
+  "66": {
+   "option": "A",
+   "pair": "PayNext infrastructure assets"
+  },
+  "67": {
+   "option": "B",
+   "pair": "PayNext infrastructure assets"
+  },
+  "74": {
+   "option": "A",
+   "pair": "What sits in each zone"
+  },
+  "75": {
+   "option": "B",
+   "pair": "What sits in each zone"
+  },
+  "76": {
+   "option": "A",
+   "pair": "Allowed connections"
+  },
+  "77": {
+   "option": "B",
+   "pair": "Allowed connections"
+  },
+  "78": {
+   "option": "A",
+   "pair": "From earlier hosting to PayNext"
+  },
+  "79": {
+   "option": "B",
+   "pair": "From earlier hosting to PayNext"
+  },
+  "80": {
+   "option": "A",
+   "pair": "Security controls"
+  },
+  "81": {
+   "option": "B",
+   "pair": "Security controls"
+  },
+  "83": {
+   "option": "A",
+   "pair": "Protecting citizen data by type"
+  },
+  "84": {
+   "option": "B",
+   "pair": "Protecting citizen data by type"
+  },
+  "85": {
+   "option": "A",
+   "pair": "What was measured"
+  },
+  "86": {
+   "option": "B",
+   "pair": "What was measured"
+  },
+  "92": {
+   "option": "A",
+   "pair": "Limits of the evidence"
+  },
+  "93": {
+   "option": "B",
+   "pair": "Limits of the evidence"
+  },
+  "100": {
+   "option": "A",
+   "pair": "Revenue model"
+  },
+  "101": {
+   "option": "B",
+   "pair": "Revenue model"
+  },
+  "103": {
+   "option": "A",
+   "pair": "TAM, SAM and SOM: institutions"
+  },
+  "104": {
+   "option": "B",
+   "pair": "TAM, SAM and SOM: institutions"
+  },
+  "106": {
+   "option": "A",
+   "pair": "Roadmap"
+  },
+  "107": {
+   "option": "B",
+   "pair": "Roadmap"
+  },
+  "108": {
+   "option": "A",
+   "pair": "Risks and mitigations"
+  },
+  "109": {
+   "option": "B",
+   "pair": "Risks and mitigations"
+  }
+ }
+}

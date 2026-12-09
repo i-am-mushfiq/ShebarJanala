@@ -1,0 +1,24 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  subgraph W["WITH NAGORIK SHATHI"]
+    direction LR
+    W1@{ icon: "lucide:mic", form: "square", label: "Says what happened<br/>in Bangla", pos: "b", h: 34 }
+    W2@{ icon: "lucide:list-checks", form: "square", label: "Sees programmes<br/>and reasons", pos: "b", h: 34 }
+    W3@{ icon: "lucide:file-text", form: "square", label: "Collects the<br/>right papers", pos: "b", h: 34 }
+    W4@{ icon: "lucide:map-pin", form: "square", label: "Goes to the right<br/>office, once", pos: "b", h: 34 }
+    W1 --> W2 --> W3 --> W4
+  end
+  subgraph T["TODAY"]
+    direction LR
+    T1@{ icon: "lucide:users", form: "square", label: "Asks a neighbour<br/>or a broker", pos: "b", h: 34 }
+    T2@{ icon: "lucide:building-2", form: "square", label: "Travels to<br/>the wrong office", pos: "b", h: 34 }
+    T3@{ icon: "lucide:file-x", form: "square", label: "Missing paper", pos: "b", h: 34 }
+    T4@{ icon: "lucide:undo-2", form: "square", label: "Another day lost,<br/>or gives up", pos: "b", h: 34 }
+    T1 --> T2 --> T3 --> T4
+  end

@@ -1,0 +1,40 @@
+flowchart TB
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef gate fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+
+  DEV@{ icon: "logos:gitlab", form: "square", label: "Push to GitLab", pos: "b", h: 36 }
+  subgraph CI["CI · GITLAB RUNNER"]
+    direction LR
+    T1["Strict typecheck"]:::box
+    T2["949 automated tests"]:::box
+    T3["Offline evaluation<br/>retrieval · rules · safety"]:::box
+    SQ@{ icon: "logos:sonarqube", form: "square", label: "SonarQube gate", pos: "b", h: 30 }
+    T1 --> T2 --> T3 --> SQ
+  end
+  GATE{"All gates pass?"}:::gate
+  subgraph CD["CD"]
+    direction LR
+    B1@{ icon: "logos:docker-icon", form: "square", label: "Container image", pos: "b", h: 30 }
+    REG["Artifact registry"]:::core
+    ARGO@{ icon: "logos:argo-icon", form: "square", label: "Argo CD", pos: "b", h: 30 }
+    B1 --> REG --> ARGO
+  end
+  subgraph ENV["PAYNEXT KUBERNETES"]
+    direction LR
+    STG["Staging · fake data"]:::box
+    PRD["Production · DC + DR"]:::app
+    STG -->|approved| PRD
+  end
+  subgraph MOB["ANDROID"]
+    direction LR
+    FL@{ icon: "logos:flutter", form: "square", label: "Signed build", pos: "b", h: 30 }
+    GP@{ icon: "logos:google-play-icon", form: "square", label: "Google Play", pos: "b", h: 30 }
+    FL --> GP
+  end
+  STOP["Release blocked"]:::core
+  DEV --> CI --> GATE
+  GATE -->|yes| CD --> ENV
+  GATE -->|no| STOP
+  DEV --> MOB

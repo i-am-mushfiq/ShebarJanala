@@ -1,0 +1,60 @@
+flowchart LR
+  classDef fw fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef net fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef waf fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  subgraph OUT["USERS"]
+    direction LR
+    APP@{ icon: "logos:android-icon", form: "square", label: "Android app", pos: "b", h: 32 }
+    WEB@{ icon: "lucide:globe", form: "square", label: "Citizen web", pos: "b", h: 32 }
+    STF@{ icon: "lucide:user-cog", form: "square", label: "Staff · VPN", pos: "b", h: 32 }
+  end
+  subgraph PER["PERIMETER"]
+    direction TB
+    CF["Cloudflare edge"]:::net
+    PA["Palo Alto PA-1410<br/>perimeter firewalls"]:::fw
+    subgraph DMZ["DMZ"]
+      direction LR
+      WAF["WAF"]:::waf
+      GW["API gateway"]:::app
+      JMP["Jump server"]:::fw
+    end
+    FTD["Cisco FTD 3105<br/>server-farm firewalls"]:::fw
+    CF --> PA --> WAF --> GW --> FTD
+    PA --> JMP --> FTD
+  end
+  subgraph MZ["MZ · PRIVATE"]
+    direction TB
+    subgraph K8S["Workloads"]
+      direction LR
+      CIT["citizen runtime"]:::app
+      ADM["admin runtime"]:::app
+      WRK["worker · jobs"]:::app
+      AIG["AI gateway"]:::app
+      SCR["scraper · no DB"]:::app
+    end
+    subgraph DATA["Data"]
+      direction LR
+      DB[("MySQL InnoDB")]:::data
+      RD[("Redis")]:::data
+      VT["Vault"]:::data
+      KF["Kafka"]:::data
+      CE["Ceph"]:::data
+    end
+    subgraph UT["Utility"]
+      direction LR
+      MON["Grafana<br/>Prometheus"]:::net
+      APM["Elastic APM<br/>Loki"]:::net
+    end
+  end
+  subgraph PROV["EGRESS ALLOW-LIST"]
+    direction LR
+    JEV["Jev · LLMs"]:::ext
+    GOV[".gov.bd"]:::ext
+    IDP["Firebase · OSM"]:::ext
+  end
+  OUT --> PER --> MZ
+  MZ -.->|egress proxies| PROV

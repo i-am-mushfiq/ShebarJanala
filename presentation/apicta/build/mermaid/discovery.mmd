@@ -1,0 +1,28 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  SRC@{ icon: "lucide:landmark", form: "square", label: "Approved .gov.bd<br/>sources", pos: "b", h: 36 }
+  subgraph SC["SCRAPER JOB · MZ · no database"]
+    direction TB
+    F1["Fetch<br/>HTTPS · 15 s · 3 MB"]:::box
+    F2["Extract fields<br/>source sentence kept"]:::box
+    F1 --> F2
+  end
+  EV[("Evidence store<br/>Ceph")]:::data
+  CA["Candidate<br/>separate table<br/>duplicates flagged"]:::box
+  subgraph RV["STAFF REVIEW"]
+    direction TB
+    MOD["Moderator<br/>edit · reject · snooze"]:::core
+    ADM["Administrator<br/>approves one revision"]:::app
+    MOD --> ADM
+  end
+  PUB["Published version<br/>citizens and AI see it"]:::app
+  REJ["Rejected<br/>stays private"]:::ext
+  SRC --> SC --> EV --> CA --> RV
+  RV --> PUB
+  RV --> REJ

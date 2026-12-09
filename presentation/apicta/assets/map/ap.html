@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}svg{display:block}text{font-family:Montserrat,sans-serif}</style>
+<script src="d3.min.js"></script><script src="topojson-client.min.js"></script></head><body>
+<svg id="m" width="640" height="560"></svg>
+<script>
+const C={green:'#4CAB72',gray:'#AEB4AA',red:'#C8483A',home:'#083F34',none:'#E7E3D8',stroke:'#F7F4EC'};
+const GROUP={
+ green:['India','Singapore','South Korea','Australia','New Zealand'],
+ gray:['Pakistan','Nepal','Sri Lanka','Bhutan','Maldives','Indonesia','Philippines','Malaysia','Thailand','Vietnam','Cambodia','Brunei','China','Japan','Taiwan','Mongolia','Fiji','Hong Kong','Macao'],
+ red:['Afghanistan','Myanmar','Laos','Timor-Leste','Papua New Guinea','Solomon Is.'],
+ home:['Bangladesh']};
+const cat={};for(const[k,v]of Object.entries(GROUP))v.forEach(n=>cat[n]=k);
+fetch('countries-10m.json').then(r=>r.json()).then(topo=>{
+ const fc=topojson.feature(topo,topo.objects.countries);
+ const fixPoly=p=>{if(d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI)p.forEach(r=>r.reverse());};
+ let n=0; fc.features.forEach(f=>{const g=f.geometry;if(!g)return;if(g.type==='Polygon')fixPoly(g.coordinates);if(g.type==='MultiPolygon')g.coordinates.forEach(fixPoly);
+   if(d3.geoArea(f)>2*Math.PI)console.log('still inverted',f.properties.name);});
+ const W=640,H=560,svg=d3.select('#m');
+ const bbox={type:'MultiPoint',coordinates:[[60,-47],[60,53],[180,53],[180,-47],[120,53],[120,-47]]};
+ const proj=d3.geoMercator().rotate([-120,0]).fitExtent([[4,4],[W-4,H-4]],bbox);
+ const path=d3.geoPath(proj);
+ svg.append('g').selectAll('path').data(fc.features).join('path').attr('d',path)
+   .attr('fill',d=>C[cat[d.properties.name]||'none']).attr('stroke',C.stroke).attr('stroke-width',0.6);
+ // tiny states get a dot
+ [['Singapore',103.82,1.35,'green'],['Maldives',73.5,3.2,'gray']].forEach(([n,lo,la,k])=>{
+   const[x,y]=proj([lo,la]);svg.append('circle').attr('cx',x).attr('cy',y).attr('r',4.5).attr('fill',C[k]).attr('stroke','#fff').attr('stroke-width',1.2);});
+ const lab=(t,lo,la,o={})=>{const[x,y]=proj([lo,la]);const g=svg.append('text').attr('x',x+(o.dx||0)).attr('y',y+(o.dy||0))
+   .attr('font-size',o.size||10).attr('font-weight',o.w||600).attr('fill',o.fill||'#26332D').attr('text-anchor',o.a||'middle').text(t);
+   if(o.halo)g.attr('paint-order','stroke').attr('stroke','#F7F4EC').attr('stroke-width',3);};
+ const H2={halo:1};
+ lab('India',78.5,21.5,{fill:'#fff'});lab('Pakistan',68.6,27.2,{size:9.5});lab('Afghanistan',65.8,33.6,{fill:'#fff',size:8});
+ lab('Nepal',84,28.4,{size:8,dy:-9,...H2});lab('Sri Lanka',79.7,7.6,{size:8.5,dx:-7,dy:3,a:'end',...H2});
+ lab('Myanmar',98.8,23.2,{size:8.5,a:'start',...H2});lab('Laos',103.3,19.6,{fill:'#fff',size:8});
+ lab('China',103,35);lab('Mongolia',103,46.6);lab('Japan',138.5,37,{dx:18,a:'start',...H2});lab('S. Korea',127.8,36.4,{size:8.5,dx:-4,dy:2,a:'end',...H2});
+ lab('Indonesia',113.5,-1.2,{dy:-1});lab('Philippines',122.5,12.5,{dx:12,a:'start',size:9,...H2});lab('Malaysia',102,4.5,{size:8.5,dx:-12,a:'end',...H2});
+ lab('Singapore',103.8,1.35,{size:8.5,dx:-8,dy:12,a:'end',...H2});lab('Timor-Leste',125.9,-8.8,{size:8.5,dy:14,...H2});
+ lab('Papua New Guinea',146,-10.6,{size:8.5,dy:6,...H2});lab('Australia',134,-25,{fill:'#fff',size:13});lab('New Zealand',172.5,-41,{size:9,dx:-14,a:'end',...H2});
+ lab('Thailand',101,15.5,{size:8.5,dx:-14,a:'end',dy:-2,...H2});lab('Vietnam',108.2,14.5,{size:8.5,dx:9,a:'start',...H2});
+ lab('Maldives',73.5,3.2,{size:8.5,dx:8,dy:4,a:'start',...H2});
+ // home callout
+ const[bx,by]=proj([90.3,23.7]);
+ svg.append('circle').attr('cx',bx).attr('cy',by).attr('r',13).attr('fill','none').attr('stroke','#083F34').attr('stroke-width',1.6);
+ svg.append('line').attr('x1',bx-5).attr('y1',by+12).attr('x2',bx-40).attr('y2',by+132).attr('stroke','#083F34').attr('stroke-width',1.2);
+ svg.append('rect').attr('x',bx-92).attr('y',by+132).attr('width',126).attr('height',34).attr('rx',5).attr('fill','#083F34');
+ svg.append('text').attr('x',bx-84).attr('y',by+146).attr('font-size',8).attr('font-weight',700).attr('fill','#5CB87E').attr('letter-spacing',0.8).text('BANGLADESH');
+ svg.append('text').attr('x',bx-84).attr('y',by+160).attr('font-size',11).attr('font-weight',700).attr('fill','#fff').text('Nagorik Shathi');
+ document.title='done';
+});
+</script></body></html>

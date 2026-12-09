@@ -1,0 +1,30 @@
+flowchart TB
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  subgraph R1["UNDERSTAND"]
+    direction LR
+    S1@{ icon: "lucide:eye-off", form: "square", label: "1 · Redact<br/>phone · ID · email · names", pos: "b", h: 34 }
+    S2@{ icon: "lucide:history", form: "square", label: "2 · Load context<br/>last question", pos: "b", h: 34 }
+    S3@{ icon: "lucide:brain-circuit", form: "square", label: "3 · Typed questions<br/>Jev → LLM → patterns", pos: "b", h: 34 }
+    S4@{ icon: "lucide:list-checks", form: "square", label: "4 · Evidence ledger<br/>accept · confirm · drop", pos: "b", h: 34 }
+    S1 --> S2 --> S3 --> S4
+  end
+  subgraph R2["DECIDE"]
+    direction LR
+    S5@{ icon: "lucide:search", form: "square", label: "5 · Retrieve<br/>BM25 in district", pos: "b", h: 34 }
+    S6@{ icon: "lucide:scale", form: "square", label: "6 · Rule engine<br/>per programme", pos: "b", h: 34 }
+    S7@{ icon: "lucide:file-lock-2", form: "square", label: "7 · Plan fixed<br/>verdicts · amounts · sources", pos: "b", h: 34 }
+    S5 --> S6 --> S7
+  end
+  subgraph R3["EXPLAIN"]
+    direction LR
+    S8@{ icon: "lucide:sparkles", form: "square", label: "8 · Render<br/>model drafts, gates check", pos: "b", h: 34 }
+    S9@{ icon: "lucide:database", form: "square", label: "9 · Persist<br/>message · plan · AI log", pos: "b", h: 34 }
+    S8 --> S9
+  end
+  R1 --> R2 --> R3

@@ -1,0 +1,38 @@
+{
+ "ict_access": [
+  693,
+  440
+ ],
+ "digital_divide": [
+  720,
+  387
+ ],
+ "trust_ceiling": [
+  534,
+  306
+ ],
+ "evidence_policy": [
+  568,
+  426
+ ],
+ "evidence_policy_n": [
+  568,
+  426
+ ],
+ "retrieval": [
+  683,
+  440
+ ],
+ "typed_questions": [
+  747,
+  440
+ ],
+ "false_eligible": [
+  587,
+  373
+ ],
+ "calibration": [
+  587,
+  426
+ ]
+}

@@ -31,6 +31,8 @@ Thumbs.db
 
 # Test output
 coverage/
+!evaluation/coverage/
+!evaluation/coverage/*.json
 .vitest/
 
 # OpenNext
@@ -48,3 +50,21 @@ __pycache__/
 evaluation/jev/annotation/field-set.json
 evaluation/jev/annotation/blind-*.csv
 evaluation/jev/annotation/*.filled.csv
+
+# Local-only material: moved old docs/assets, and presentation binaries
+# (decks, films, audio, renders and tools are too large for GitHub; sources stay tracked)
+[[]Misc[]]/
+presentation/**/*.pptx
+presentation/**/*.mp4
+presentation/**/*.mp3
+presentation/**/*.wav
+presentation/**/*.msi
+presentation/**/_render*/
+presentation/apicta/live-v3.9/
+presentation/apicta/rejected/
+presentation/apicta/.tools/
+presentation/apicta/demo-film/out/
+presentation/apicta/demo-film/public/raw/
+!presentation/apicta/build/
+presentation/apicta/build/node_modules/
+presentation/apicta/build/__pycache__/

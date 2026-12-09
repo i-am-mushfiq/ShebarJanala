@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  actor C as Citizen app
+  participant E as Edge + WAF
+  participant R as Citizen runtime
+  participant G as AI gateway
+  participant D as MySQL
+  C->>E: Bangla message (HTTPS)
+  E->>R: filtered, rate-limited
+  R->>G: redacted text, typed questions
+  G-->>R: facts with probabilities
+  R->>D: rules, profile, programmes
+  R->>R: rule engine decides, plan fixed
+  R->>G: explain the plan, verify it
+  alt all checks pass
+    G-->>R: verified wording
+  else any check fails
+    R->>R: bilingual template
+  end
+  R->>D: message, plan, audit entry
+  R-->>C: answer, reasons, next step

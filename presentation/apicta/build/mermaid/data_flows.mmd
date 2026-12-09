@@ -1,0 +1,26 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  DEV@{ icon: "lucide:smartphone", form: "square", label: "Citizen device<br/>token in keystore", pos: "b", h: 36 }
+  subgraph PN["PAYNEXT MZ"]
+    direction TB
+    BE["Citizen runtime<br/>redacts identifiers"]:::app
+    VT["Vault<br/>keys and secrets"]:::data
+    DB[("MySQL InnoDB<br/>medical data and AI-log<br/>values AES-256-GCM")]:::data
+    RET["Retention<br/>chats 730 days · AI logs 365 days<br/>ledger kept"]:::box
+  end
+  AIG["AI gateway<br/>approved hosts only"]:::core
+  M1["Understanding and writing models<br/>redacted text + profile fields"]:::ext
+  M2["Speech provider<br/>original audio, with consent"]:::ext
+  DEV -->|TLS| BE
+  BE --> DB
+  VT -.-> BE
+  DB -.-> RET
+  BE --> AIG
+  AIG --> M1
+  AIG --> M2

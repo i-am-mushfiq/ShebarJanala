@@ -1,0 +1,54 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  subgraph CL["CLIENTS"]
+    direction LR
+    A1@{ icon: "logos:android-icon", form: "square", label: "Android app<br/>Flutter", pos: "b", h: 34 }
+    A2@{ icon: "lucide:globe", form: "square", label: "Citizen web<br/>Bangla · English", pos: "b", h: 34 }
+    A3@{ icon: "lucide:user-cog", form: "square", label: "Staff dashboard", pos: "b", h: 34 }
+  end
+  subgraph APP["NAGORIK SHATHI · MODULAR MONOLITH"]
+    direction TB
+    subgraph AIP["AI pipeline"]
+      direction LR
+      P1["Redaction"]:::box
+      P2["Typed understanding"]:::box
+      P3["Evidence ledger"]:::box
+      P4["Response plan"]:::box
+      P5["Render + verifier"]:::box
+    end
+    subgraph CORE["Decision core"]
+      direction LR
+      C1["Retrieval · BM25"]:::box
+      C2["Rule engine 2.0.0"]:::app
+      C3["Ranker"]:::box
+    end
+    subgraph DOM["Domain modules"]
+      direction LR
+      M1["Programmes · rules"]:::box
+      M2["Plans · notifications"]:::box
+      M3["Identity · sessions"]:::box
+      M4["Discovery · civic"]:::box
+    end
+  end
+  subgraph DATA["DATA"]
+    direction LR
+    DB[("Relational DB<br/>50 tables")]:::data
+    AU[("Hash-chained<br/>ledger · audit")]:::data
+  end
+  subgraph EXT["EXTERNAL"]
+    direction LR
+    X1["Jev (TypeSafe)"]:::ext
+    X2["LLM providers"]:::ext
+    X3["Speech"]:::ext
+    X4["Firebase · Google"]:::ext
+    X5["OpenStreetMap"]:::ext
+  end
+  CL -->|REST /api/v1| APP
+  APP --> DATA
+  APP -.->|redacted text only| EXT

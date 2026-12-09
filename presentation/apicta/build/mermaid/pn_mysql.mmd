@@ -1,0 +1,37 @@
+flowchart LR
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef prim fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+
+  APP@{ icon: "logos:kubernetes", form: "square", label: "Nagorik Shathi<br/>runtimes", pos: "b", h: 40 }
+  subgraph DC["DC SITE"]
+    direction TB
+    R1["MySQL Router"]:::core
+    subgraph DCC["DC cluster"]
+      P1[("Primary<br/>read · write")]:::prim
+      P2[("Replica")]:::data
+      P3[("Replica")]:::data
+    end
+    BK1[("Backup server")]:::box
+  end
+  subgraph DR["DR SITE"]
+    direction TB
+    R2["MySQL Router"]:::core
+    subgraph DRC["DR cluster"]
+      Q1[("Replica ·<br/>promotable primary")]:::data
+      Q2[("Replica")]:::data
+      Q3[("Replica")]:::data
+    end
+    BK2[("Backup server")]:::box
+  end
+  APP --> R1 & R2
+  R1 --> P1
+  R2 --> Q1
+  P1 --> P2 & P3
+  P2 <--> P3
+  Q1 --> Q2 & Q3
+  Q2 <--> Q3
+  P1 <==>|group replication| Q1
+  P1 -.-> BK1
+  Q1 -.-> BK2

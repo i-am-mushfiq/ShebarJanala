@@ -1,0 +1,25 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  subgraph PAY["WHO PAYS"]
+    direction LR
+    P1@{ icon: "lucide:landmark", form: "square", label: "Programme owners", pos: "b", h: 32 }
+    P2@{ icon: "lucide:hand-coins", form: "square", label: "Donors", pos: "b", h: 32 }
+    P3@{ icon: "lucide:building", form: "square", label: "Union Parishads", pos: "b", h: 32 }
+    P4@{ icon: "lucide:store", form: "square", label: "Digital Centres · NGOs", pos: "b", h: 32 }
+  end
+  subgraph WHAT["FOR WHAT"]
+    direction LR
+    S1["Licence per programme"]:::box
+    S2["Verification service"]:::box
+    S3["Union module"]:::box
+    S4["Assisted seats"]:::box
+  end
+  NS["Nagorik Shathi"]:::app
+  CIT@{ icon: "lucide:heart-handshake", form: "square", label: "Citizens use it free<br/>no ads", pos: "b", h: 36 }
+  PAY --> WHAT --> NS --> CIT

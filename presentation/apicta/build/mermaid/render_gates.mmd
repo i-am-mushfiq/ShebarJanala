@@ -1,0 +1,22 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  P@{ icon: "lucide:file-lock-2", form: "square", label: "Fixed plan<br/>verdicts · amounts", pos: "b", h: 36 }
+  G1{"Injection<br/>suspected?"}:::brass
+  M["Model drafts<br/>from the plan"]:::box
+  G2{"Amounts all<br/>in the plan?"}:::brass
+  G3{"Verifier<br/>finds a<br/>problem?"}:::brass
+  OK["Verified<br/>wording shown"]:::app
+  T["Bilingual template<br/>same verdicts"]:::core
+  P --> G1
+  G1 -->|no| M --> G2
+  G1 -->|yes| T
+  G2 -->|yes| G3
+  G2 -->|no| T
+  G3 -->|no| OK
+  G3 -->|yes or down| T

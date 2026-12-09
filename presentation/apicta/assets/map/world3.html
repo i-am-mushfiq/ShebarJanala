@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}svg{display:block}text{font-family:Montserrat,sans-serif}</style>
+<script src="d3.min.js"></script><script src="topojson-client.min.js"></script></head><body>
+<svg id="m" width="1000" height="400"></svg>
+<script>
+const C={green:'#4CAB72',gray:'#AEB4AA',red:'#C8483A',home:'#083F34',none:'#ECE8DE',stroke:'#F7F4EC'};
+const GROUP={
+ green:['India','Singapore','South Korea','Australia','New Zealand','United States of America','Canada','United Kingdom','France'],
+ gray:['Pakistan','Nepal','Sri Lanka','Bhutan','Maldives','Indonesia','Philippines','Malaysia','Thailand','Vietnam','Cambodia','Brunei','China','Japan','Taiwan','Mongolia','Fiji','Hong Kong','Macao'],
+ red:["Afghanistan", "Burkina Faso", "Cameroon", "Central African Rep.", "Dem. Rep. Congo", "Ethiopia", "Haiti", "Iraq", "Lebanon", "Mali", "Mozambique", "Myanmar", "Niger", "Nigeria", "Somalia", "S. Sudan", "Sudan", "Syria", "Ukraine", "Palestine", "Yemen", "Burundi", "Chad", "Comoros", "Congo", "Eritrea", "Guinea-Bissau", "Kiribati", "Kosovo", "Libya", "Marshall Is.", "Micronesia", "Papua New Guinea", "São Tomé and Principe", "Solomon Is.", "Timor-Leste", "Tuvalu", "Venezuela", "Zimbabwe"],
+ home:['Bangladesh']};
+const SKIP=new Set(["Akrotiri", "American Samoa", "Anguilla", "Antarctica", "Aruba", "Ashmore and Cartier Is.", "Baikonur", "Bajo Nuevo Bank", "Bermuda", "Br. Indian Ocean Ter.", "Brazilian I.", "British Virgin Is.", "Cayman Is.", "Clipperton I.", "Cook Is.", "Coral Sea Is.", "Curaçao", "Cyprus U.N. Buffer Zone", "Dhekelia", "Faeroe Is.", "Falkland Is.", "Fr. Polynesia", "Fr. S. Antarctic Lands", "Gibraltar", "Guam", "Guernsey", "Heard I. and McDonald Is.", "Hong Kong", "Indian Ocean Ter.", "Isle of Man", "Jersey", "Macao", "Macquarie Is.", "Montserrat", "N. Cyprus", "N. Mariana Is.", "New Caledonia", "Niue", "Norfolk Island", "Pitcairn Is.", "Puerto Rico", "S. Geo. and the Is.", "Saint Helena", "Scarborough Reef", "Serranilla Bank", "Siachen Glacier", "Sint Maarten", "Somaliland", "Spratly Is.", "St-Barthélemy", "St-Martin", "St. Pierre and Miquelon", "Turks and Caicos Is.", "U.S. Virgin Is.", "USNB Guantanamo Bay", "W. Sahara", "Wallis and Futuna Is.", "Åland", "U.S. Minor Outlying Is."]);const cat={};for(const[k,v]of Object.entries(GROUP))v.forEach(n=>cat[n]=k);
+fetch('countries-10m.json').then(r=>r.json()).then(topo=>{
+ const fc=topojson.feature(topo,topo.objects.countries);
+ const fixPoly=p=>{if(d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI)p.forEach(r=>r.reverse());};
+ fc.features.forEach(f=>{const g=f.geometry;if(!g)return;if(g.type==='Polygon')fixPoly(g.coordinates);if(g.type==='MultiPolygon')g.coordinates.forEach(fixPoly);});
+ const feats=fc.features.filter(f=>f.properties.name!=='Antarctica');
+ const W=1000,H=400,svg=d3.select('#m');
+ const proj=d3.geoEqualEarth().rotate([-10,0]).fitExtent([[2,2],[W-2,H-2]],{type:'FeatureCollection',features:feats});
+ const path=d3.geoPath(proj);
+ svg.append('g').selectAll('path').data(feats).join('path').attr('d',path)
+   .attr('fill',d=>C[cat[d.properties.name]||(SKIP.has(d.properties.name)?'none':'gray')]).attr('stroke',C.stroke).attr('stroke-width',0.5);
+ [['Singapore',103.82,1.35,'green']].forEach(([n,lo,la,k])=>{const[x,y]=proj([lo,la]);svg.append('circle').attr('cx',x).attr('cy',y).attr('r',3.5).attr('fill',C[k]).attr('stroke','#fff').attr('stroke-width',1);});
+ const lab=(t,lo,la,o={})=>{const[x,y]=proj([lo,la]);svg.append('text').attr('x',x+(o.dx||0)).attr('y',y+(o.dy||0)).attr('font-size',o.size||9).attr('font-weight',700)
+   .attr('fill',o.fill||'#fff').attr('text-anchor',o.a||'middle').text(t).attr('paint-order','stroke').attr('stroke',o.halo||'none').attr('stroke-width',o.halo?3:0);};
+ lab('United States',-99,39);lab('Canada',-106,58);lab('UK',-2.5,54.5,{fill:'#26332D',halo:'#F7F4EC',dx:-12,a:'end',size:8.5});lab('France',2.4,46.6,{fill:'#26332D',halo:'#F7F4EC',dx:-12,dy:8,a:'end',size:8.5});
+ lab('India',78.8,21.5);lab('Australia',134,-25,{size:10});lab('New Zealand',172,-41,{fill:'#26332D',halo:'#F7F4EC',dx:-10,a:'end',size:8.5});
+ lab('S. Korea',127.8,36.3,{fill:'#26332D',halo:'#F7F4EC',dx:8,a:'start',size:8.5});lab('Singapore',103.8,1.3,{fill:'#26332D',halo:'#F7F4EC',dx:-7,dy:10,a:'end',size:8.5});
+ const[bx,by]=proj([90.3,23.7]);
+ svg.append('circle').attr('cx',bx).attr('cy',by).attr('r',8).attr('fill','none').attr('stroke','#083F34').attr('stroke-width',1.5);
+ svg.append('line').attr('x1',bx+2).attr('y1',by+8).attr('x2',bx+14).attr('y2',by+78).attr('stroke','#083F34').attr('stroke-width',1.1);
+ svg.append('rect').attr('x',bx-30).attr('y',by+78).attr('width',118).attr('height',30).attr('rx',5).attr('fill','#083F34');
+ svg.append('text').attr('x',bx-22).attr('y',by+90).attr('font-size',7.5).attr('font-weight',700).attr('fill','#5CB87E').attr('letter-spacing',0.8).text('BANGLADESH');
+ svg.append('text').attr('x',bx-22).attr('y',by+102).attr('font-size',10.5).attr('font-weight',700).attr('fill','#fff').text('Nagorik Shathi');
+ document.title='done';
+});
+</script></body></html>

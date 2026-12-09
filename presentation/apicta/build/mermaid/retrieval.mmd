@@ -1,0 +1,21 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  Q@{ icon: "lucide:message-square", form: "square", label: "Facts + topic", pos: "b", h: 34 }
+  F["Filter<br/>published · open · deadline<br/>district · life event"]:::box
+  B["BM25 keyword search<br/>k1 = 1.5 · b = 0.75"]:::core
+  V["Embeddings + rank fusion<br/>k = 60 · optional"]:::ext
+  S["Shortlist"]:::box
+  E["Rule engine<br/>every candidate"]:::app
+  R["Rank<br/>outcome band first"]:::core
+  W["Weighted score<br/>eligibility 40 · preference 15<br/>location 15 · deadline 10<br/>popularity 10 · similar users 10"]:::data
+  T@{ icon: "lucide:list-ordered", form: "square", label: "Top programmes<br/>with reasons", pos: "b", h: 34 }
+  Q --> F --> B --> S
+  F -.-> V -.-> S
+  S --> E --> R --> T
+  W -.-> R

@@ -1,0 +1,106 @@
+{
+ "pn_network": {
+  "w": 1766,
+  "h": 564
+ },
+ "pn_cicd": {
+  "w": 1425,
+  "h": 857
+ },
+ "pn_k8s": {
+  "w": 1195,
+  "h": 564
+ },
+ "pn_mysql": {
+  "w": 1384,
+  "h": 680
+ },
+ "pn_sequence": {
+  "w": 1182,
+  "h": 780
+ },
+ "pn_zones": {
+  "w": 1916,
+  "h": 701
+ },
+ "alt_before_after": {
+  "w": 892,
+  "h": 392
+ },
+ "alt_failures": {
+  "w": 552,
+  "h": 648
+ },
+ "alt_flows": {
+  "w": 809,
+  "h": 860
+ },
+ "alt_inventory_mindmap": {
+  "w": 860,
+  "h": 665
+ },
+ "alt_money_flow": {
+  "w": 1054,
+  "h": 534
+ },
+ "alt_roadmap_timeline": {
+  "w": 944,
+  "h": 468
+ },
+ "alt_success_mindmap": {
+  "w": 1108,
+  "h": 549
+ },
+ "alt_vercel_to_paynext": {
+  "w": 854,
+  "h": 504
+ },
+ "alt_who_decides": {
+  "w": 1462,
+  "h": 279
+ },
+ "app_arch": {
+  "w": 1801,
+  "h": 685
+ },
+ "data_flows": {
+  "w": 1089,
+  "h": 624
+ },
+ "data_model": {
+  "w": 1916,
+  "h": 847
+ },
+ "discovery": {
+  "w": 1484,
+  "h": 312
+ },
+ "evidence_contract": {
+  "w": 1554,
+  "h": 301
+ },
+ "hash_chain": {
+  "w": 1624,
+  "h": 183
+ },
+ "pn_migration": {
+  "w": 1080,
+  "h": 420
+ },
+ "render_gates": {
+  "w": 1441,
+  "h": 350
+ },
+ "retrieval": {
+  "w": 1635,
+  "h": 363
+ },
+ "rule_engine": {
+  "w": 1634,
+  "h": 473
+ },
+ "runturn": {
+  "w": 1026,
+  "h": 686
+ }
+}

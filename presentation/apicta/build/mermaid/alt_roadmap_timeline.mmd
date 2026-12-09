@@ -1,0 +1,24 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+
+  subgraph NOW["NOW · TRUST"]
+    direction LR
+    A1@{ icon: "lucide:badge-check", form: "square", label: "Verification owner", pos: "b", h: 30 }
+    A2@{ icon: "lucide:users", form: "square", label: "Second annotator", pos: "b", h: 30 }
+    A3@{ icon: "lucide:shield-check", form: "square", label: "Security fixes, backups", pos: "b", h: 30 }
+  end
+  subgraph NEXT["NEXT · REACH"]
+    direction LR
+    B1@{ icon: "lucide:headset", form: "square", label: "Operator mode", pos: "b", h: 30 }
+    B2@{ icon: "lucide:message-square", form: "square", label: "Real consented messages", pos: "b", h: 30 }
+    B3@{ icon: "logos:kubernetes", form: "square", label: "Kubernetes, MySQL on PayNext", pos: "b", h: 30 }
+  end
+  subgraph LATER["LATER · SCALE"]
+    direction LR
+    C1@{ icon: "lucide:smartphone", form: "square", label: "iOS and USSD", pos: "b", h: 30 }
+    C2@{ icon: "lucide:flask-conical", form: "square", label: "Governed pilot", pos: "b", h: 30 }
+    C3@{ icon: "lucide:boxes", form: "square", label: "Isolated scraper, AI gateway", pos: "b", h: 30 }
+  end
+  NOW ==> NEXT ==> LATER

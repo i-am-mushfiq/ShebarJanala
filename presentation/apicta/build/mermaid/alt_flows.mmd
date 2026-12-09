@@ -1,0 +1,30 @@
+flowchart TB
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  U@{ icon: "lucide:smartphone", form: "square", label: "Citizen", pos: "b", h: 32 }
+  S@{ icon: "lucide:user-cog", form: "square", label: "Staff", pos: "b", h: 32 }
+  EDGE["Cloudflare + Palo Alto"]:::core
+  WAF["WAF + API gateway"]:::brass
+  VPN["VPN + jump server"]:::core
+  FTD["FTD server-farm firewall"]:::core
+  CIT["citizen runtime"]:::app
+  ADM["admin runtime"]:::app
+  WRK["worker"]:::app
+  AIG["AI gateway"]:::app
+  SCR["scraper"]:::app
+  DB[("MySQL")]:::data
+  EXT["approved AI hosts"]:::ext
+  GOV[".gov.bd hosts"]:::ext
+  U -->|HTTPS 443| EDGE -->|F1| WAF -->|F2| FTD --> CIT
+  S --> VPN -->|F3 MFA| FTD --> ADM
+  CIT -->|F4 mTLS| AIG
+  WRK -->|F5| AIG
+  SCR -->|F6 ingestion only| WRK
+  CIT & ADM & WRK -->|F7 role per runtime| DB
+  AIG -->|F10 egress proxy| EXT
+  SCR -->|F11 egress proxy| GOV

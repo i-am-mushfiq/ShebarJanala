@@ -1,0 +1,19 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  E1["Entry n−2<br/>record + previous hash"]:::core
+  E2["Entry n−1<br/>record + previous hash"]:::core
+  E3["Entry n<br/>record + previous hash"]:::core
+  E4["New entry<br/>SHA-256 of record + hash n"]:::app
+  AUD@{ icon: "lucide:scan-search", form: "square", label: "Offline audit script<br/>no login · no server", pos: "b", h: 36 }
+  OK["Chain intact"]:::box
+  BAD["Edit detected<br/>at the first broken link"]:::brass
+  E1 --> E2 --> E3 --> E4
+  E4 -.-> AUD
+  AUD --> OK
+  AUD --> BAD

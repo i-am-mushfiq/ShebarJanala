@@ -1,0 +1,25 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef brass fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef ext fill:#F7F4EC,stroke:#9CB08F,stroke-dasharray:4 3,color:#4F5D55
+
+  subgraph OLD["EARLIER HOSTING"]
+    direction LR
+    O1["Vercel edge"]:::box
+    O2["One runtime for<br/>web, API, admin, AI"]:::box
+    O3["Turso / libSQL<br/>one credential"]:::box
+    O4["Environment files"]:::box
+    O5["Console logs"]:::box
+  end
+  subgraph NEW["PAYNEXT DC + DR"]
+    direction LR
+    N1["Cloudflare · Palo Alto · WAF"]:::core
+    N2["Kubernetes runtimes in the MZ"]:::app
+    N3["MySQL InnoDB, DC and DR"]:::data
+    N4["Vault secrets"]:::data
+    N5["Grafana · Prometheus · Elastic"]:::core
+  end
+  OLD ==>|migration phases 0–6| NEW

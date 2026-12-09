@@ -1,0 +1,49 @@
+flowchart LR
+  classDef fw fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef net fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+  classDef data fill:#234B42,color:#F7F4EC,stroke:#234B42
+  classDef waf fill:#5CB87E,color:#083F34,stroke:#2E7D4F,font-weight:bold
+
+  CF@{ icon: "logos:cloudflare-icon", form: "square", label: "Citizens via<br/>Cloudflare", pos: "b", h: 40 }
+  OFF@{ icon: "lucide:building-2", form: "square", label: "Offices, partners<br/>staff VPN", pos: "b", h: 40 }
+
+  subgraph DC["PRIMARY DC · HA PAIRS"]
+    direction LR
+    DR1["2× C8200<br/>routers"]:::net
+    DPA["2× PA-1410<br/>perimeter"]:::fw
+    DAG["Aggregation<br/>40G"]:::net
+    DFT["2× FTD 3105<br/>server farm"]:::fw
+    DWAF["WAF<br/>(DMZ)"]:::waf
+    DFE["API gateway<br/>(DMZ)"]:::app
+    DSW["25G<br/>switches"]:::net
+    DBE["Kubernetes<br/>(MZ)"]:::app
+    DDB[("MySQL<br/>(MZ)")]:::data
+    DUT["Utility<br/>zone"]:::net
+    DDATA["Data<br/>routers"]:::net
+    DR1 --> DPA --> DAG
+    DAG -->|10G DMZ| DWAF --> DFE --> DBE
+    DAG --> DFT --> DSW --> DBE
+    DBE --> DDB
+    DUT -.-> DBE
+    DDATA --> DAG
+  end
+
+  subgraph DRS["DR SITE"]
+    direction LR
+    RR1["C8200<br/>router"]:::net
+    RPA["PA-1410"]:::fw
+    RAG["Aggregation"]:::net
+    RWAF["WAF<br/>(DMZ)"]:::waf
+    RFT["FTD 3105"]:::fw
+    RBE["Kubernetes<br/>(MZ)"]:::app
+    RDB[("MySQL<br/>replica (MZ)")]:::data
+    RR1 --> RPA --> RAG
+    RAG --> RWAF --> RBE
+    RAG --> RFT --> RBE
+    RBE --> RDB
+  end
+
+  CF --> DC
+  CF -.->|failover| DRS
+  OFF -.->|secure tunnel| DC

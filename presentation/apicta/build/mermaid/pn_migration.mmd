@@ -1,0 +1,22 @@
+flowchart LR
+  classDef core fill:#083F34,color:#F7F4EC,stroke:#083F34,font-weight:bold
+  classDef box fill:#FFFFFF,stroke:#083F34,color:#083F34
+  classDef app fill:#2E7D4F,color:#F7F4EC,stroke:#2E7D4F,font-weight:bold
+
+  subgraph NOW["NOW"]
+    direction LR
+    A0["Phase 0<br/>urgent security fixes<br/>backup and restore test"]:::core
+    A1["Phase 1<br/>reliable publishing<br/>verify each live service"]:::core
+  end
+  subgraph NEXT["NEXT"]
+    direction LR
+    B2["Phase 2<br/>containers on PayNext Kubernetes<br/>SonarQube · Argo CD"]:::app
+    B3["Phase 3<br/>data to MySQL InnoDB<br/>secrets to Vault"]:::app
+  end
+  subgraph LATER["LATER"]
+    direction LR
+    C4["Phase 4<br/>isolated scraper<br/>egress allow-list"]:::box
+    C5["Phase 5<br/>AI gateway<br/>provider limits"]:::box
+    C6["Phase 6<br/>launch checks<br/>independent security test"]:::box
+  end
+  NOW ==> NEXT ==> LATER

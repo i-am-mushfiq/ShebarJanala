@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nagorik Shathi Palettes</title>
+<meta name="claude:search" content="Colour palette picker for the Nagorik Shathi slide deck. Four sample slides are shown in 28 palettes, including the current green. Open a palette to see it large, star a shortlist, and copy the chosen palette's name and hex values.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+Bengali:wght@400;700&display=swap">
+<style>
+/* layout: one row per palette (name, swatches, four slides); a full-screen viewer for the one in focus.
+   The chrome is neutral grey so it never tints the palettes being judged. */
+:root{--ui-bg:#E9E9EA;--ui-panel:#FFFFFF;--ui-fg:#17181A;--ui-sub:#5B5E63;--ui-line:#D2D3D6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ui-bg:#141517;--ui-panel:#1E2023;--ui-fg:#EDEEF0;--ui-sub:#A3A7AD;--ui-line:#34373C;color-scheme:dark}}
+:root[data-theme="dark"]{--ui-bg:#141517;--ui-panel:#1E2023;--ui-fg:#EDEEF0;--ui-sub:#A3A7AD;--ui-line:#34373C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ui-bg);color:var(--ui-fg);font:14px/1.45 Montserrat,system-ui,sans-serif}
+header,main{max-width:1500px;margin:0 auto;padding:20px 20px 0}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--ui-sub);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:600 13px Montserrat,system-ui,sans-serif;color:var(--ui-fg);background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ui-fg);color:var(--ui-panel);border-color:var(--ui-fg)}
+button:focus-visible,.shot:focus-visible{outline:3px solid #2F7BF6;outline-offset:2px}
+.row{background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:10px;padding:14px;margin-bottom:14px}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+.head h2{font-size:15px;margin:0;min-width:15ch}
+.fam{color:var(--ui-sub);font-size:12px}
+.sw{display:flex;border-radius:5px;overflow:hidden;border:1px solid var(--ui-line)}
+.sw i{width:26px;height:18px;display:block}
+.acts{margin-left:auto;display:flex;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.acts{margin-left:0}}
+.shot{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px var(--ui-line);cursor:zoom-in;padding:0;border:0;background:none;display:block;width:100%}
+.slide{position:absolute;left:0;top:0;width:960pt;height:540pt;overflow:hidden;transform-origin:0 0;transform:scale(var(--s,.25));text-align:left;font-family:Montserrat,'Noto Sans Bengali',sans-serif;font-weight:400;line-height:1.2}
+.e{position:absolute}
+.t{display:flex;flex-direction:column}
+.t span{font-family:Montserrat,'Noto Sans Bengali',sans-serif}
+#viewer{position:fixed;inset:0;background:var(--ui-bg);overflow:auto;z-index:5;padding:14px}
+#viewer[hidden]{display:none}
+#viewer .head{max-width:1500px;margin:0 auto 12px}
+#vgrid{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#vgrid .shot{cursor:default}
+@media (max-width:800px){#vgrid{grid-template-columns:minmax(0,1fr)}}
+#hex{max-width:1500px;margin:12px auto 0;color:var(--ui-sub);font-size:12px;overflow-wrap:anywhere}
+.empty{color:var(--ui-sub);padding:30px 0}
+/*IMAGES*/
+</style>
+</head>
+<body>
+<header>
+  <h1>Pick a colour palette</h1>
+  <p>Slides 2, 6, 13 and 24 in the current green and 27 alternatives. Click a slide to see that palette large. Photos and layout stay the same.</p>
+  <div class="bar" id="filters"></div>
+</header>
+<main id="list"></main>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Palette viewer">
+  <div class="head">
+    <h2 id="vname"></h2><span class="fam" id="vfam"></span><span class="sw" id="vsw"></span>
+    <span class="acts"><button id="prev">Previous</button><button id="next">Next</button><button id="vstar"></button><button id="vcopy">Copy palette</button><button id="close">Close</button></span>
+  </div>
+  <div id="vgrid"></div>
+  <div id="hex"></div>
+</div>
+<!--SLIDES-->
+<script>
+const PALETTES = /*PALETTES*/[];
+const SWATCH = ['paper','ink','deep','accent','bright','hi','tint'];
+const $ = id => document.getElementById(id);
+let stars = new Set();
+try { stars = new Set(JSON.parse(localStorage.getItem('ns-palette-stars') || '[]')); } catch (e) {}
+let filter = 'All', current = 0, lastFocus = null;
+
+const num = i => String(i).padStart(2, '0');
+const label = i => num(i) + '  ' + PALETTES[i].name;
+const vars = (el, p) => { for (const [k, v] of Object.entries(p.c)) el.style.setProperty('--' + k, '#' + v); };
+const swatches = (el, p) => { el.innerHTML = SWATCH.map(k => `<i style="background:#${p.c[k]}" title="${k} #${p.c[k]}"></i>`).join(''); };
+const describe = i => `Palette ${label(i)}: ` + SWATCH.map(k => `${k} #${PALETTES[i].c[k]}`).join(', ');
+
+const fit = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--s', e.contentRect.width / 1280)));
+function shots(grid, big) {
+  document.querySelectorAll('template[data-n]').forEach(t => {
+    const b = document.createElement(big ? 'div' : 'button');
+    b.className = 'shot';
+    if (!big) b.setAttribute('aria-label', 'Enlarge slide ' + t.dataset.n);
+    b.appendChild(t.content.cloneNode(true));
+    grid.appendChild(b);
+    fit.observe(b);
+  });
+}
+function copy(i, btn) {
+  const done = ok => { const was = btn.textContent; btn.textContent = ok ? 'Copied' : 'Select the text below'; setTimeout(() => btn.textContent = was, 1400); };
+  navigator.clipboard.writeText(describe(i)).then(() => done(true), () => { open(i); done(false); });
+}
+function toggle(i) {
+  stars.has(i) ? stars.delete(i) : stars.add(i);
+  try { localStorage.setItem('ns-palette-stars', JSON.stringify([...stars])); } catch (e) {}
+  syncStars();
+}
+function syncStars() {
+  document.querySelectorAll('.row').forEach(r => {
+    const on = stars.has(+r.dataset.i), b = r.querySelector('.star');
+    b.textContent = on ? '★ Shortlisted' : '☆ Shortlist';
+    b.setAttribute('aria-pressed', on);
+  });
+  $('vstar').textContent = stars.has(current) ? '★ Shortlisted' : '☆ Shortlist';
+  $('vstar').setAttribute('aria-pressed', stars.has(current));
+  apply();
+}
+function apply() {
+  let n = 0;
+  document.querySelectorAll('.row').forEach(r => {
+    const i = +r.dataset.i;
+    const show = filter === 'All' || (filter === 'Shortlist' ? stars.has(i) : PALETTES[i].family === filter);
+    r.hidden = !show; n += show;
+  });
+  $('none').hidden = n > 0;
+}
+function open(i) {
+  current = (i + PALETTES.length) % PALETTES.length;
+  const p = PALETTES[current];
+  if ($('viewer').hidden) lastFocus = document.activeElement;
+  vars($('vgrid'), p);
+  $('vname').textContent = label(current);
+  $('vfam').textContent = p.family;
+  swatches($('vsw'), p);
+  $('hex').textContent = describe(current);
+  $('viewer').hidden = false;
+  document.body.style.overflow = 'hidden';
+  syncStars();
+}
+function close() { $('viewer').hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+
+PALETTES.forEach((p, i) => {
+  const row = document.createElement('section');
+  row.className = 'row'; row.dataset.i = i;
+  row.innerHTML = `<div class="head"><h2>${label(i)}</h2><span class="fam">${p.family}</span><span class="sw"></span><span class="acts"><button class="star"></button><button class="cp">Copy palette</button></span></div><div class="grid"></div>`;
+  swatches(row.querySelector('.sw'), p);
+  const g = row.querySelector('.grid');
+  vars(g, p); shots(g);
+  g.addEventListener('click', () => open(i));
+  row.querySelector('.star').onclick = () => toggle(i);
+  row.querySelector('.cp').onclick = e => copy(i, e.target);
+  $('list').appendChild(row);
+});
+$('list').insertAdjacentHTML('beforeend', '<p class="empty" id="none" hidden>No palettes shortlisted yet. Use the Shortlist button on any row.</p>');
+['All', 'Shortlist', ...new Set(PALETTES.map(p => p.family))].forEach(f => {
+  const b = document.createElement('button');
+  b.textContent = f; b.setAttribute('aria-pressed', f === filter);
+  b.onclick = () => { filter = f; [...$('filters').children].forEach(c => c.setAttribute('aria-pressed', c === b)); apply(); };
+  $('filters').appendChild(b);
+});
+shots($('vgrid'), true);
+$('prev').onclick = () => open(current - 1);
+$('next').onclick = () => open(current + 1);
+$('close').onclick = close;
+$('vstar').onclick = () => toggle(current);
+$('vcopy').onclick = e => copy(current, e.target);
+addEventListener('keydown', e => {
+  if ($('viewer').hidden) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') open(current - 1);
+  if (e.key === 'ArrowRight') open(current + 1);
+});
+syncStars();
+</script>
+</body>
+</html>

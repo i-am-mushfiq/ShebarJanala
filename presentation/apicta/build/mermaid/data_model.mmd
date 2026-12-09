@@ -1,0 +1,13 @@
+erDiagram
+  direction LR
+  USERS ||--|| USER_PROFILES : has
+  USERS ||--o{ CONVERSATIONS : starts
+  CONVERSATIONS ||--o{ MESSAGES : contains
+  MESSAGES ||--o| AI_LOGS : logged
+  OPPORTUNITIES ||--o{ ELIGIBILITY_RULES : versions
+  OPPORTUNITIES ||--o{ REQUIRED_DOCUMENTS : needs
+  ELIGIBILITY_RULES ||--o{ EVALUATIONS : applied
+  USERS ||--o{ EVALUATIONS : receives
+  USERS ||--o{ SAVED_ITEMS : saves
+  SERVICE_CANDIDATES }o--|| OPPORTUNITIES : approved_into
+  AUDIT_LOG }o--|| USERS : staff_actions
