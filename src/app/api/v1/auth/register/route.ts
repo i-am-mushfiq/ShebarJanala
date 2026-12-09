@@ -4,7 +4,7 @@ import { guardRateLimit, clientIp } from '@/lib/http/rate-limit';
 import { rethrowUnlessAuth } from '@/lib/http/auth-errors';
 import { setAuthCookies } from '@/lib/http/cookies';
 import { registerSchema } from '@/lib/validation/schemas';
-import { register, verifyOtp } from '@/modules/auth/auth.service';
+import { register, validateNewPin, verifyOtp } from '@/modules/auth/auth.service';
 
 /**
  * POST /api/v1/auth/register
@@ -21,6 +21,9 @@ export async function POST(request: NextRequest) {
     const body = registerSchema.parse(await readJson(request));
 
     try {
+      // Everything that can reject the citizen's input runs BEFORE the code
+      // is consumed; otherwise fixing a too-easy PIN needs a new SMS.
+      validateNewPin(body.pin);
       await verifyOtp(body.phone, body.code, 'register');
       const result = await register({
         phone: body.phone,

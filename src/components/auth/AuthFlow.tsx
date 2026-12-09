@@ -6,7 +6,7 @@ import { Phone, User, KeyRound, MapPin, PhoneCall } from 'lucide-react';
 import { useRouter, Link } from '@/i18n/navigation';
 import { api, ApiError, NetworkError } from '@/lib/api/client';
 import { TextField } from '@/components/primitives/TextField';
-import { OtpInput } from '@/components/primitives/OtpInput';
+import { OtpInput, isCompleteOtp } from '@/components/primitives/OtpInput';
 import { Button } from '@/components/primitives/Button';
 import { Select } from '@/components/primitives/Select';
 import { Banner, InfoPanel } from '@/components/primitives/Banner';
@@ -73,6 +73,8 @@ export function AuthFlow({ mode, nextPath }: { readonly mode: AuthMode; readonly
   const [useCodeInstead, setUseCodeInstead] = useState(mode !== 'login');
 
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  /** Auto-submit (sixth digit) and the button can both fire; only one may run. */
+  const submittingCodeRef = useRef(false);
 
   /**
    * Where to land after signing in.
@@ -136,6 +138,8 @@ export function AuthFlow({ mode, nextPath }: { readonly mode: AuthMode; readonly
       const result = await api.post<OtpState>('/auth/otp', { phone, purpose });
       setOtp(result);
       startCountdown(result.resendAfterMs);
+      // A new code replaces the old one: digits typed for the old code are wrong now.
+      setCode('');
       setStep('code');
     } catch (error) {
       handleError(error);
@@ -181,21 +185,26 @@ export function AuthFlow({ mode, nextPath }: { readonly mode: AuthMode; readonly
 
   /* ------------------------------------------------------- step: code */
 
-  const submitCode = async () => {
+  const submitCode = async (submitted: string = code) => {
+    if (submittingCodeRef.current || !isCompleteOtp(submitted)) return;
+    submittingCodeRef.current = true;
     setBusy(true);
     setFormError(null);
     try {
       if (mode === 'login') {
-        await api.post('/auth/login', { phone, code }, { retryOnUnauthenticated: false });
+        await api.post('/auth/login', { phone, code: submitted }, { retryOnUnauthenticated: false });
         router.replace(destination);
         return;
       }
-      // Registration and reset both need the code verified alongside the new
-      // details, so the code is held and the citizen moves to the details step.
+      // Registration and reset consume the code together with the new details,
+      // but a mistyped code is caught HERE (without consuming it), while the
+      // digits are still on screen — not after the whole form is filled in.
+      await api.post('/auth/otp/check', { phone, code: submitted, purpose }, { retryOnUnauthenticated: false });
       setStep('details');
     } catch (error) {
       handleError(error);
     } finally {
+      submittingCodeRef.current = false;
       setBusy(false);
     }
   };
@@ -224,10 +233,12 @@ export function AuthFlow({ mode, nextPath }: { readonly mode: AuthMode; readonly
     } catch (error) {
       handleError(error);
       // A rejected code sends the citizen back one step rather than trapping
-      // them on a form they cannot submit.
+      // them on a form they cannot submit. A mistyped code keeps its digits;
+      // an expired or exhausted one cannot be fixed, so the boxes are cleared
+      // for the new code.
       if (error instanceof ApiError && error.code.startsWith('OTP')) {
         setStep('code');
-        setCode('');
+        if (error.code !== 'OTP_INVALID') setCode('');
       }
     } finally {
       setBusy(false);
@@ -464,8 +475,9 @@ export function AuthFlow({ mode, nextPath }: { readonly mode: AuthMode; readonly
             onChange={(next) => {
               setCode(next);
               setFormError(null);
+              setFieldErrors((current) => (current.code ? {} : current));
             }}
-            onComplete={() => void submitCode()}
+            onComplete={(completed) => void submitCode(completed)}
             {...(fieldErrors.code ? { error: fieldErrors.code } : {})}
             boxLabel={(n, total) => t('otpBoxLabel', { n, total })}
           />
@@ -497,7 +509,7 @@ export function AuthFlow({ mode, nextPath }: { readonly mode: AuthMode; readonly
             size="xl"
             loading={busy}
             loadingLabel={t('verifying')}
-            disabled={code.length !== 6}
+            disabled={!isCompleteOtp(code)}
             disabledReason={locale === 'bn' ? '৬ সংখ্যার কোড লিখুন।' : 'Enter the 6-digit code.'}
             onClick={() => void submitCode()}
           >

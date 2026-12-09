@@ -1,0 +1,18 @@
+<bn-BD>
+নাগরিক সাথীর প্রথম সংস্করণ:
+• যে সহায়তা কর্মসূচি পেতে পারেন তা খুঁজুন
+• বাংলায় লিখে বা বলে প্রশ্ন করুন, উত্তর শুনুন
+• যোগ্যতার ধারণা ও প্রয়োজনীয় কাগজপত্র জানুন
+• কর্মসূচি সংরক্ষণ করুন ও আবেদনের ধাপ মনে রাখুন
+• Google, ইমেইল বা মোবাইল নম্বর দিয়ে সাইন ইন
+• বাংলা ও ইংরেজি, বড় লেখার সুবিধা
+</bn-BD>
+<en-US>
+First release of Nagorik Shathi:
+• Find support programmes you may qualify for
+• Ask by typing or speaking, and listen to the answer
+• Check likely eligibility and the documents needed
+• Save programmes and track your application steps
+• Sign in with Google, email or mobile number
+• Bangla and English, with larger text sizes
+</en-US>

@@ -4,7 +4,7 @@ import { guardRateLimit, clientIp } from '@/lib/http/rate-limit';
 import { rethrowUnlessAuth } from '@/lib/http/auth-errors';
 import { setAuthCookies } from '@/lib/http/cookies';
 import { setPinSchema } from '@/lib/validation/schemas';
-import { verifyOtp, setPin, loginWithOtp } from '@/modules/auth/auth.service';
+import { verifyOtp, setPin, loginWithOtp, validateNewPin } from '@/modules/auth/auth.service';
 
 /**
  * POST /api/v1/auth/pin — reset a forgotten PIN.
@@ -21,6 +21,9 @@ export async function POST(request: NextRequest) {
     const body = setPinSchema.parse(await readJson(request));
 
     try {
+      // Before the code is consumed and a session issued: a rejected PIN must
+      // leave the code usable and create no session.
+      validateNewPin(body.pin);
       await verifyOtp(body.phone, body.code, 'reset_pin');
       const result = await loginWithOtp({
         phone: body.phone,

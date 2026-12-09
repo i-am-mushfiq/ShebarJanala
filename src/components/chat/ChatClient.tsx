@@ -141,6 +141,15 @@ export function ChatClient({
 
   const endRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // Grow with the text (and with a placeholder that wraps on a narrow screen),
+  // up to the 9rem cap; a fixed one-row box clipped both.
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight + 2, 144)}px`;
+  }, [draft]);
   const longTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const listening = voice.state === 'listening';
@@ -372,7 +381,9 @@ export function ChatClient({
       ) : null}
 
       {/* ------------------------------------------------------ composer */}
-      <div className="sticky bottom-0 -mx-4 mt-5 border-t border-stroke-subtle bg-surface px-4 py-3 pb-safe md:-mx-5 md:px-5">
+      {/* On phones the bottom navigation is fixed at the very bottom, so the
+          composer sticks just above it; `bottom-0` put it underneath. */}
+      <div className="sticky bottom-bottomnav -mx-4 mt-5 border-t border-stroke-subtle bg-surface px-4 py-3 pb-safe md:-mx-5 md:px-5 lg:bottom-0">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -428,7 +439,9 @@ export function ChatClient({
             type="submit"
             size="lg"
             fullWidth={false}
-            className="w-14 px-0"
+            // min-w-14 overrides the primitive's min-w-24, which made this
+            // icon button ~96px wide and squeezed the text box on phones.
+            className="w-14 min-w-14 px-0"
             loading={turn.isPending}
             loadingLabel={t('sending')}
             disabled={draft.trim().length === 0}
@@ -640,7 +653,12 @@ function MessageBubble({
                     outcome: o.outcome,
                     topReason: o.metReasons[0] ?? null,
                     topBlocker: o.failedReasons[0] ?? null,
-                    missingFields: o.unknownReasons.map(() => 'unknown'),
+                    // The real fields, so the card can say WHAT is missing;
+                    // the placeholder entries keep the box when none are known.
+                    missingFields: (() => {
+                      const fields = [...new Set((o.conditions ?? []).filter((c) => c.state === 'unknown').map((c) => c.field))];
+                      return fields.length > 0 ? fields : o.unknownReasons.map(() => 'unknown');
+                    })(),
                   },
                   confidence: {
                     score: o.confidence,

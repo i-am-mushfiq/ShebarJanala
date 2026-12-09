@@ -1,8 +1,8 @@
 {
-  "name": "shebar-janala",
+  "name": "nagorik-sathi",
   "version": "1.0.0",
   "private": true,
-  "description": "Shebar Janala — Bangladesh's AI Opportunity Intelligence Platform",
+  "description": "Nagorik Sathi — Bangladesh's AI Opportunity Intelligence Platform",
   "engines": {
     "node": ">=20.9.0"
   },
@@ -23,6 +23,9 @@
     "ledger:audit": "tsx scripts/ledger-audit.ts",
     "eval": "tsx evaluation/run.ts",
     "eval:jev": "tsx evaluation/jev/run.ts",
+    "generate:evaluation-dataset": "tsx evaluation/generate-synthetic-eligibility.ts && node evaluation/validate-synthetic-eligibility.cjs",
+    "validate:evaluation-dataset": "node evaluation/validate-synthetic-eligibility.cjs",
+    "eval:synthetic": "tsx evaluation/run-synthetic-eligibility.ts",
     "demo:ai": "tsx scripts/demo-civic-pipeline.ts",
     "demo:jev": "tsx scripts/demo-jev-turns.ts",
     "setup": "npm run db:push && npm run db:seed",
@@ -51,6 +54,7 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "ajv": "^6.15.0",
     "@opennextjs/cloudflare": "^1.20.2",
     "@swc/helpers": "^0.5.23",
     "@testing-library/dom": "^10.4.0",

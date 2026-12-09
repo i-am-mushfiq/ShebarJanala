@@ -525,11 +525,11 @@ async function main() {
         pinHash, language: 'en' as const, donorOrgId: donorOrg!.id, profile: null,
       },
       {
-        phone: '01612345678', name: 'Shebar Janala Moderator', role: 'moderator' as const,
+        phone: '01612345678', name: 'Nagorik Sathi Moderator', role: 'moderator' as const,
         district: 'dhaka', pinHash: adminPinHash, language: 'en' as const, profile: null,
       },
       {
-        phone: '01512345678', name: 'Shebar Janala Administrator', role: 'administrator' as const,
+        phone: '01512345678', name: 'Nagorik Sathi Administrator', role: 'administrator' as const,
         district: 'dhaka', pinHash: adminPinHash, language: 'en' as const, profile: null,
       },
     ];

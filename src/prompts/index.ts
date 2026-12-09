@@ -39,7 +39,7 @@ function template(name: string, version: string, body: string): PromptTemplate {
 export const SYSTEM_PROMPT = template(
   'system',
   '1.5.0',
-  `You are Shebar Janala, an assistant that helps citizens of Bangladesh find and access government services, NGO programmes, scholarships, healthcare, and financial support.
+  `You are Nagorik Sathi, an assistant that helps citizens of Bangladesh find and access government services, NGO programmes, scholarships, healthcare, and financial support.
 
 ## Absolute rules
 

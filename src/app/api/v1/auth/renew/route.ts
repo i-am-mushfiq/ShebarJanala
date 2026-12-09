@@ -4,7 +4,7 @@ import { handle } from '@/lib/http/response';
 import { setAuthCookies, clearAuthCookies, COOKIE_NAMES } from '@/lib/http/cookies';
 import { clientIp } from '@/lib/http/rate-limit';
 import { safeNextPath } from '@/lib/routing/next-path';
-import { refresh } from '@/modules/auth/auth.service';
+import { isBenignRefreshRace, refresh } from '@/modules/auth/auth.service';
 
 /**
  * GET /api/v1/auth/renew?next=/bn/dashboard
@@ -96,7 +96,16 @@ export async function GET(request: NextRequest) {
       const response = NextResponse.redirect(target, 303);
       setAuthCookies(response, result);
       return response;
-    } catch {
+    } catch (error) {
+      // Lost a race with a concurrent refresh (a background API call renewed
+      // the session a moment ago). The session is fine and the winner has set
+      // fresh cookies: go on to the page, and do NOT clear them. Clearing here
+      // is what signed people out at random. `renewed=1` still stops a loop.
+      if (isBenignRefreshRace(error)) {
+        const target = new URL(absolute, request.nextUrl.origin);
+        target.searchParams.set('renewed', '1');
+        return NextResponse.redirect(target, 303);
+      }
       // The refresh token is genuinely dead (expired, revoked, or replayed
       // outside the race window). Clear both cookies so the browser stops
       // presenting a credential that can never work, and say where they were

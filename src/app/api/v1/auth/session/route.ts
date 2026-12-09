@@ -5,7 +5,7 @@ import { rethrowUnlessAuth } from '@/lib/http/auth-errors';
 import { setAuthCookies, clearAuthCookies, COOKIE_NAMES } from '@/lib/http/cookies';
 import { clientIp } from '@/lib/http/rate-limit';
 import { getFullSession } from '@/lib/http/session';
-import { refresh, logout } from '@/modules/auth/auth.service';
+import { isBenignRefreshRace, refresh, logout } from '@/modules/auth/auth.service';
 import { describeAiMode } from '@/modules/ai/providers';
 import { profileCompleteness } from '@/modules/eligibility/profile-mapper';
 import { toEligibilityProfile } from '@/modules/eligibility/profile-mapper';
@@ -61,8 +61,10 @@ export async function PUT(request: NextRequest) {
     } catch (error) {
       const mapped = rethrowUnlessAuth(error);
       // A failed refresh must also clear the cookies, or the client retries
-      // forever with a token that can never succeed.
-      clearAuthCookies(mapped);
+      // forever with a token that can never succeed — EXCEPT when it lost a
+      // race: the winner's fresh cookies are already set, and clearing them
+      // would sign out a valid session. The client retries in that case.
+      if (!isBenignRefreshRace(error)) clearAuthCookies(mapped);
       return mapped;
     }
   }, 'auth/session:put');

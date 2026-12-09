@@ -152,6 +152,14 @@ export async function renderWithModel(
     profile.monthlyIncome !== undefined ? `Monthly income: BDT ${profile.monthlyIncome}` : null,
     profile.maritalStatus ? `Marital status: ${profile.maritalStatus}` : null,
     profile.education ? `Education: ${profile.education}` : null,
+    // Everything else the citizen has told us, so "what have I told you?" and
+    // references to earlier turns are answered from the facts, not memory.
+    profile.dependents !== undefined ? `Children / dependents: ${profile.dependents}` : null,
+    profile.householdSize !== undefined ? `Household size: ${profile.householdSize}` : null,
+    profile.landOwnershipDecimals !== undefined ? `Land: ${profile.landOwnershipDecimals} decimals` : null,
+    profile.hasDisability !== undefined ? `Has a disability: ${profile.hasDisability ? 'yes' : 'no'}` : null,
+    profile.isPregnant !== undefined ? `Pregnant: ${profile.isPregnant ? 'yes' : 'no'}` : null,
+    profile.isStudent !== undefined ? `Student: ${profile.isStudent ? 'yes' : 'no'}` : null,
   ]
     .filter(Boolean)
     .join(' · ') || 'No profile details recorded yet.';
@@ -200,7 +208,7 @@ export async function renderWithModel(
   // rows (fact confirmations) are not dialogue.
   const historyBlock = history
     .filter((m) => m.role !== 'system')
-    .slice(-4)
+    .slice(-6)
     .map((m) => `${m.role === 'user' ? 'Citizen' : 'Nagorik Sathi'}: ${redactPii(m.content).text.slice(0, 400)}`)
     .join('\n');
 

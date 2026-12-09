@@ -69,11 +69,31 @@ export interface FactDecision {
  * and the fields the assistant has already asked about as a conflict. A
  * citizen's rejection removes what was said BEFORE it; a later statement counts.
  */
-export function foldConversationFacts(rows: readonly { role: string; payload: unknown }[]): { facts: ConversationFact[]; conflictAsked: Set<string> } {
+export function foldConversationFacts(rows: readonly { role: string; payload: unknown }[]): { facts: ConversationFact[]; conflictAsked: Set<string>; context: ConversationContext } {
   let facts: ConversationFact[] = [];
   const conflictAsked = new Set<string>();
+  const context: { topics: string[]; opportunityIds: string[]; query: string | null; askedField: string | null } = { topics: [], opportunityIds: [], query: null, askedField: null };
   for (const row of rows) {
-    const payload = row.payload as { evidenceFacts?: unknown; factDecision?: FactDecision; plan?: { clarificationKind?: string; missingField?: string } } | null;
+    const payload = row.payload as {
+      evidenceFacts?: unknown;
+      factDecision?: FactDecision;
+      plan?: { kind?: string; clarificationKind?: string; missingField?: string; lifeEvents?: unknown; opportunities?: unknown; retrievalQuery?: unknown };
+    } | null;
+    // The latest answer that was ABOUT something sets the context: its topic,
+    // the programmes it discussed, and the search behind it. Greetings and
+    // empty turns do not erase it.
+    const plan = payload?.plan;
+    if (row.role === 'assistant') {
+      // Only the LATEST assistant turn's question is pending.
+      context.askedField = plan?.kind === 'clarification' && typeof plan.missingField === 'string' ? plan.missingField : null;
+    }
+    if (row.role === 'assistant' && plan) {
+      if (Array.isArray(plan.lifeEvents) && plan.lifeEvents.length > 0) context.topics = plan.lifeEvents.filter((e): e is string => typeof e === 'string');
+      if ((plan.kind === 'recommendations' || plan.kind === 'clarification') && Array.isArray(plan.opportunities) && plan.opportunities.length > 0) {
+        context.opportunityIds = plan.opportunities.map((o) => (o as { id?: unknown }).id).filter((id): id is string => typeof id === 'string');
+      }
+      if (typeof plan.retrievalQuery === 'string' && plan.retrievalQuery.trim() !== '' && Array.isArray(plan.lifeEvents) && plan.lifeEvents.length > 0) context.query = plan.retrievalQuery;
+    }
     if (row.role === 'system' && payload?.factDecision?.decision === 'reject') {
       const { field, value } = payload.factDecision;
       facts = facts.filter((f) => !(f.field === field && String(f.value) === String(value)));
@@ -82,7 +102,22 @@ export function foldConversationFacts(rows: readonly { role: string; payload: un
     if (Array.isArray(payload?.evidenceFacts)) facts.push(...(payload.evidenceFacts as ConversationFact[]));
     if (payload?.plan?.clarificationKind === 'conflict' && payload.plan.missingField) conflictAsked.add(payload.plan.missingField);
   }
-  return { facts, conflictAsked };
+  return { facts, conflictAsked, context };
+}
+
+/**
+ * What the conversation is currently about, so a follow-up ("I am 45",
+ * "where do I apply?") is understood against it instead of as a fresh search.
+ */
+export interface ConversationContext {
+  /** Life events of the latest answer that had any. */
+  readonly topics: readonly string[];
+  /** Programmes in the latest recommendation or clarification, in order. */
+  readonly opportunityIds: readonly string[];
+  /** The search query behind that topic. */
+  readonly query: string | null;
+  /** The field the assistant asked about on the previous turn, if it asked. */
+  readonly askedField: string | null;
 }
 
 export interface Ledger {

@@ -19,6 +19,7 @@ export default async function TransparencyPage({ params }: { params: Promise<{ l
   setRequestLocale(locale);
   const bn = locale === 'bn';
 
+  const tc = await getTranslations('common');
   const t = await getTranslations('transparency');
   const data = await getPublicTransparencyData();
 
@@ -27,7 +28,7 @@ export default async function TransparencyPage({ params }: { params: Promise<{ l
       <header className="border-b border-stroke-subtle bg-surface">
         <div className="mx-auto flex max-w-content items-center justify-between gap-3 px-4 py-4 md:px-5">
           <div>
-            <p className="type-label-lg text-text-brand">Shebar Janala</p>
+            <p className="type-label-lg text-text-brand">{tc('appName')}</p>
             <h1 className="type-heading-lg text-text-primary">{t('title')}</h1>
           </div>
           <LocaleSwitcher />

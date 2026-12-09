@@ -11,7 +11,8 @@ import { Money } from '@/components/primitives/Money';
 import { formatDate, deadlineUrgency, daysUntil } from '@/lib/format/dates';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import type { EligibilityOutcome, VerificationStatus } from '@/lib/domain/enums';
-import type { LocalisedText } from '@/lib/domain/rules';
+import type { LocalisedText, RuleField } from '@/lib/domain/rules';
+import { fieldLabel } from '@/modules/eligibility/engine';
 
 /**
  * Recommendation card — PRD §62.
@@ -83,6 +84,11 @@ export function OpportunityCard({
     unknown: te('unknown'),
   };
 
+  // Name what is missing ("age, occupation"), not just that something is.
+  const missingLabels = item.eligibility.missingFields
+    .map((field) => fieldLabel(field as RuleField)?.[locale])
+    .filter((label): label is string => Boolean(label));
+
   // The reason shown depends on the verdict: what qualified you, or what blocks
   // you, or what we still need. Never a bare verdict.
   const reason =
@@ -95,7 +101,9 @@ export function OpportunityCard({
   return (
     <Card padding={compact ? 'compact' : 'default'} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="type-heading-sm min-w-0 flex-1 text-text-primary">
+        {/* `basis-48`: below ~12rem the badge wraps under the title instead of
+            squeezing it to one word per line (long English badges did). */}
+        <h3 className="type-heading-sm min-w-0 flex-1 basis-48 text-text-primary">
           <Link
             href={`/opportunities/${item.slug}`}
             className="rounded-sm hover:text-text-brand focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2"
@@ -131,6 +139,7 @@ export function OpportunityCard({
       ) : item.eligibility.outcome === 'unknown' && item.eligibility.missingFields.length > 0 ? (
         <p className="type-body-md rounded-md bg-surface-info px-3 py-2 text-text-link">
           <span className="font-semibold">{te('whatWeNeed')}: </span>
+          {missingLabels.length > 0 ? `${missingLabels.join(', ')}. ` : null}
           {te('answerToDecide')}
         </p>
       ) : null}

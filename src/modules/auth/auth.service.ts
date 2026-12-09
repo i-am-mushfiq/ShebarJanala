@@ -148,7 +148,7 @@ export async function requestOtp(rawPhone: string, purpose: OtpPurpose): Promise
  */
 async function sendSms(phone: string, code: string): Promise<void> {
   try {
-    await dispatchSms(phone, `Your Shebar Janala verification code is ${code}. It expires in 5 minutes.`);
+    await dispatchSms(phone, `Your Nagorik Sathi verification code is ${code}. It expires in 5 minutes.`);
   } catch (error) {
     if (error instanceof SmsDeliveryError) {
       throw new AuthError('INTERNAL', error.message, { phone, ...error.detail });
@@ -157,7 +157,31 @@ async function sendSms(phone: string, code: string): Promise<void> {
   }
 }
 
+/**
+ * Consumes the code. Call it only after everything else in the request that
+ * can fail on the citizen's input has been checked (e.g. `validateNewPin`):
+ * a consumed code cannot be retried, so a rejection AFTER this line sends the
+ * citizen back for a new SMS.
+ */
 export async function verifyOtp(rawPhone: string, code: string, purpose: OtpPurpose): Promise<true> {
+  const challenge = await matchOtp(rawPhone, code, purpose);
+  await db.update(otpChallenges).set({ consumedAt: new Date() }).where(eq(otpChallenges.id, challenge.id));
+  return true;
+}
+
+/**
+ * Checks a code WITHOUT consuming it, so a multi-step flow (registration, PIN
+ * reset) can tell the citizen at the code step that they mistyped it, instead
+ * of after they have filled in the rest of the form. A mismatch spends an
+ * attempt exactly as `verifyOtp` does, so this opens no extra guesses; the
+ * final request still has to present the code to `verifyOtp`.
+ */
+export async function checkOtp(rawPhone: string, code: string, purpose: OtpPurpose): Promise<true> {
+  await matchOtp(rawPhone, code, purpose);
+  return true;
+}
+
+async function matchOtp(rawPhone: string, code: string, purpose: OtpPurpose) {
   const phone = normalisePhone(rawPhone);
   if (!phone) throw new AuthError('VALIDATION_FAILED', 'Enter a valid mobile number.');
 
@@ -190,11 +214,10 @@ export async function verifyOtp(rawPhone: string, code: string, purpose: OtpPurp
       .where(eq(otpChallenges.id, challenge.id));
     throw new AuthError('OTP_INVALID', 'That code does not match. Check it and try again.', {
       attemptsRemaining: OTP_MAX_ATTEMPTS - challenge.attempts - 1,
+      field: 'code',
     });
   }
-
-  await db.update(otpChallenges).set({ consumedAt: new Date() }).where(eq(otpChallenges.id, challenge.id));
-  return true;
+  return challenge;
 }
 
 /**
@@ -371,17 +394,27 @@ export async function setPin(userId: string, pin: string): Promise<void> {
   await audit(userId, null, 'auth.set_pin', 'user', userId);
 }
 
+/**
+ * Throws if `pin` cannot be used as a new PIN. Routes that also consume an OTP
+ * call this FIRST: checking it after `verifyOtp` burned the code, so fixing a
+ * too-easy PIN such as 123456 then failed with "That code has expired".
+ * The error names the `pin` field so the message appears under that input.
+ */
+export function validateNewPin(pin: string): void {
+  assertPinShape(pin);
+}
+
 function assertPinShape(pin: string): void {
   if (!/^\d{4,6}$/.test(pin)) {
-    throw new AuthError('VALIDATION_FAILED', 'Your PIN must be 4 to 6 digits.');
+    throw new AuthError('VALIDATION_FAILED', 'Your PIN must be 4 to 6 digits.', { field: 'pin' });
   }
   // Trivially guessable PINs are rejected — but the message explains why rather
   // than presenting an opaque rule.
   if (/^(\d)\1+$/.test(pin)) {
-    throw new AuthError('VALIDATION_FAILED', 'Do not use the same digit repeated, such as 1111. Choose another PIN.');
+    throw new AuthError('VALIDATION_FAILED', 'Do not use the same digit repeated, such as 1111. Choose another PIN.', { field: 'pin' });
   }
   if (['1234', '4321', '12345', '123456', '654321'].includes(pin)) {
-    throw new AuthError('VALIDATION_FAILED', 'That PIN is too easy to guess. Choose another one.');
+    throw new AuthError('VALIDATION_FAILED', 'That PIN is too easy to guess. Choose another one.', { field: 'pin' });
   }
 }
 
@@ -505,6 +538,15 @@ export async function refresh(token: string, userAgent?: string, ip?: string): P
     .where(eq(sessions.id, session.id));
 
   return next;
+}
+
+/**
+ * True for the refresh that lost a benign race (see `refresh`). Callers must
+ * NOT clear the auth cookies for it: the winner has just set fresh ones, and
+ * clearing them signs a citizen with a perfectly valid session out.
+ */
+export function isBenignRefreshRace(error: unknown): boolean {
+  return error instanceof AuthError && error.meta?.benignRace === true;
 }
 
 export async function logout(refreshTokenValue: string | null, userId: string | null): Promise<void> {

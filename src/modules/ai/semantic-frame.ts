@@ -216,6 +216,8 @@ export async function interpretWithDecisionModel(
   message: string,
   model: DecisionModel,
   signal?: AbortSignal,
+  /** What the assistant asked on the previous turn, or "" (question set 2.1.0). */
+  assistantQuestion = '',
 ): Promise<SemanticFrame> {
   const numbers = findNumberCandidates(message);
   const places = findPlaceCandidates(message);
@@ -224,7 +226,7 @@ export async function interpretWithDecisionModel(
   const method: FactMethod = model.engine === 'llm_typed' ? 'llm_typed' : 'jev';
   const ctx: FactContext = { engine: method === 'llm_typed' ? 'llm_typed' : 'jev', method };
 
-  const result = await model.decide({ state: { message }, questions: set.questions, ...(signal ? { signal } : {}) });
+  const result = await model.decide({ state: { message, assistant_question: assistantQuestion }, questions: set.questions, ...(signal ? { signal } : {}) });
   const a = result.answers;
   const judgments = Object.entries(a).map(([id, answer]) => judgmentOf(id, answer));
   const excerpt = message.slice(0, EVIDENCE_EXCERPT);

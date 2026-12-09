@@ -277,14 +277,18 @@ export function AppShell({
        * shrink every target below the 48 dp minimum. Positioned clear of the nav
        * and the safe-area inset so a thumb cannot hit both at once.
        */}
-      <div
-        className={cn(
-          'fixed inset-x-0 z-appbar flex justify-center px-4 lg:hidden',
-          hideBottomNav ? 'bottom-4 pb-safe' : 'bottom-bottomnav mb-3 pb-safe',
-        )}
-      >
-        <VoiceButton />
-      </div>
+      {/* Not on the chat screen: there it floated over the message composer,
+          which has its own microphone, and hid what the citizen was typing. */}
+      {isActive('/chat') ? null : (
+        <div
+          className={cn(
+            'fixed inset-x-0 z-appbar flex justify-center px-4 lg:hidden',
+            hideBottomNav ? 'bottom-4 pb-safe' : 'bottom-bottomnav mb-3 pb-safe',
+          )}
+        >
+          <VoiceButton />
+        </div>
+      )}
 
       {/* Listening, confirmation, correction, error and help surfaces. */}
       <VoiceSheet />
@@ -343,7 +347,7 @@ function BrandMark() {
   return (
     <Link href="/dashboard" className="flex items-center rounded-md focus-visible:outline-3 focus-visible:outline-stroke-focus focus-visible:outline-offset-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.png" alt={t('appName')} className="h-14 w-auto" />
+      <img src="/logo.png" alt={t('appName')} className="h-5 w-auto md:h-7 lg:h-10" />
     </Link>
   );
 }

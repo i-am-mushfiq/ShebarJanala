@@ -62,7 +62,18 @@ let refreshInFlight: Promise<boolean> | null = null;
 async function refreshSession(): Promise<boolean> {
   if (!refreshInFlight) {
     refreshInFlight = fetch(`${BASE}/auth/session`, { method: 'PUT', credentials: 'same-origin' })
-      .then((response) => response.ok)
+      .then(async (response) => {
+        if (response.ok) return true;
+        // Lost a race with another refresh (a page navigation renewing at the
+        // same moment). The session is fine and the winner's fresh cookies are
+        // landing; give them a moment, then let the caller retry with them.
+        const body = (await response.json().catch(() => null)) as { error?: { details?: { benignRace?: boolean } } } | null;
+        if (body?.error?.details?.benignRace) {
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          return true;
+        }
+        return false;
+      })
       .catch(() => false)
       .finally(() => {
         // Cleared on the next tick so callers awaiting this promise all observe

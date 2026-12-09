@@ -30,9 +30,13 @@ export function authErrorResponse(error: unknown): NextResponse | null {
   const code: ErrorCode = KNOWN_CODES.has(error.code)
     ? (error.code as ErrorCode)
     : ERROR_CODES.INTERNAL;
+  // An error that names the input it is about (`meta.field`) is returned as a
+  // field error, so the message renders under that input, not as a banner.
+  const { field, ...details } = (error.meta ?? {}) as { field?: unknown } & Record<string, unknown>;
   return fail(code, error.message, {
     status: STATUS_BY_CODE[error.code] ?? 400,
-    ...(error.meta ? { details: error.meta } : {}),
+    ...(typeof field === 'string' ? { fields: { [field]: error.message } } : {}),
+    ...(Object.keys(details).length > 0 ? { details } : {}),
   });
 }
 

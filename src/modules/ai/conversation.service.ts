@@ -9,7 +9,7 @@ import { inferCivicFrame, type CivicFrame } from './civic-frame';
 import { retrieve, retrieveByLifeEvents, opportunityIdsFrom, type RetrievedChunk } from '@/modules/knowledge/retrieval';
 import { listOpportunities, recordEvaluation, type EnrichedOpportunity } from '@/modules/opportunities/opportunity.service';
 import { toEligibilityProfile } from '@/modules/eligibility/profile-mapper';
-import { ENGINE_VERSION, fieldLabel, type ConditionTrace, type EligibilityProfile } from '@/modules/eligibility/engine';
+import { ENGINE_VERSION, fieldLabel, humaniseField, type ConditionTrace, type EligibilityProfile } from '@/modules/eligibility/engine';
 import { renderTurn, type RenderPath } from './render';
 import { getProvider } from './providers';
 import { getDecisionModel } from './decision/jev';
@@ -33,7 +33,7 @@ import { factLabel, valueLabel } from './fact-labels';
 import { VERIFIER_VERSION } from './verifier';
 import type { EvidenceFact } from './semantic-frame';
 import type { Intent } from '@/lib/domain/enums';
-import type { RuleField } from '@/lib/domain/rules';
+import { RULE_FIELDS, type RuleField } from '@/lib/domain/rules';
 import { decryptStringArray } from '@/lib/security/field-encryption';
 
 /**
@@ -122,7 +122,7 @@ async function loadHistory(conversationId: string): Promise<Message[]> {
  * Reading all turns (not the last eight) means a fact does not silently expire
  * mid-conversation.
  */
-async function loadConversationFacts(conversationId: string): Promise<{ facts: ConversationFact[]; conflictAsked: Set<string> }> {
+async function loadConversationFacts(conversationId: string): Promise<ReturnType<typeof foldConversationFacts>> {
   const rows = await db
     .select({ role: messages.role, payload: messages.payload })
     .from(messages)
@@ -130,6 +130,18 @@ async function loadConversationFacts(conversationId: string): Promise<{ facts: C
     .orderBy(asc(messages.createdAt));
   return foldConversationFacts(rows);
 }
+
+/** The conversation's context, read only if the conversation belongs to `userId`. */
+async function loadConversationContext(userId: string, conversationId: string) {
+  const [owned] = await db
+    .select({ id: conversations.id })
+    .from(conversations)
+    .where(and(eq(conversations.id, conversationId), eq(conversations.userId, userId)))
+    .limit(1);
+  return owned ? (await loadConversationFacts(conversationId)).context : null;
+}
+
+const isRuleFieldName = (field: string): field is RuleField => (RULE_FIELDS as readonly string[]).includes(field);
 
 /**
  * Records the citizen's confirmation or rejection of ONE fact (per-fact
@@ -367,6 +379,35 @@ function planEvidence(frame: CivicFrame, ledger: Ledger): PlanEvidence {
 
 /* --------------------------------------------------------------- turn */
 
+/** Title words that name no particular programme. */
+const GENERIC_TITLE_WORDS = new Set([
+  'and', 'for', 'the', 'with', 'through', 'from', 'allowance', 'programme', 'program', 'services', 'service', 'support',
+  'scheme', 'fund', 'free', 'government', 'national', 'assistance', 'centre', 'center', 'project', 'citizens', 'poor', 'low-income',
+  'ও', 'এবং', 'জন্য', 'ভাতা', 'কর্মসূচি', 'সেবা', 'সহায়তা', 'প্রকল্প', 'সরকারি', 'জাতীয়', 'বিনামূল্যে', 'তহবিল',
+]);
+const words = (text: string) => (text.toLowerCase().match(/[\p{L}\p{M}\p{N}-]+/gu) ?? []);
+
+/**
+ * Moves the programme the message names to the front. A title word counts when
+ * it is distinctive (not "allowance", "ভাতা", …) and a word of the message
+ * starts with it, so Bangla inflections match ("বিধবার" → "বিধবা"). Only a
+ * single best match is moved; a tie (e.g. "women" in several titles) moves
+ * nothing, and no match leaves the ranking untouched.
+ */
+export function namedProgrammeFirst<T extends { opportunity: { title: string; titleBn: string } }>(items: readonly T[], message: string): T[] {
+  const said = words(message).filter((w) => w.length >= 3);
+  const scored = items.map((item) => {
+    const titleWords = new Set([...words(item.opportunity.title), ...words(item.opportunity.titleBn)].filter((w) => w.length >= 3 && !GENERIC_TITLE_WORDS.has(w)));
+    let hits = 0;
+    for (const t of titleWords) if (said.some((w) => w.startsWith(t))) hits += 1;
+    return hits;
+  });
+  const best = Math.max(0, ...scored);
+  if (best === 0 || scored.filter((n) => n === best).length !== 1) return [...items];
+  const index = scored.indexOf(best);
+  return [items[index]!, ...items.filter((_, i) => i !== index)];
+}
+
 export async function runTurn(input: TurnInput): Promise<TurnResult> {
   const startedAt = Date.now();
 
@@ -382,8 +423,14 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
   // Identifiers are removed before ANY text leaves the server. The citizen's
   // own conversation record keeps the original message.
   const redacted = redactPii(input.message);
+  // The conversation is read BEFORE understanding the message: a bare reply
+  // ("45") only means something against the question the assistant just asked.
+  const priorContext = input.conversationId ? await loadConversationContext(input.userId, input.conversationId) : null;
+  const askedField = priorContext?.askedField ?? null;
+  const assistantQuestion = askedField && isRuleFieldName(askedField) ? `What is your ${humaniseField(askedField, 'en')}?` : '';
   const civicFrame = await inferCivicFrame({
     message: redacted.text,
+    assistantQuestion,
     fallbackLocale: input.localeHint ?? (user.language as 'bn' | 'en'),
     provider,
     decisionModel,
@@ -397,7 +444,7 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
 
   const conversation = await ensureConversation(input.userId, input.conversationId, locale);
   const history = await loadHistory(conversation.id);
-  const { facts: earlierFacts, conflictAsked } = await loadConversationFacts(conversation.id);
+  const { facts: earlierFacts, conflictAsked, context } = await loadConversationFacts(conversation.id);
 
   const [userMessage] = await db
     .insert(messages)
@@ -419,17 +466,32 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
   let plan: ResponsePlan;
   let relevanceJudgments: Judgment[] = [];
   let relevanceError: string | null = null;
-  const situationEvents = civicFrame.situation ? [civicFrame.situation] : [];
+  /**
+   * Conversation context. Each message is interpreted on its own, so a
+   * follow-up such as "I am 45" or "where do I apply?" names no situation of
+   * its own. It used to start a fresh search from those words alone: "I am 45"
+   * found nothing ("I do not have verified information"), and the programmes
+   * changed every turn. A follow-up now continues the conversation's topic,
+   * its search, and the programmes just discussed. A message that names a
+   * DIFFERENT situation switches topic and leaves the old programmes behind.
+   */
+  const ownTopics = civicFrame.lifeEvents;
+  const followUp = ownTopics.length === 0 && context.topics.length > 0;
+  const topicSwitched = ownTopics.length > 0 && context.topics.length > 0 && !ownTopics.some((t) => context.topics.includes(t));
+  const activeTopics = (followUp ? context.topics : ownTopics) as typeof ownTopics;
+  const retrievalQuery = followUp && context.query ? `${context.query} ${civicFrame.retrievalQuery}`.trim() : civicFrame.retrievalQuery;
+  const carriedIds = topicSwitched ? [] : context.opportunityIds;
+  const situationEvents = civicFrame.situation ? [civicFrame.situation] : followUp ? activeTopics.slice(0, 1) : [];
 
   if (civicFrame.isGreeting) {
     plan = emptyPlan('greeting', locale, nlu, situationEvents);
   } else if (civicFrame.isOutOfScope) {
     plan = emptyPlan('out_of_scope', locale, nlu, situationEvents);
   } else {
-    const topics = civicFrame.lifeEvents;
+    const topics = activeTopics;
     // Retrieval is scoped by the citizen's district and the detected topics, so
     // an irrelevant or geographically unavailable programme cannot surface.
-    const retrieved = await retrieve(civicFrame.retrievalQuery, {
+    const retrieved = await retrieve(retrievalQuery, {
       district: profile.district ?? null,
       lifeEvents: topics.length > 0 ? topics : undefined,
       limit: 14,
@@ -443,13 +505,19 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
         ? await retrieveByLifeEvents(topics, { district: profile.district ?? null, limit: 8 })
         : [];
 
-    const retrievedIds = opportunityIdsFrom(effective);
     const retrievalScores = new Map<string, number>();
     for (const chunk of effective) {
       if (chunk.opportunityId) {
         retrievalScores.set(chunk.opportunityId, Math.max(retrievalScores.get(chunk.opportunityId) ?? 0, chunk.score));
       }
     }
+    // The programmes under discussion stay in play on a follow-up, ranked with
+    // the best match of this turn, so "where do I apply?" is about THEM.
+    const topScore = Math.max(0, ...retrievalScores.values());
+    for (const id of carriedIds) {
+      if (followUp) retrievalScores.set(id, Math.max(retrievalScores.get(id) ?? 0, topScore));
+    }
+    const retrievedIds = [...new Set([...opportunityIdsFrom(effective), ...carriedIds])];
 
     // Optional: Jev re-orders what BM25 found. Fails open (BM25 order stands).
     if (env.JEV_RERANK && decisionModel && effective.length > 0) {
@@ -473,7 +541,16 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
     if (items.length === 0) {
       plan = { ...emptyPlan('no_results', locale, nlu, situationEvents), ungrounded: effective.length === 0 };
     } else {
-      const shortlist = items.slice(0, MAX_RECOMMENDATIONS);
+      // A question about ONE programme ("documents for the widow allowance?")
+      // is answered about that programme first, whatever its eligibility band.
+      // On a follow-up the programmes under discussion keep their order, so
+      // "the first one" and "it" still mean what they meant one turn ago, and
+      // the list does not drift as each new fact reshuffles eligibility bands.
+      const byId = new Map(items.map((i) => [i.opportunity.id, i] as const));
+      const continued = followUp && carriedIds.length > 0
+        ? [...carriedIds.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])), ...items.filter((i) => !carriedIds.includes(i.opportunity.id))]
+        : items;
+      const shortlist = namedProgrammeFirst(continued, redacted.text).slice(0, MAX_RECOMMENDATIONS);
       const clarification = chooseClarification(shortlist, ledger);
       const planned = shortlist.map((i) => toPlannedOpportunity(i, ledger, injectionFlagged));
       const common = {
@@ -550,6 +627,8 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
           clarificationKind: plan.clarificationKind ?? null,
           lifeEvents: plan.lifeEvents,
           ungrounded: plan.ungrounded,
+          // Read back as the conversation's context on the next turn.
+          retrievalQuery,
           evidence: plan.evidence,
           renderPath,
           civicFrame: {

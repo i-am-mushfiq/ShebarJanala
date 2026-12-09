@@ -22,6 +22,7 @@ const T = {
     greeting:
       'আসসালামু আলাইকুম। আপনার পরিস্থিতি সম্পর্কে আমাকে বলুন — যেমন কী ঘটেছে, বা আপনার কী দরকার। আমি দেখব কোন সরকারি বা এনজিও সহায়তা আপনি পেতে পারেন।',
     greetingHint: 'আপনি লিখতে পারেন, অথবা মাইক চেপে বলতে পারেন।',
+    greetingContinue: 'আপনাকেও ধন্যবাদ। এ নিয়ে আর কিছু জানতে চাইলে বলুন — যেমন কী কাগজ লাগবে, কোথায় আবেদন করবেন, বা নতুন কোনো তথ্য থাকলে।',
     detected: 'আপনার কথা থেকে আমি বুঝেছি',
     foundOne: 'আপনার জন্য ১টি সহায়তা পেয়েছি।',
     foundMany: (n: string) => `আপনার জন্য ${n}টি সহায়তা পেয়েছি।`,
@@ -63,6 +64,7 @@ const T = {
     greeting:
       'Tell me about your situation — what happened, or what you need. I will look for government and NGO support you may be able to get.',
     greetingHint: 'You can type, or press the microphone and speak.',
+    greetingContinue: 'You are welcome. Ask me anything else about this — which papers you need, where to apply, or tell me anything new about your situation.',
     detected: 'From what you told me, I understand',
     foundOne: 'I found 1 form of support for you.',
     foundMany: (n: string) => `I found ${n} forms of support for you.`,
@@ -156,6 +158,9 @@ export function composeResponse(plan: ResponsePlan): string {
   const t = T[locale];
 
   if (plan.kind === 'greeting') {
+    // "Thanks" or "okay" in the middle of a conversation is not a new start:
+    // the opening greeting there read as the assistant having forgotten.
+    if (plan.lifeEvents.length > 0) return t.greetingContinue;
     return `${t.greeting}\n\n${t.greetingHint}`;
   }
 

@@ -22,7 +22,20 @@ import { toLatinDigits } from '@/lib/format/numerals';
  *    anonymous one-character fields.
  *  • Web OTP API is used where available so the code never has to be
  *    memorised across an app switch.
+ *  • Every box keeps its position. An empty box inside the code is held as a
+ *    space in `value`, so clearing box 3 does not pull boxes 4–6 left, and a
+ *    digit typed into box 4 stays in box 4. Trailing empties are trimmed, and a
+ *    code is complete only when every box holds a digit — callers should test
+ *    completeness with `isCompleteOtp`, not `value.length`.
  */
+
+/** Placeholder for an empty box inside a partially entered code. */
+const EMPTY = ' ';
+
+/** True when `value` is exactly `length` digits — no empty boxes. */
+export function isCompleteOtp(value: string, length = 6): boolean {
+  return value.length === length && /^\d+$/.test(value);
+}
 
 export interface OtpInputProps {
   readonly length?: number;
@@ -50,9 +63,19 @@ export function OtpInput({
 }: OtpInputProps) {
   const groupId = useId();
   const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
-  const [completedAt, setCompletedAt] = useState<number | null>(null);
+  /** The completed code waiting out the 400 ms hold, or null. */
+  const [pendingComplete, setPendingComplete] = useState<string | null>(null);
 
-  const digits = Array.from({ length }, (_, i) => value[i] ?? '');
+  // Callers pass fresh closures on every render (the auth screen re-renders
+  // each second for its resend countdown). Held in refs so a re-render never
+  // restarts the Web OTP request or the auto-submit hold.
+  const onChangeRef = useRef(onChange);
+  const onCompleteRef = useRef(onComplete);
+  onChangeRef.current = onChange;
+  onCompleteRef.current = onComplete;
+
+  const slots = () => Array.from({ length }, (_, i) => (value[i] && value[i] !== EMPTY ? value[i]! : EMPTY));
+  const digits = slots().map((c) => (c === EMPTY ? '' : c));
 
   useEffect(() => {
     if (autoFocus && !disabled) inputsRef.current[0]?.focus();
@@ -73,39 +96,38 @@ export function OtpInput({
       .get({ otp: { transport: ['sms'] }, signal: controller.signal })
       .then((credential) => {
         const code = credential?.code ? toLatinDigits(credential.code).replace(/\D/g, '') : '';
-        if (code) onChange(code.slice(0, length));
+        if (code) onChangeRef.current(code.slice(0, length));
       })
       .catch(() => {
         /* Dismissed, unsupported, or no SMS arrived — manual entry stands. */
       });
 
     return () => controller.abort();
-  }, [length, onChange]);
+  }, [length]);
 
   const commit = useCallback(
     (next: string) => {
-      onChange(next);
-      if (next.length === length && !next.includes(' ')) {
-        setCompletedAt(Date.now());
-      }
+      onChangeRef.current(next);
+      // Any edit cancels a pending auto-submit; a complete code starts a new one.
+      setPendingComplete(isCompleteOtp(next, length) ? next : null);
     },
-    [length, onChange],
+    [length],
   );
 
   // Hold briefly so the completed code is legible before the screen advances.
   useEffect(() => {
-    if (completedAt === null) return;
+    if (pendingComplete === null) return;
     const timer = setTimeout(() => {
-      onComplete?.(value);
-      setCompletedAt(null);
+      onCompleteRef.current?.(pendingComplete);
+      setPendingComplete(null);
     }, 400);
     return () => clearTimeout(timer);
-  }, [completedAt, onComplete, value]);
+  }, [pendingComplete]);
 
   const setDigit = (index: number, digit: string) => {
-    const chars = Array.from({ length }, (_, i) => value[i] ?? '');
-    chars[index] = digit;
-    commit(chars.join('').replace(/\s+$/, ''));
+    const chars = slots();
+    chars[index] = digit || EMPTY;
+    commit(chars.join('').trimEnd());
   };
 
   const handleChange = (index: number, raw: string) => {
@@ -114,14 +136,23 @@ export function OtpInput({
       setDigit(index, '');
       return;
     }
+    // Typing over a filled box whose text was not selected (some Android
+    // keyboards ignore the select-on-focus) yields the old digit plus the new
+    // one. Keep the new one in this box rather than pushing the old one on.
+    const old = digits[index];
+    if (cleaned.length === 2 && old && (cleaned.startsWith(old) || cleaned.endsWith(old))) {
+      const typed = cleaned.startsWith(old) ? cleaned[1]! : cleaned[0]!;
+      setDigit(index, typed);
+      if (index < length - 1) inputsRef.current[index + 1]?.focus();
+      return;
+    }
     // More than one digit means a paste (or a fast typist) — distribute.
     if (cleaned.length > 1) {
-      const chars = Array.from({ length }, (_, i) => value[i] ?? '');
+      const chars = slots();
       for (let i = 0; i < cleaned.length && index + i < length; i += 1) {
         chars[index + i] = cleaned[i]!;
       }
-      const next = chars.join('');
-      commit(next);
+      commit(chars.join('').trimEnd());
       const focusTarget = Math.min(index + cleaned.length, length - 1);
       inputsRef.current[focusTarget]?.focus();
       return;
@@ -133,7 +164,7 @@ export function OtpInput({
   const handleKeyDown = (index: number, event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Backspace') {
       event.preventDefault();
-      if (value[index]) {
+      if (digits[index]) {
         setDigit(index, '');
         return;
       }

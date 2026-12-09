@@ -138,6 +138,8 @@ const NO_DECISION_CALL: DecisionCall = { attempted: false, ok: false, model: '',
 
 export async function inferCivicFrame(input: {
   readonly message: string;
+  /** The question the assistant asked on the previous turn, so a bare reply can be read. */
+  readonly assistantQuestion?: string;
   readonly fallbackLocale?: 'bn' | 'en';
   readonly provider: LlmProvider;
   readonly decisionModel?: DecisionModel | null;
@@ -220,7 +222,7 @@ export async function inferCivicFrame(input: {
       }
       try {
         const signal = input.budget ? input.budget.stage(step.budgetMs) : withDeadline(input.signal, step.budgetMs);
-        const semantic = await interpretWithDecisionModel(input.message, step.model, signal);
+        const semantic = await interpretWithDecisionModel(input.message, step.model, signal, input.assistantQuestion ?? '');
         const call: DecisionCall = {
           engine: step.engine,
           attempted: true,

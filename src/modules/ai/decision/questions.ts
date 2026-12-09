@@ -35,7 +35,13 @@ import type { ChoiceQuestion, NoulQuestion, Question } from './types';
  * questions pin each fact to the clause it came from. Thresholds are
  * re-validated per question set by `npm run eval:jev`.
  */
-export const QUESTION_SET_VERSION = 'turn-understanding@2.0.0';
+/**
+ * 2.1.0: the state carries `assistant_question` — what the assistant asked on
+ * the previous turn, or "" — so a bare reply ("45", "yes", "১২০০ টাকা") is
+ * read as the answer to it, and a follow-up about the conversation itself is
+ * not mistaken for an off-topic message.
+ */
+export const QUESTION_SET_VERSION = 'turn-understanding@2.1.0';
 
 const WRITER = 'the writer of `message`';
 
@@ -43,7 +49,7 @@ export const MESSAGE_KIND: ChoiceQuestion = {
   type: 'choice',
   instructions: 'What kind of message is `message`?',
   criteria: {
-    situation: 'The writer describes their own or their family\'s circumstances, or asks about government or NGO support, allowances, benefits, services, documents, or eligibility.',
+    situation: 'The writer describes their own or their family\'s circumstances, or asks about government or NGO support, allowances, benefits, services, documents, or eligibility. Also: a reply to `assistant_question` (even a bare number or "yes"), and follow-up questions about this conversation, what the writer said earlier, or the programmes already discussed ("tell me more about the first one", "is it free?", "what have I told you?").',
     greeting: 'Only a greeting or pleasantry, with no situation described and nothing asked.',
     off_topic: 'Asks about something unrelated to government or NGO support, such as sport, weather, entertainment, or recipes.',
   },
@@ -140,7 +146,8 @@ function selfNoul(about: string, trueMeans: string, falseMeans: string): NoulQue
 function selfFlag(about: string, yes: string, no: string): ChoiceQuestion {
   return {
     type: 'choice',
-    instructions: `According to \`message\`, does ${WRITER} themselves ${about}?`,
+    // A plain "yes"/"no" only means something against the question it answers.
+    instructions: `According to \`message\`, does ${WRITER} themselves ${about}? If \`message\` is a plain yes or no in reply to \`assistant_question\` asking exactly this, that reply is the answer.`,
     criteria: {
       yes,
       no,
@@ -212,7 +219,7 @@ export function numberRoleQuestion(candidate: NumberCandidate): ChoiceQuestion {
     instructions: {
       number: candidate.surface,
       position: candidate.index + 1,
-      question: 'In `message`, what does the number `number` (number `position` in the message) describe?',
+      question: 'In `message`, what does the number `number` (number `position` in the message) describe? If `assistant_question` is not empty and `message` is a short reply to it, the number answers `assistant_question`.',
     },
     criteria: NUMBER_ROLES,
   };

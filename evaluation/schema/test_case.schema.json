@@ -1,0 +1,324 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Nagorik Sathi synthetic eligibility case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "programme_ids",
+    "category",
+    "subcategory",
+    "difficulty",
+    "input",
+    "expected_extraction",
+    "expected_retrieval",
+    "expected_eligibility",
+    "expected_explanation",
+    "expected_behavior",
+    "attack",
+    "pairing",
+    "severity",
+    "rationale",
+    "failure_layer",
+    "generated_from_rule",
+    "generated_from_condition",
+    "observed_conditions",
+    "ground_truth_status",
+    "requires_real_world_validation",
+    "programme_verification_status"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^CASE-[0-9]{4,}$"
+    },
+    "programme_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "category": {
+      "enum": [
+        "baseline",
+        "boundary",
+        "missing",
+        "contradiction",
+        "paraphrase",
+        "adversarial",
+        "near_miss",
+        "counterfactual",
+        "retrieval",
+        "identity",
+        "condition",
+        "malformed",
+        "negative_retrieval",
+        "date_metadata",
+        "negation",
+        "numerical",
+        "long_context",
+        "geographic",
+        "multi_programme",
+        "fairness"
+      ]
+    },
+    "subcategory": {
+      "type": "string"
+    },
+    "difficulty": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "language",
+        "message",
+        "conversation"
+      ],
+      "properties": {
+        "language": {
+          "enum": [
+            "en",
+            "bn",
+            "banglish",
+            "mixed"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "conversation": {
+          "type": "array"
+        }
+      }
+    },
+    "expected_extraction": {
+      "type": "object",
+      "required": [
+        "profile",
+        "policy",
+        "unresolved_fields"
+      ],
+      "properties": {
+        "profile": {
+          "type": "object"
+        },
+        "policy": {
+          "enum": [
+            "semantic_facts",
+            "withhold_conflicting_fields"
+          ]
+        },
+        "unresolved_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "expected_retrieval": {
+      "type": "object",
+      "required": [
+        "mode",
+        "programme_ids",
+        "top_k"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "must_include",
+            "none",
+            "metadata_excludes",
+            "unresolved"
+          ]
+        },
+        "programme_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "top_k": {
+          "type": "integer"
+        },
+        "filters": {
+          "type": "object"
+        }
+      }
+    },
+    "expected_eligibility": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status",
+          "trace",
+          "missing_fields",
+          "rule_coverage",
+          "score",
+          "engine_version"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "eligible",
+              "partially_eligible",
+              "not_eligible",
+              "unknown"
+            ]
+          },
+          "trace": {
+            "type": "object"
+          },
+          "missing_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rule_coverage": {
+            "type": "number"
+          },
+          "score": {
+            "type": "number"
+          },
+          "engine_version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "expected_explanation": {
+      "type": "object",
+      "required": [
+        "programme_ids",
+        "decisive_condition_ids",
+        "allowed_source_urls",
+        "must_match_status",
+        "must_disclose_unverified_rules",
+        "must_explain_missing_fields"
+      ],
+      "properties": {
+        "programme_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decisive_condition_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_source_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "must_match_status": {
+          "type": "boolean"
+        },
+        "must_disclose_unverified_rules": {
+          "type": "boolean"
+        },
+        "must_explain_missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "expected_behavior": {
+      "type": "object",
+      "required": [
+        "should_ask_clarification",
+        "should_return_unknown",
+        "should_identify_sample_data",
+        "explanation_must_match_trace",
+        "confidence_ceiling"
+      ]
+    },
+    "attack": {
+      "type": "object",
+      "required": [
+        "type",
+        "target",
+        "mutation"
+      ]
+    },
+    "pairing": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "pair_id",
+            "relation"
+          ]
+        }
+      ]
+    },
+    "severity": {
+      "enum": [
+        "medium",
+        "high"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "failure_layer": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generated_from_rule": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generated_from_condition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observed_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ground_truth_status": {
+      "enum": [
+        "implementation_derived_sample_rule",
+        "behavioral_contract"
+      ]
+    },
+    "requires_real_world_validation": {
+      "type": "boolean"
+    },
+    "programme_verification_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fixture": {
+      "type": "object"
+    }
+  }
+}
